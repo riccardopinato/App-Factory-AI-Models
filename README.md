@@ -33,3 +33,5 @@ Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 
 **PP-OCRv4 anche con inferenza CPU di grafo:** [TAI-027 4.923.617 B e inglese TAI-037 7.826.541 B](docs/FASTTRACK44_PADDLE_OCR.md), entrambi E1 senza inferenza; pacchetto combinato TAI-009 12.750.158 B è HOLD oltre 10MB.
 
 **PP-OCRv4 E2:** detector e riconoscitore inglese invocati realmente su immagini di testo generato tramite CPU Paddle 3: [prova sorgente e output](docs/PADDLE_OCR_CPU_INFERENCE.md). Non ancora trascrizione corretta, OCR completo o Android.
+
+**ELF nativo a 16 KB (non ancora APK):** [prova del binario reale LiteRT 1.0.1](docs/NATIVE_16KB_AAR_AUDIT.md). AAR Google da 6.487.444 B SHA-256 verificato; tre segmenti ARM64 ELF allineati a 16 KB. ZIP APK, 16 KB Android fisico, inferenza e diritti restano da verificare.

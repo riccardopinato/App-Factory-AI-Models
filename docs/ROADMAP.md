@@ -49,3 +49,5 @@
 - [x] Fast Track IA 4.5: compact fastText LID 938,013 B, 34/34 hand-authored app phrases correct on six languages IT EN ES FR DE PT, E3 strictly Linux suite, [CI PASS](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47097660366); CC-BY-SA rights and mobile remain unresolved.
 
 - [x] Fast Track IA 4.5: original Google PaddleOCR PP-OCRv4 TAI-027 and TAI-037 sources downloaded and Python Paddle3 CPU PIR model graph executed on generated real text pixels. Finite tensors [1,1,640,640] detector and [1,40,97] recognition. E2 scoped Linux inference only, no decoded text or real document accuracy. [CI proof](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47098290458).
+
+- [x] Fast Track IA 4.5: actual Google Maven AAR behind `org.tensorflow:tensorflow-lite:2.17.0` is relocated `com.google.ai.edge.litert:litert:1.0.1`; 6,487,444 B original AAR SHA256 pinned and ARM64 JNI has three 16KB-aligned ELF PT_LOAD segments. [source test](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47098400271). APK zipalign and physical inference remain unverified.
