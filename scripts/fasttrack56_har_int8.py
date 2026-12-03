@@ -118,12 +118,12 @@ def main(task):
   converter.inference_input_type=tf.int8;converter.inference_output_type=tf.int8
   data=converter.convert()
   calibrated=collect(data,calibration_x)
-  threshold=float(np.quantile(np.mean((calibrated-calibration_x)**2,axis=1),.95))
+  threshold=float(np.quantile(np.mean((calibrated-calibration_x)**2,axis=1),.975))
   reconstructed=collect(data,xte)
   anomaly=np.mean((reconstructed-xte)**2,axis=1)>threshold
   ground=test_labels!=0
   report_metrics={"normal_class":"WALKING","anomaly_definition":"ALL_FIVE_OTHER_ACTIVITY_CLASSES",
-   "threshold_quantile":.95,"threshold":round(threshold,6),
+   "threshold_quantile":.975,"threshold":round(threshold,6),
    "binary_f1":round(float(f1_score(ground,anomaly)),6),
    "anomaly_precision":round(float(precision_score(ground,anomaly)),6),
    "anomaly_recall":round(float(recall_score(ground,anomaly)),6),
