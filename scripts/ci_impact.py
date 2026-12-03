@@ -40,6 +40,8 @@ JOBS = {
     "fasttrack49-hand-multiscene": {"TAI-015"},
     "fasttrack49-face-multiscene": {"TAI-035"},
     "fasttrack49-selfie-multiscene": {"TAI-043"},
+    "fasttrack49-lid-robustness": {"TAI-001"},
+    "fasttrack49-model2vec-multilingual": {"TAI-004"},
 }
 CODE_DEPENDENCIES = {
     "pinned-source-check": {"scripts/fetch_source_pack.py"},
@@ -69,6 +71,8 @@ CODE_DEPENDENCIES = {
     "fasttrack49-hand-multiscene": {"scripts/fasttrack49_mediapipe_multiscene.py"},
     "fasttrack49-face-multiscene": {"scripts/fasttrack49_mediapipe_multiscene.py"},
     "fasttrack49-selfie-multiscene": {"scripts/fasttrack49_mediapipe_multiscene.py"},
+    "fasttrack49-lid-robustness": {"scripts/fasttrack49_lid_robustness.py"},
+    "fasttrack49-model2vec-multilingual": {"scripts/fasttrack49_model2vec_multilingual.py"},
 }
 GLOBAL_SOURCE_DEPENDENCIES = {"scripts/pack_store.py", "scripts/fetch_source_pack.py"}
 CRITICAL_MODEL_FIELDS = {

@@ -38,6 +38,8 @@ jobs:
       run_fasttrack49_hand_multiscene: ${{ steps.diff.outputs.run_fasttrack49_hand_multiscene }}
       run_fasttrack49_face_multiscene: ${{ steps.diff.outputs.run_fasttrack49_face_multiscene }}
       run_fasttrack49_selfie_multiscene: ${{ steps.diff.outputs.run_fasttrack49_selfie_multiscene }}
+      run_fasttrack49_lid_robustness: ${{ steps.diff.outputs.run_fasttrack49_lid_robustness }}
+      run_fasttrack49_model2vec_multilingual: ${{ steps.diff.outputs.run_fasttrack49_model2vec_multilingual }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -552,3 +554,33 @@ jobs:
       - run: python3 -m pip install --user 'mediapipe==0.10.21' 'Pillow==10.4.0'
       - name: Pinned original source and image semantic positive/negative controls
         run: python3 -m scripts.fasttrack49_mediapipe_multiscene --model-id TAI-043
+
+  fasttrack49-lid-robustness:
+    name: Fast Track 4.9 TAI-001 fastText 24 short and 6 mixed-language samples
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_lid_robustness == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' fasttext-wheel==0.9.2
+      - name: Record complete predicted locales and difficult short/mixed inputs
+        run: python3 -m scripts.fasttrack49_lid_robustness
+
+  fasttrack49-model2vec-multilingual:
+    name: Fast Track 4.9 TAI-004 Model2Vec original pack EN/IT semantic triples
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_model2vec_multilingual == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user model2vec==0.8.2 huggingface_hub==0.36.0
+      - name: Compute actual paraphrase vs unrelated cosines and expose all regressions
+        run: python3 -m scripts.fasttrack49_model2vec_multilingual
