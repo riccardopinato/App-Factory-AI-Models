@@ -979,6 +979,126 @@
       "source_bytes_verified": true,
       "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47085893856",
       "pack_digest_format": "SHA256 of the sole source model binary, not a multiasset pack composite"
+    },
+    {
+      "id": "TAI-034",
+      "name": "MediaPipe YAMNet 521 sound classes (float32 I/O)",
+      "category": "audio-classification",
+      "source_url": "https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/latest/yamnet.tflite",
+      "source_artifact_url": "https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/latest/yamnet.tflite",
+      "license": "unknown",
+      "license_status": "review_required",
+      "evidence_level": "E2",
+      "size_note": "Publisher-hosted official file verified 4126810 bytes, SHA-256 pinned; Linux synthetic graph invoked. NO functional quality, rights clearance or Android evidence.",
+      "app_candidates": [
+        "Notes-Ecosistema",
+        "Android Omni Cleaner"
+      ],
+      "pack_verified_bytes": 4126810,
+      "pack_sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+      "inference_tested": true,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "Fast Track IA 4.3: distinct official Google MediaPipe hosted artifacts; no duplicate prior certified model",
+      "parent_id": "TAI-007",
+      "kind": "specific_asset_candidate",
+      "source_type": "publisher_sha256",
+      "source_sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+      "source_assets": [
+        {
+          "path": "model.tflite",
+          "bytes": 4126810,
+          "sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf"
+        }
+      ],
+      "source_total_bytes": 4126810,
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47087336396",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47087336396",
+      "upstream_test_path": "scripts/official_tflite_probe.py",
+      "test_scope": "Linux CPU TFLite 2.14.0 synthetic tensor probe only: 15600 float32 mono PCM samples at 16 kHz -> [1,521] output on zero input; actual audio-event classification not evaluated"
+    },
+    {
+      "id": "TAI-035",
+      "name": "MediaPipe BlazeFace short-range float16 face detector",
+      "category": "vision-face",
+      "source_url": "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite",
+      "source_artifact_url": "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite",
+      "license": "unknown",
+      "license_status": "review_required",
+      "evidence_level": "E2",
+      "size_note": "Publisher-hosted official file verified 229746 bytes, SHA-256 pinned; Linux synthetic graph invoked. NO functional quality, rights clearance or Android evidence.",
+      "app_candidates": [
+        "FrameLab",
+        "Android Omni Cleaner"
+      ],
+      "pack_verified_bytes": 229746,
+      "pack_sha256": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f",
+      "inference_tested": true,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "Fast Track IA 4.3: distinct official Google MediaPipe hosted artifacts; no duplicate prior certified model",
+      "parent_id": "TAI-005",
+      "kind": "specific_asset_candidate",
+      "source_type": "publisher_sha256",
+      "source_sha256": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f",
+      "source_assets": [
+        {
+          "path": "model.tflite",
+          "bytes": 229746,
+          "sha256": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f"
+        }
+      ],
+      "source_total_bytes": 229746,
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47087336396",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47087336396",
+      "upstream_test_path": "scripts/official_tflite_probe.py",
+      "test_scope": "Linux CPU TFLite 2.14.0 synthetic tensor probe only: [1,128,128,3] float32 input -> [1,896,16] and [1,896,1] outputs; anchor decode, NMS and images not evaluated"
+    },
+    {
+      "id": "TAI-036",
+      "name": "MediaPipe MobileNetV3-Small float32 image embedder",
+      "category": "vision-embedding",
+      "source_url": "https://storage.googleapis.com/mediapipe-models/image_embedder/mobilenet_v3_small/float32/1/mobilenet_v3_small.tflite",
+      "source_artifact_url": "https://storage.googleapis.com/mediapipe-models/image_embedder/mobilenet_v3_small/float32/1/mobilenet_v3_small.tflite",
+      "license": "unknown",
+      "license_status": "review_required",
+      "evidence_level": "E2",
+      "size_note": "Publisher-hosted official file verified 4117670 bytes, SHA-256 pinned; Linux synthetic graph invoked. NO functional quality, rights clearance or Android evidence.",
+      "app_candidates": [
+        "Art Drift",
+        "FrameLab"
+      ],
+      "pack_verified_bytes": 4117670,
+      "pack_sha256": "bbbb4c51a55a53905af1daec995ca1aae355046f8839bb8c9f5ce9271394bc40",
+      "inference_tested": true,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "Fast Track IA 4.3: distinct official Google MediaPipe hosted artifacts; no duplicate prior certified model",
+      "parent_id": "TAI-003",
+      "kind": "specific_asset_candidate",
+      "source_type": "publisher_sha256",
+      "source_sha256": "bbbb4c51a55a53905af1daec995ca1aae355046f8839bb8c9f5ce9271394bc40",
+      "source_assets": [
+        {
+          "path": "model.tflite",
+          "bytes": 4117670,
+          "sha256": "bbbb4c51a55a53905af1daec995ca1aae355046f8839bb8c9f5ce9271394bc40"
+        }
+      ],
+      "source_total_bytes": 4117670,
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47087336396",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47087336396",
+      "upstream_test_path": "scripts/official_tflite_probe.py",
+      "test_scope": "Linux CPU TFLite 2.14.0 synthetic tensor probe only: [1,224,224,3] float32 image input -> 1024D output; no image similarity quality tested"
     }
   ]
 }

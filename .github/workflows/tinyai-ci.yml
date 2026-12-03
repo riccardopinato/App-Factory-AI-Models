@@ -1,11 +1,43 @@
 name: TinyAI offline catalog and lifecycle gates
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
 permissions:
   contents: read
 jobs:
+  impact:
+    name: Decide which model evidence actually needs recomputation
+    runs-on: ubuntu-latest
+    outputs:
+      run_pinned_source_check: ${{ steps.diff.outputs.run_pinned_source_check }}
+      run_fasttext_lid_discovery: ${{ steps.diff.outputs.run_fasttext_lid_discovery }}
+      run_fasttrack43_silero_onnx: ${{ steps.diff.outputs.run_fasttrack43_silero_onnx }}
+      run_fasttrack43_model2vec: ${{ steps.diff.outputs.run_fasttrack43_model2vec }}
+      run_fasttrack43_microwakeword_v2: ${{ steps.diff.outputs.run_fasttrack43_microwakeword_v2 }}
+      run_fasttrack43_wakeword_third_cohort: ${{ steps.diff.outputs.run_fasttrack43_wakeword_third_cohort }}
+      run_fasttrack43_person_detector: ${{ steps.diff.outputs.run_fasttrack43_person_detector }}
+      run_fasttrack43_yamnet_official: ${{ steps.diff.outputs.run_fasttrack43_yamnet_official }}
+      run_fasttrack43_blazeface_official: ${{ steps.diff.outputs.run_fasttrack43_blazeface_official }}
+      run_fasttrack43_mobilenetv3_embedder_official: ${{ steps.diff.outputs.run_fasttrack43_mobilenetv3_embedder_official }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: diff
+        name: Compare exact baseline, pinned hashes, dependent scripts and job definitions
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          FORCE_ALL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          if [ "$FORCE_ALL" = "true" ]; then
+            python3 -m scripts.ci_impact --base HEAD --force-all --github-output "$GITHUB_OUTPUT"
+          elif [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA^{commit}"; then
+            python3 -m scripts.ci_impact --base "$BASE_SHA" --github-output "$GITHUB_OUTPUT"
+          else
+            python3 -m scripts.ci_impact --base HEAD --force-all --github-output "$GITHUB_OUTPUT"
+          fi
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -32,6 +64,8 @@ jobs:
             echo "BINARY_ASSET_NOT_ALLOWED_IN_SOURCE_CATALOG"; exit 1
           fi
   pinned-source-check:
+    needs: impact
+    if: needs.impact.outputs.run_pinned_source_check == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -51,6 +85,8 @@ jobs:
           PY
 
   fasttext-lid-discovery:
+    needs: impact
+    if: needs.impact.outputs.run_fasttext_lid_discovery == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -65,6 +101,8 @@ jobs:
         run: python3 -m scripts.fasttext_lid_smoke --expected-sha256 8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83
 
   fasttrack43-silero-onnx:
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack43_silero_onnx == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -81,6 +119,8 @@ jobs:
           python3 scripts/silero_vad_probe.py --model build/silero/assets/silero_vad.onnx --expected-sha256 f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31
 
   fasttrack43-model2vec:
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack43_model2vec == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -94,6 +134,8 @@ jobs:
         run: python3 -m scripts.model2vec_probe --expected-pack-sha256 117a39060380268a7d75713f6ba07b0c4a3b423359c26a5902d89de873ca25de
 
   fasttrack43-microwakeword-v2:
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack43_microwakeword_v2 == 'true'
     name: microWakeWord V2 ${{ matrix.model_id }} pinned-source graph
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -115,6 +157,8 @@ jobs:
         run: python3 -m scripts.microwakeword_probe --model-id ${{ matrix.model_id }} --source-dir build/microwake --expected-model-sha256 ${{ matrix.model_id == 'TAI-029' && '0689abe1912a95a3318a0d8cb2e67bad0cbcfe3e24dd6e050c75debddfb6f891' || '7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f' }}
 
   fasttrack43-wakeword-third-cohort:
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack43_wakeword_third_cohort == 'true'
     name: wakeword V2 ${{ matrix.model_id }} exact source and runtime
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -136,6 +180,8 @@ jobs:
         run: python3 -m scripts.microwakeword_probe --model-id ${{ matrix.model_id }} --source-dir build/model --expected-model-sha256 ${{ matrix.model_id == 'TAI-031' && '21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77' || 'c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571' }}
 
   fasttrack43-person-detector:
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack43_person_detector == 'true'
     name: TFLM 96x96 person/no-person vision source and images
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -150,3 +196,48 @@ jobs:
         run: python3 -m scripts.fetch_source_pack --model-id TAI-033 --output-dir build/person
       - name: Verify person TFLM source and report import compatibility HOLD
         run: python3 -m scripts.vision_person_probe --source-dir build/person --expected-sha256 808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d
+ 
+  fasttrack43-yamnet-official:
+    name: TAI-034 official Google YAMNet 521-class audio model
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack43_yamnet_official == 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0
+      - name: Fetch official MediaPipe binary, measure exact bytes, and invoke graph
+        run: python3 -m scripts.official_tflite_probe --model-id TAI-034 --expected-sha256 4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf
+
+  fasttrack43-blazeface-official:
+    name: TAI-035 official Google short-range BlazeFace graph
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack43_blazeface_official == 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0
+      - name: Fetch official MediaPipe binary, measure exact bytes, and invoke graph
+        run: python3 -m scripts.official_tflite_probe --model-id TAI-035 --expected-sha256 b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f
+
+  fasttrack43-mobilenetv3-embedder-official:
+    name: TAI-036 official MediaPipe MobileNetV3 image embedding graph
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack43_mobilenetv3_embedder_official == 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0
+      - name: Fetch official MediaPipe binary, measure exact bytes, and invoke graph
+        run: python3 -m scripts.official_tflite_probe --model-id TAI-036 --expected-sha256 bbbb4c51a55a53905af1daec995ca1aae355046f8839bb8c9f5ce9271394bc40
