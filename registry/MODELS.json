@@ -954,18 +954,18 @@
       "category": "text-classification",
       "source_url": "https://fasttext.cc/docs/en/supervised-tutorial.html",
       "license": "training-required",
-      "license_status": "review_required",
-      "evidence_level": "E0",
-      "size_note": "Separate supervised model requiring task data; not LID-176",
+      "license_status": "technical_linux_only_redistribution_not_reviewed",
+      "evidence_level": "E3",
+      "size_note": "E3 narrowly scoped Linux fastText 0.9.2 English film review positive/negative sentiment. Three stratified independent train/holdout splits on 2000 original NLTK movie_reviews; seed49 quantized .ftz 718004B SHA256 e59c07ea8162ce7565c5fbd49159c33010d7cd0afd9d591f6ffe212838fbe472. Not general Notes sentiment, Italian, external domain quality, Android E4 or redistribution rights.",
       "app_candidates": [
         "Notes-Ecosistema"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 718004,
+      "pack_sha256": "e59c07ea8162ce7565c5fbd49159c33010d7cd0afd9d591f6ffe212838fbe472",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "hold",
+      "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
       "kind": "family_or_variant_candidate",
@@ -986,6 +986,48 @@
         "trained_uncompressed_model_bytes": 194790018,
         "trained_supervised_quantized_ftz_bytes": 700171,
         "result": "E0_HOLD_NEWLY_TRAINED_LAB_MODEL_NOT_REGISTERED_ORIGINAL_WEIGHTS",
+        "android_tested": false
+      },
+      "source_repo": "riccardopinato/App-Factory-AI-Models",
+      "source_commit": "70ae5037cb92be604cc79feadbb8019c240a50b7",
+      "source_artifact_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47215470830/artifacts/15777683631",
+      "source_assets": [
+        {
+          "path": "scripts/fasttrack51_e0_sentiment.py",
+          "bytes": 4884,
+          "git_blob_sha": "9cc3b52ddfac0c5042e54253ed285bde49242a6b"
+        }
+      ],
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47215470830",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47218207670",
+      "upstream_test_path": "scripts/fasttrack52_tai_025_gate.py",
+      "model_asset_kind": "original_newly_trained_fasttext_supervised_binary_from_pinned_nltk_movie_reviews",
+      "test_scope": "Original NLTK movie_reviews ZIP SHA256 a41211ae685019137410268134db6a1a14428c89b671eb83056151a878539008 at nltk_data revision 550b6625bcef1f2abff2ff770a5a0d272c9c6b2a. 2000 original labelled English film reviews, 3 stratified 1500/500 holdout training splits; original quantized fastText wheel 0.9.2 binary seed49 718004B SHA256 e59c07ea8162ce7565c5fbd49159c33010d7cd0afd9d591f6ffe212838fbe472, roundtrip reload verified, identical source checkpoint SHA in independent CI runs.",
+      "certification_scope": "E3 strict Linux CPU technical: authentic newly trained fastText English movie review sentiment classifier, three overlapping but stratified heldout test splits on exactly the original NLTK movie_reviews dataset; heldout accuracy 0.814-0.840, F1 positive 0.809-0.845; original compressed trained .ftz reproducibly SHA-pinned and archived as GitHub Action evidence.",
+      "certification_limits": "Three overlapping partitions of historical English film reviews, NOT representative notes, general sentiment, Italian, contemporary social content, third-party external heldout corpus, adversarial input or production reliability. Reconstructable training recipe pinned; GitHub Actions weight artifact retention is finite, not an independently published model. Native runtime/APK, real Android ARM64, commercial data/model rights and app integration remain unverified. E3 NOT a recommendation for consumer release.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47218207670",
+        "source_pr_head_sha": "f6c0d025200f3e2afa1fbb5b3d54358025cdadc8",
+        "method": "SHA-locked NLTK source corpus and original fastText C++ supervised train/quantization on three independent train/heldout splits; reloaded .ftz seed49 same SHA across original source training and re-certification runs, all narrow in-domain accuracy and F1 gates pass.",
+        "source_training_run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47215470830",
+        "source_archive_sha256": "a41211ae685019137410268134db6a1a14428c89b671eb83056151a878539008",
+        "checkpoint_artifact_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47215470830/artifacts/15777683631",
+        "selected_seed": 49,
+        "checkpoint_bytes": 718004,
+        "checkpoint_sha256": "e59c07ea8162ce7565c5fbd49159c33010d7cd0afd9d591f6ffe212838fbe472",
+        "original_english_film_reviews": 2000,
+        "split_count": 3,
+        "heldout_per_split": 500,
+        "accuracy": [
+          0.84,
+          0.84,
+          0.814
+        ],
+        "f1_positive": [
+          0.844961,
+          0.836066,
+          0.809035
+        ],
         "android_tested": false
       }
     },

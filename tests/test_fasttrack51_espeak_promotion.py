@@ -32,8 +32,8 @@ class EspeakBilingualE3(unittest.TestCase):
         self.assertFalse(validate(self.registry))
         m=json.loads((ROOT/"reports/FASTTRACK49_CERTIFICATION_MATRIX.json").read_text())
         f=json.loads((ROOT/"reports/FASTTRACK50_FUNCTIONAL_LANES.json").read_text())
-        self.assertEqual(m["counts"]["E3"],22)
-        self.assertEqual(m["counts"]["E0"],29)
+        self.assertEqual(m["counts"]["E3"],23)
+        self.assertEqual(m["counts"]["E0"],28)
         self.assertEqual(f["counts"],m["counts"])
         self.assertEqual(next(x for x in m["models"] if x["id"]=="TAI-041")["lane"],"quality")
 
