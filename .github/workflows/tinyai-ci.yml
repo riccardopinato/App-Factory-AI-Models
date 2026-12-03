@@ -25,6 +25,7 @@ jobs:
       run_fasttrack44_hand_landmarker: ${{ steps.diff.outputs.run_fasttrack44_hand_landmarker }}
       run_fasttrack44_paddle_ocr: ${{ steps.diff.outputs.run_fasttrack44_paddle_ocr }}
       run_fasttrack45_paddle_inference: ${{ steps.diff.outputs.run_fasttrack45_paddle_inference }}
+      run_fasttrack46_paddle_ctc: ${{ steps.diff.outputs.run_fasttrack46_paddle_ctc }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -318,3 +319,18 @@ jobs:
         run: python3 -m pip install --user 'numpy<2' paddlepaddle==3.0.0 Pillow==10.4.0
       - name: Execute actual PaddleCPU model on generated English text image
         run: python3 -m scripts.paddle_ocr_cpu_infer --model-id ${{ matrix.model_id }}
+
+  fasttrack46-paddle-ctc:
+    name: TAI-037 real PaddleOCR English CTC text decode
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack46_paddle_ctc == 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' paddlepaddle==3.0.0 Pillow==10.4.0
+      - name: Decode original model CTC class scores against 12 generated English samples
+        run: python3 -m scripts.paddle_ctc_decode_probe

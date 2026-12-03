@@ -1,0 +1,25 @@
+{
+  "model_id": "TAI-037",
+  "evidence_level": "E3_LINUX_SCOPE_ONLY",
+  "evidence_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47100283914",
+  "actual_source_pr_head": "f9cca128c8fee5266f34038879ed207d8206a763",
+  "original_official_archive_sha256": "42067abe43473ce9d68e3b4bf050765038062acfd810f7e1738af078c3198c8a",
+  "dictionary_sha256": "5662df9d2d03f0e8ca0d3b0649d6acbab904b6a14b3d3521463c71c37c668ce3",
+  "source_transport_pack_bytes": 7833790,
+  "unpacked_deployable_pack_bytes": 7826541,
+  "source_pack_digest": "eb448f05cf56a73247d2ac57b45b64d7fa6af56599aba4ff22aedd56709f7ec9",
+  "runtime": "Linux CPU Paddle3 original PIR JSON",
+  "inputs": 12,
+  "expected_texts": [
+    "HELLO 123",
+    "NOTES",
+    "WORLD DAYS",
+    "123456"
+  ],
+  "font_variants": 3,
+  "normalized_matches": 12,
+  "case_and_punctuation_sensitive_matches": "not certified",
+  "photo_accuracy_tested": false,
+  "device_tested": false,
+  "license_cleared": false
+}

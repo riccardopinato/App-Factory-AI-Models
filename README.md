@@ -4,7 +4,7 @@ Catalogo permanente per modelli ultraleggeri: **meno di 10.000.000 byte** per pe
 
 ## Catalogo al 3 dicembre 2026
 
-**37 voci preservate**: 21 E0, 1 E1 HOLD (TFLM Person Detection su runtime Linux standard), **10 E2** (sorgente/pacchetti e test circoscritti), **5 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
+**37 voci preservate**: 21 E0, 1 E1 HOLD (TFLM Person Detection su runtime Linux standard), **9 E2** (sorgente/pacchetti e test circoscritti), **6 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
 
 - [Catalogo navigabile](docs/CATALOG.md) e [registro canonico con SHA-256](registry/MODELS.json).
 - [Fast Track IA 4.3 — verifica incrementale e nuovi modelli Google](docs/FASTTRACK43_INCREMENTAL.md).
@@ -35,3 +35,5 @@ Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 
 **PP-OCRv4 E2:** detector e riconoscitore inglese invocati realmente su immagini di testo generato tramite CPU Paddle 3: [prova sorgente e output](docs/PADDLE_OCR_CPU_INFERENCE.md). Non ancora trascrizione corretta, OCR completo o Android.
 
 **ELF nativo a 16 KB (non ancora APK):** [prova del binario reale LiteRT 1.0.1](docs/NATIVE_16KB_AAR_AUDIT.md). AAR Google da 6.487.444 B SHA-256 verificato; tre segmenti ARM64 ELF allineati a 16 KB. ZIP APK, 16 KB Android fisico, inferenza e diritti restano da verificare.
+
+**OCR inglese CTC:** [12 immagini generate riconosciute dopo normalizzazione](docs/PADDLE_CTC_FUNCTIONAL.md), test Linux CPU; fase di promozione E3 limitata in corso, nessuna prova su documenti fotografati.

@@ -27,6 +27,7 @@ JOBS = {
     "fasttrack44-hand-landmarker": {"TAI-015"},
     "fasttrack44-paddle-ocr": {"TAI-027", "TAI-037"},
     "fasttrack45-paddle-inference": {"TAI-027", "TAI-037"},
+    "fasttrack46-paddle-ctc": {"TAI-037"},
 }
 CODE_DEPENDENCIES = {
     "pinned-source-check": {"scripts/fetch_source_pack.py"},
@@ -43,6 +44,7 @@ CODE_DEPENDENCIES = {
     "fasttrack44-hand-landmarker": {"scripts/hand_landmarker_probe.py"},
     "fasttrack44-paddle-ocr": {"scripts/paddle_ocr_pack_probe.py"},
     "fasttrack45-paddle-inference": {"scripts/paddle_ocr_cpu_infer.py"},
+    "fasttrack46-paddle-ctc": {"scripts/paddle_ctc_decode_probe.py"},
 }
 GLOBAL_SOURCE_DEPENDENCIES = {"scripts/pack_store.py", "scripts/fetch_source_pack.py"}
 CRITICAL_MODEL_FIELDS = {
