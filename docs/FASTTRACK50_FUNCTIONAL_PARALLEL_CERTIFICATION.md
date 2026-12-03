@@ -10,9 +10,9 @@
 | Audio e voce | 17 | 9 | 0 | **1** | 7 | 0 | **TAI-030 VAD HOLD**: voce/rumore/silenzio con frontend originale; gli altri E3 su corpus indipendenti |
 | Testo e NLP | 5 | 1 | 0 | 0 | 4 | 0 | Accuratezza lingue su frasi brevi e confronto semantico italiano |
 | OCR/documenti | 4 | 2 | 0 | 0 | 2 | 0 | Dataset documenti annotati, scoring riconoscitore e detector |
-| Generazione di testo | 3 | 3 | 0 | 0 | 0 | 0 | Prima identificare checkpoint e tokenizer completi sotto 10 MB |
+| Generazione di testo | 3 | 1 | 0 | 0 | 2 | 0 | TAI-016 e TAI-017: prove E3 Linux INT8 limitate a tre prompt, prossimo test su dataset indipendenti |
 | Sensori/dati tabellari | 6 | 6 | 0 | 0 | 0 | 0 | Dataset per manutenzione/anomalie, training data leakage, target/app specifici |
-| **Totale** | **52** | **27** | **0** | **1** | **24** | **0** | |
+| **Totale** | **52** | **25** | **0** | **1** | **26** | **0** | |
 
 `registry/MODELS.json` resta l'unica source of truth degli stadi. Il nuovo [registro derivato delle corsie](../reports/FASTTRACK50_FUNCTIONAL_LANES.json) viene rigenerato da `scripts/fasttrack50_functional_lanes.py` e verifica l'assegnazione **esatta una volta** di tutti i 52 ID. Le corsie non sono rami Git permanenti: sono unità di lavoro, PR indipendenti per le modifiche reali e job CI separati (niente sei copie divergenti di un catalogo).
 
@@ -57,3 +57,7 @@ La [CI originale https://github.com/riccardopinato/App-Factory-AI-Models/actions
 ## Batch 07 — TAI-052 E3 Linux reale per stile con due reti TFLite quantizzate
 
 [Originale CI https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47221301650](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47221301650) PASS: due checkpoint Google Magenta originali 3.113.236 byte totali con hash SHA256 indipendenti, I/O float32 e kernel interni INT8, 2 foto originali SHA-pinned × 2 riferimenti di stile, 4 output RGB non banali e sensibili allo stile. Qualità artistica, Android, diritti commerciali e runtime completo non certificati.
+
+## Batch 08 — TAI-016 e TAI-017 Linux INT8 TinyStories E3 (solo tre prompt)
+
+[Originali due CI dei modelli, PASS](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47227891726): conversione riproducibile di safetensors originali e SHA-pinned in archivio INT8 personalizzato con tokenizer/config inclusi. TAI-016 **3.385.114 byte**, SHA256 `aef091c2f4fb86a0c8917ff534390787ef2f2f02af0e8dd3113e9eaa6c2f77db`; TAI-017 **7.179.947 byte**, SHA256 `606686c4aa51708f0555e58fb148ef01ec5ee916eeeaefae471306e6d94c4f79`. Ambedue: GPTNeo originale vs ricostruito INT8 su tre incipit inglesi, top1 3/3 identico e cosine logits >0,998, 18 token generati. Esperimento su prompt scelti non è una valutazione linguistica generale. Runtime completo, ricostruzione tokenizer offline, device Android, usabilità commerciale e benchmark indipendenti sono gate separati. E3 SOLO funzionalità originale Linux e prova di dimensione.
