@@ -8,6 +8,8 @@ import urllib.request
 from urllib.parse import urlparse
 
 URL = "https://tfhub.dev/google/lite-model/movenet/singlepose/lightning/tflite/int8/4?lite-format=tflite"
+EXPECTED_SHA = "cd7cc22fa946e5d146a7b98d496853e1923e22828d3972d579973f27f91bb105"
+EXPECTED_BYTES = 2_894_840
 
 def run():
     import numpy as np
@@ -23,6 +25,8 @@ def run():
     if len(data)>=10_000_000 or data[4:8]!=b"TFL3":
         raise ValueError(f"not a <10MB TFLite checkpoint, response bytes={len(data)}")
     digest=hashlib.sha256(data).hexdigest()
+    if digest != EXPECTED_SHA or len(data) != EXPECTED_BYTES:
+        raise ValueError("official checkpoint changed from pinned version")
     interpreter=tflite.Interpreter(model_content=data,num_threads=2)
     interpreter.allocate_tensors()
     inputs=interpreter.get_input_details()
