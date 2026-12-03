@@ -54,3 +54,85 @@ jobs:
         run: python3 -m pip install --user 'numpy<2' fasttext-wheel==0.9.2
       - name: Observe actual compressed model bytes and run inference on four languages
         run: python3 -m scripts.fasttext_lid_smoke --expected-sha256 8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83
+
+  microspeech-classifier-inference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install Linux test-only TFLite runtime
+        run: python3 -m pip install 'numpy<2' tflite-runtime==2.14.0
+      - name: Fetch and authenticate pinned official 18.8kB classifier
+        run: python3 -m scripts.fetch_source_pack --model-id TAI-013 --output-dir build/source-tai013
+      - name: Run real classifier graph on synthetic spectrogram
+        run: |
+          python3 scripts/tflite_microspeech_probe.py \
+            --model build/source-tai013/assets/micro_speech_quantized.tflite \
+            --sha256 09e5e2a9dfb2d8ed78802bf18ce297bff54281a66ca18e0c23d69ca14f822a83
+
+  flutter-adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          cache: true
+      - name: Flutter dependency resolution and static analysis
+        working-directory: packages/tinyai_flutter
+        run: |
+          flutter pub get
+          dart analyze --fatal-infos lib test
+      - name: Dart adapter unit tests against synthetic buffers
+        working-directory: packages/tinyai_flutter
+        run: flutter test
+      - name: Generate isolated Android debug build and measure runtime package delta
+        run: |
+          flutter create --platforms=android --project-name=tinyai_smoke build/tinyai_smoke
+          cd build/tinyai_smoke
+          flutter build apk --debug
+          cp build/app/outputs/flutter-apk/app-debug.apk ../baseline.apk
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("pubspec.yaml")
+          source=p.read_text()
+          match="dependencies:\n  flutter:"
+          assert match in source
+          p.write_text(source.replace(match, "dependencies:\n  tinyai_flutter:\n    path: ../../packages/tinyai_flutter\n  flutter:", 1))
+          m=Path("lib/main.dart")
+          content=m.read_text()
+          m.write_text("import 'package:tinyai_flutter/tinyai_flutter.dart';\n"+content.replace("void main() {", "void main() {\n  assert(TinyAiModelSession.maxPackBytes == 10000000);", 1))
+          k=Path("android/app/build.gradle.kts")
+          if k.exists():
+              k.write_text(k.read_text().replace("minSdk = flutter.minSdkVersion", "minSdk = 26"))
+          else:
+              g=Path("android/app/build.gradle")
+              if g.exists(): g.write_text(g.read_text().replace("minSdkVersion flutter.minSdkVersion", "minSdkVersion 26"))
+          PY
+          flutter pub get
+          flutter build apk --debug
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=Path("../baseline.apk");q=Path("build/app/outputs/flutter-apk/app-debug.apk")
+          assert p.exists() and q.exists()
+          r={"build_type":"debug","baseline_bytes":p.stat().st_size,"tinyai_bytes":q.stat().st_size,
+             "delta_bytes":q.stat().st_size-p.stat().st_size,
+             "tinyai_apk_sha256":hashlib.sha256(q.read_bytes()).hexdigest(),
+             "model_included":False,"physical_device_tested":False}
+          Path("../flutter-apk-delta.json").write_text(json.dumps(r,indent=2))
+          print("FLUTTER_ANDROID_DEBUG_BUILD_AND_APK_DELTA",json.dumps(r,sort_keys=True))
+          PY
+      - name: Preserve Android debug APK and baseline measurement
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tinyai-flutter-android-debug-reference
+          path: |
+            build/tinyai_smoke/build/app/outputs/flutter-apk/app-debug.apk
+            build/flutter-apk-delta.json
+          if-no-files-found: error
+          retention-days: 7

@@ -17,3 +17,7 @@
 - Keep source commit, verified binary, native runtime and actual consumer evidence separately in every record.
 
 - [x] P0 / Phase 2 (fastText exploratory pilot) — Actually download `lid.176.ftz`, measure 938,013 B, record SHA-256 and execute English/Italian/French/Spanish sample inference in Linux CI; pin digest in later CI. Still **not** an Android or Flutter implementation.
+
+- [x] P0 / Personal library — Imported 15 previously mentioned/split families, **28 total**, without claiming binary licenses or accuracy. Added append-only `register_candidate` CLI and user-facing GitHub Issue template.
+- [ ] P1 / Flutter adapter — Experimental `packages/tinyai_flutter` source written with SHA-256 verified-byte loading, fake backend unit tests and an Android CI APK build/delta job. **Needs exact-head green results before checked off.**
+- [ ] P1 / TFLM graph inference — Python tflite-runtime probe on pinned English Micro Speech classifier synthetic spectrogram. Needs successful CI. This does not constitute spoken-audio recognition.

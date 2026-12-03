@@ -6,3 +6,7 @@
 4. Never commit model weights or third-party licenses by assumption. Check per-asset reuse rights. No secrets, copyrighted training data or personally identifiable app contents.
 5. The 10,000,000-byte limit is exclusive and includes required non-runtime assets; record total APK delta separately.
 6. Prefer one cumulative PR per cohort; tests must pass on final head before merge. Check upstream changes incrementally.
+
+7. Catalog intake is append-only. Every user-proposed model or family stays registered, including rejected/HOLD/obsolete ones. Use stable IDs, deduplicate names, preserve earlier evidence, and record product decisions independently of E0–E5.
+8. Use `python3 -m scripts.register_candidate` for new proposals; never drop candidates just to make the eligible count look higher. Do not equate catalogue entry with certified model or complete asset pack.
+9. Flutter adapters must report actual native runtime/APK delta; no production app integration without task-specific licenses and separate consumer tests.
