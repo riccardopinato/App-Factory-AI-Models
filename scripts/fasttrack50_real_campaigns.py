@@ -38,7 +38,7 @@ MOVIE_URL=f"https://raw.githubusercontent.com/nltk/nltk_data/{MOVIE_REV}/package
 def fetch(url,cap):
     allowed={
         POSE_URL,PORTRAIT_URL,PERSON_URL,OCR_URL,SENSOR_URL,MOVIE_URL,
-        f"https://huggingface.co/api/models/{TINY_REPO}/revision/{TINY_REV}",
+        f"https://huggingface.co/api/models/{TINY_REPO}/revision/{TINY_REV}?blobs=true",
     }
     if url not in allowed: raise ValueError("unapproved source URL "+url)
     if not url.startswith("https://"): raise ValueError("HTTPS required")
@@ -233,7 +233,7 @@ def ocr():
 def generative():
     """Authenticated exact-revision TinyStories model metadata + total weights/tokenizer budget."""
     model_row("TAI-016")
-    url=f"https://huggingface.co/api/models/{TINY_REPO}/revision/{TINY_REV}"
+    url=f"https://huggingface.co/api/models/{TINY_REPO}/revision/{TINY_REV}?blobs=true"
     meta=json.loads(fetch(url,500000))
     if meta.get("sha")!=TINY_REV:
         raise ValueError("Hugging Face source revision not exact")
@@ -275,6 +275,7 @@ def sensor():
     if not required<=set(df.columns) or len(df)!=10000:
         raise AssertionError("AI4I source schema or rows drift")
     X=df[cols].astype("float32").copy()
+    X.columns=["air_temp_K","process_temp_K","rotational_speed_rpm","torque_Nm","tool_wear_min"]
     X["Type_L"]= (df["Type"]=="L").astype("float32")
     X["Type_M"]= (df["Type"]=="M").astype("float32")
     X["Type_H"]= (df["Type"]=="H").astype("float32")
