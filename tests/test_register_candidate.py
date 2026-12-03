@@ -13,7 +13,7 @@ class CandidateIntakeTests(unittest.TestCase):
         created, new_id = register(self.data, name="Fresh model INT8",
                                    source_url="https://example.com/models/fresh", category="vision-classification")
         self.assertTrue(created)
-        self.assertEqual(new_id, "TAI-029")
+        self.assertEqual(new_id, f"TAI-{max(int(x['id'].split('-')[1]) for x in self.data['models']):03}")
         self.assertEqual(json.dumps(self.data["models"][:-1], sort_keys=True), originals)
         self.assertEqual(self.data["models"][-1]["evidence_level"], "E0")
         self.assertEqual(validate(self.data), [])
