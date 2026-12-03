@@ -36,7 +36,7 @@ def source_data(task):
   name=next((x for x in names if x.lower().endswith("data_banknote_authentication.txt")),None)
   if not name:raise ValueError("official banknote dataset file missing")
   lines=z.read(name).decode().splitlines()
-  arr=np.array([list(map(float,row)) for row in csv.reader(lines) if row.strip()],dtype=np.float64)
+  arr=np.array([list(map(float,row)) for row in csv.reader(lines) if row],dtype=np.float64)
   if arr.shape!=(1372,5):raise ValueError("original UCI banknote dimensions changed")
   x,y=arr[:,:4],arr[:,4].astype(int)
   return x,y,[{"url":SOURCES["banknote"],"sha256":digest,"archive_bytes":len(raw)}],"UCI-267 banknote wavelet authentic/counterfeit"
