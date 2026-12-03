@@ -22,7 +22,7 @@
 - Official Git commit `70f1d256acd4b34a572f999a05c87bf00b67730d`, `model_version` file resolves weights archive SHA-256 `0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37`.
 - `scripts/rnnoise_source_discovery.py` downloads official Xiph binary transport archive, checks the published digest, enumerates non-executable tar members without extracting. This **is not inference or audio quality proof**.
 - RNNoise README explicitly states `autogen.sh` downloads official model files; weights are NOT in Git repository. The source COPYING license is not an independent rights grant for a specific weights archive. Redistribution requires review.
-- Record exact source size, files and checksums from CI before E1 promotion.
+- Bounded discovery recorded the official transport archive exceeding 50 MB. This is **not the optimized weights-pack size**. Keep **E0 HOLD**, do not attribute any binary, actual inference or distribution rights. The probe now exits as a documented HOLD when its 10 MB discovery cap is exceeded.
 
 ## TAI-045 FSRCNN and TAI-046 ESPCN — research pending exact checkpoint
 
