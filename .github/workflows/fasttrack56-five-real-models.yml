@@ -1,0 +1,68 @@
+name: TinyAI FastTrack 5.6 — one PR, five real model training lanes
+on:
+  pull_request:
+    paths:
+      - 'scripts/fasttrack56_*.py'
+      - '.github/workflows/fasttrack56-five-real-models.yml'
+      - 'docs/FASTTRACK56_FIVE_REAL_MODELS.md'
+      - 'registry/MODELS.json'
+      - 'tests/test_fasttrack56_real_e3_scope.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-model-training:
+    name: Five parallel original model quality gates / ${{ matrix.model }}
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        model: [TAI-012, TAI-018, TAI-020, TAI-021, TAI-023]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.11'
+      - name: Install original CPU inference and validation dependencies
+        run: |
+          python3 -m pip install --user 'numpy==1.26.4' 'scikit-learn==1.5.2'
+          if [[ "${{ matrix.model }}" == "TAI-012" || "${{ matrix.model }}" == "TAI-018" ]]; then
+            python3 -m pip install --user 'xgboost==2.1.4'
+          else
+            python3 -m pip install --user 'tensorflow-cpu==2.16.2' 'scipy==1.14.1'
+          fi
+      - name: Train, deserialize, evaluate original task-specific model with independent holdout
+        run: |
+          set -euo pipefail
+          case "${{ matrix.model }}" in
+            TAI-012|TAI-018)
+              python3 -m scripts.fasttrack56_tabular_real --model "${{ matrix.model }}" ;;
+            TAI-020|TAI-023)
+              python3 -m scripts.fasttrack56_har_int8 --model "${{ matrix.model }}" ;;
+            TAI-021)
+              python3 -m scripts.fasttrack56_keyword_int8 ;;
+            *) exit 2 ;;
+          esac
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fasttrack56-${{ matrix.model }}-real-source-training
+          path: |
+            build/fasttrack56/${{ matrix.model }}/report.json
+            build/fasttrack56/${{ matrix.model }}/model_int8.tflite
+            build/fasttrack56/${{ matrix.model }}/preprocess.json
+            build/fasttrack56/${{ matrix.model }}/frontend.json
+            build/fasttrack56/${{ matrix.model }}/seed-17.ubj
+          if-no-files-found: warn
+          retention-days: 30
+  batch-gate:
+    needs: [original-model-training]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: All 5 independent training experiments must complete without errors
+        env:
+          MATRIX_RESULT: ${{ needs.original-model-training.result }}
+        run: test "$MATRIX_RESULT" = success
