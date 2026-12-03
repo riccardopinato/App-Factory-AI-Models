@@ -761,3 +761,131 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Validate only this family's original models and stage gates
         run: python3 -m scripts.fasttrack50_functional_lanes --lane ${{ matrix.family }}
+  fasttrack50-real-vision:
+    name: Fast Track 5.0 real vision candidate source and functional trial
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install only vision model runtime requirements
+        run: python3 -m pip install --user 'numpy<2' mediapipe==0.10.21 pillow==10.4.0
+      - name: Execute original source or actual trained model vision lane and persist evidence
+        run: python3 -m scripts.fasttrack50_real_campaigns --lane vision
+      - name: Save independent model/data source and functional test JSON
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack50-real-vision-source-evidence
+          path: build/fasttrack50-real/vision.json
+          if-no-files-found: warn
+          retention-days: 30
+  fasttrack50-real-audio:
+    name: Fast Track 5.0 real audio candidate source and functional trial
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install only audio model runtime requirements
+        run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 pymicro-features==2.0.2 scipy==1.14.1
+      - name: Execute original source or actual trained model audio lane and persist evidence
+        run: python3 -m scripts.fasttrack50_real_campaigns --lane audio
+      - name: Save independent model/data source and functional test JSON
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack50-real-audio-source-evidence
+          path: build/fasttrack50-real/audio.json
+          if-no-files-found: warn
+          retention-days: 30
+  fasttrack50-real-text:
+    name: Fast Track 5.0 real text candidate source and functional trial
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install only text model runtime requirements
+        run: python3 -m pip install --user 'numpy<2' fasttext-wheel==0.9.2 scikit-learn==1.5.2
+      - name: Execute original source or actual trained model text lane and persist evidence
+        run: python3 -m scripts.fasttrack50_real_campaigns --lane text
+      - name: Save independent model/data source and functional test JSON
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack50-real-text-source-evidence
+          path: build/fasttrack50-real/text.json
+          if-no-files-found: warn
+          retention-days: 30
+  fasttrack50-real-ocr:
+    name: Fast Track 5.0 real ocr candidate source and functional trial
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Execute original source or actual trained model ocr lane and persist evidence
+        run: python3 -m scripts.fasttrack50_real_campaigns --lane ocr
+      - name: Save independent model/data source and functional test JSON
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack50-real-ocr-source-evidence
+          path: build/fasttrack50-real/ocr.json
+          if-no-files-found: warn
+          retention-days: 30
+  fasttrack50-real-generative:
+    name: Fast Track 5.0 real generative candidate source and functional trial
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Execute original source or actual trained model generative lane and persist evidence
+        run: python3 -m scripts.fasttrack50_real_campaigns --lane generative
+      - name: Save independent model/data source and functional test JSON
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack50-real-generative-source-evidence
+          path: build/fasttrack50-real/generative.json
+          if-no-files-found: warn
+          retention-days: 30
+  fasttrack50-real-sensor:
+    name: Fast Track 5.0 real sensor candidate source and functional trial
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install only sensor model runtime requirements
+        run: python3 -m pip install --user 'numpy<2' pandas==2.2.3 scikit-learn==1.5.2 xgboost==2.1.4
+      - name: Execute original source or actual trained model sensor lane and persist evidence
+        run: python3 -m scripts.fasttrack50_real_campaigns --lane sensor
+      - name: Save independent model/data source and functional test JSON
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack50-real-sensor-source-evidence
+          path: build/fasttrack50-real/sensor.json
+          if-no-files-found: warn
+          retention-days: 30

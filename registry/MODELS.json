@@ -695,6 +695,17 @@
         "original_weights_over_size_cap": true,
         "quantized_checkpoint_found": false,
         "full_quantized_pack_verified": false
+      },
+      "fasttrack50_real_batch01": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47141045521",
+        "lane": "generative",
+        "repository": "roneneldan/TinyStories-1M",
+        "source_revision": "31b56c644cc4c1a22fab966be0dff14c8e997b2f",
+        "original_pytorch_weights_bytes": 48578813,
+        "original_pytorch_weights_lfs_sha256": "07f9609ea882b8163ff3b23d40e2b82cb715d409631beb15c84b164f3877dae7",
+        "original_checkpoint_and_tokenizer_bytes": 51943120,
+        "under_10mb": false,
+        "result": "E0_HOLD_ORIGINAL_FLOAT_PACK_OVER_BUDGET_QUANTIZED_CHECKPOINT_NOT_TESTED"
       }
     },
     {
@@ -759,7 +770,23 @@
       "intake_status": "TRAINING_REQUIRED",
       "intake_reason": "XGBoost artifact needs input schema, labeled task dataset, trained file, independent accuracy/size validation.",
       "intake_reviewed_at": "2026-12-03",
-      "decision_reason": "XGBoost artifact needs input schema, labeled task dataset, trained file, independent accuracy/size validation."
+      "decision_reason": "XGBoost artifact needs input schema, labeled task dataset, trained file, independent accuracy/size validation.",
+      "fasttrack50_real_batch01": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47141045521",
+        "lane": "sensor",
+        "source": "jackquill/ai4i-predictive-maintenance",
+        "source_revision": "39c054c6c16d49575d130280624a9b5905901148",
+        "dataset_sha256": "59db4f1d9c34c58136d89e5a006ec190dcea19e9dbea74f6b3b0c6f22a44d183",
+        "records": 10000,
+        "holdout_records": 2000,
+        "synthetic_industrial_dataset": true,
+        "source_prototype_ap": 0.682422,
+        "source_prototype_roc_auc": 0.965511,
+        "source_prototype_f1": 0.455882,
+        "source_prototype_recall": 0.911765,
+        "serialized_booster_bytes": 104332,
+        "result": "E0_HOLD_NOT_BATTERY_GUARD_DEVICE_DATASET_OR_APP_DOMAIN"
+      }
     },
     {
       "id": "TAI-019",
@@ -945,7 +972,22 @@
       "intake_status": "TRAINING_REQUIRED",
       "intake_reason": "fastText compressed sentiment model must be trained on task-specific labeled dataset; fastText LID TAI-001 is unrelated.",
       "intake_reviewed_at": "2026-12-03",
-      "decision_reason": "fastText compressed sentiment model must be trained on task-specific labeled dataset; fastText LID TAI-001 is unrelated."
+      "decision_reason": "fastText compressed sentiment model must be trained on task-specific labeled dataset; fastText LID TAI-001 is unrelated.",
+      "fasttrack50_real_batch01": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47141045521",
+        "lane": "text",
+        "training_dataset": "NLTK movie_reviews 2000 labelled English film reviews",
+        "source_revision": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+        "original_archive_sha256": "a41211ae685019137410268134db6a1a14428c89b671eb83056151a878539008",
+        "train": 1500,
+        "heldout": 500,
+        "observed_accuracy": 0.856,
+        "observed_f1_positive": 0.85366,
+        "trained_uncompressed_model_bytes": 194790018,
+        "trained_supervised_quantized_ftz_bytes": 700171,
+        "result": "E0_HOLD_NEWLY_TRAINED_LAB_MODEL_NOT_REGISTERED_ORIGINAL_WEIGHTS",
+        "android_tested": false
+      }
     },
     {
       "id": "TAI-026",
@@ -1054,7 +1096,17 @@
       "decision_reason": "PaddleOCR lists PP-OCRv4 mobile recognizer 10.5MB and English variant 7.5MB; specific language and dictionary may change admissibility; verify full pack.",
       "related_model_ids": [
         "TAI-037"
-      ]
+      ],
+      "fasttrack50_real_batch01": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47141045521",
+        "lane": "ocr",
+        "published_checkpoint": "ch_PP-OCRv4_rec_infer.tar",
+        "source_sha256": "830ea228e20c2b30c4db9666066c48512f67a63f5b1a32d0d33dc9170040ce7d",
+        "download_bytes": 10977280,
+        "original_extracted_model_bytes": 10966951,
+        "complete_model_under_10mb": false,
+        "result": "E0_HOLD_PUBLISHER_ORIGINAL_RECOGNIZER_EXCEEDS_BUDGET_BEFORE_RUNTIME_AND_DICTIONARY"
+      }
     },
     {
       "id": "TAI-029",
@@ -1223,7 +1275,7 @@
         "sliding_window_size": 5,
         "tensor_arena_size_bytes": 16772,
         "upstream_audio_process": "mono 16000Hz, micro_speech preprocessor 40 spectrogram features, 30ms windows/10ms stride, streaming model consumes 3 features per invocation (from upstream microWakeWord README)",
-        "e3_gate_status": "E2_HOLD_EXACT_FRONTEND_DEMONSTRATED_SILENCE_FALSE_ACTIVATION_AND_SPEECH_FALSE_REJECTION",
+        "e3_gate_status": "E2_HOLD_BATCH50_NINE_REAL_WAVEFORM_GAIN_EXPERIMENTS_FOUR_FAILURES",
         "note": "These are source manifest/config audit facts, not recorded real audio inference or wake detection quality."
       },
       "audio_diagnostic_batch04": {
@@ -1256,7 +1308,26 @@
         "spoken_no_max_window_mean": 0.013281,
         "model_input_quantization": "original publisher truncating cast"
       },
-      "decision_reason": "Real original C microfrontend and stateful official model demonstrated VAD positive yes 0.996094, missed spoken no (0.013281 mean), and false activation on original silence (0.633594 mean > 0.5 published cutoff). No E3 until actual negative and positive recognition improve, no checkpoint substitution without new provenance."
+      "decision_reason": "Real original C microfrontend and stateful official model demonstrated VAD positive yes 0.996094, missed spoken no (0.013281 mean), and false activation on original silence (0.633594 mean > 0.5 published cutoff). No E3 until actual negative and positive recognition improve, no checkpoint substitution without new provenance.",
+      "fasttrack50_real_batch01": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47141045521",
+        "lane": "audio",
+        "source_model_sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+        "num_original_recordings": 3,
+        "gain_variants": [
+          1,
+          0.5,
+          0.25
+        ],
+        "observations": 9,
+        "speech_detected": 3,
+        "speech_total": 6,
+        "silence_correct": 2,
+        "silence_total": 3,
+        "wrong_cases": 4,
+        "result": "E2_HOLD_SOURCE_VAD_FAILS_SPEECH_AND_SILENCE",
+        "audio_accuracy_independent_corpus": false
+      }
     },
     {
       "id": "TAI-031",
@@ -2162,22 +2233,58 @@
       "category": "vision-pose-estimation",
       "source_url": "https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker",
       "license": "unknown",
-      "license_status": "unreviewed",
-      "evidence_level": "E0",
-      "size_note": "P1; total task asset may contain multiple network components; check complete .task bytes not just backbone.",
+      "license_status": "pretrained_weights_rights_review_required",
+      "evidence_level": "E3",
+      "size_note": "E3 narrowly scoped Linux original Google MediaPipe Pose Landmarker Lite Task 5,777,746B pinned SHA256; source-locked human exercise photo and Google portrait each yield 1 pose with 33 landmarks; plain white 384x384 yields zero; no annotated errors or ARM64/device performance; full runtime size and weights license not approved.",
       "app_candidates": [
         "FrameLab",
         "Trailpath"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 5777746,
+      "pack_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "User proposal 2026-12-03: eight sub-10MB AI categories; unverified model family",
-      "kind": "unverified_user_proposal"
+      "kind": "unverified_user_proposal",
+      "source_artifact_url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task",
+      "model_asset_kind": "mediapipe_task_bundle_zip",
+      "source_type": "publisher_sha256",
+      "source_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "source_assets": [
+        {
+          "path": "pose_landmarker_lite.task",
+          "bytes": 5777746,
+          "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a"
+        }
+      ],
+      "source_total_bytes": 5777746,
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47141045521",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47141045521",
+      "upstream_test_path": "scripts/fasttrack50_real_campaigns.py --lane vision",
+      "test_scope": "Google MediaPipe Python Tasks CPU 0.10.21; pinned model SHA256 and real 725960B Pexels person photograph SHA256 4dbdf2..., pinned Google portrait SHA256 a6f11e..., each yields 1 body pose with 33 landmarks; generated white 384x384 negative yields zero poses.",
+      "certification_scope": "Technical E3 narrow Linux CPU: original publisher MediaPipe Pose Landmarker Lite 5,777,746-byte FP16 task, SHA 59929e1d..., actual in-memory MediaPipe PoseLandmarker.create_from_options image model, two distinct SHA256-pinned human photographs detected with 33 pose landmarks each, synthetic white negative zero; not general mAP accuracy.",
+      "certification_limits": "Two original human photographs and one synthetic white negative, no independent annotated joint positions, tracking accuracy, mobile ARM64 profiling, complete runtime and app packaging, pretrained weights rights/attribution, commercial redistribution clearance or consumer integration.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47141045521",
+        "source_pr_head_sha": "a12fe7f6ae5ef758aba2a324b05baf75c4f62d34",
+        "method": "Original publisher exact-byte SHA-256 pinned MediaPipe Tasks 0.10.21 CPU real person/portrait/blank inference, 33 landmarks positive / zero poses negative, independent job."
+      },
+      "fasttrack50_real_batch01": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47141045521",
+        "lane": "vision",
+        "models_count": 1,
+        "original_model_bytes": 5777746,
+        "source_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+        "image_real_positive_count": 2,
+        "positive_pose_detections": 2,
+        "negative_blank_pose_detections": 0,
+        "landmarks_per_detection": 33,
+        "android_tested": false
+      }
     },
     {
       "id": "TAI-049",
