@@ -21,8 +21,12 @@ TARGETS = {
 
 
 def run(args,cwd=None,timeout=900):
-    return subprocess.run(args,cwd=cwd,check=True,timeout=timeout,text=True,
-                          stdout=subprocess.PIPE,stderr=subprocess.STDOUT).stdout
+    p=subprocess.run(args,cwd=cwd,check=False,timeout=timeout,text=True,
+                          stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    if p.returncode!=0:
+        print("UPSTREAM_NATIVE_COMMAND_FAIL "+json.dumps({"cmd":args,"exit":p.returncode,"tail":p.stdout[-7000:] if p.stdout else ""}),flush=True)
+        raise subprocess.CalledProcessError(p.returncode,args)
+    return p.stdout
 
 
 def main():
