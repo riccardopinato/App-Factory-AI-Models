@@ -25,3 +25,5 @@ Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 
 **MobileNetV2 INT8 (TAI-008)**: variante originale Google Coral da 3,605,643 byte con etichette e inferenza reale sul campione Google Coral, E3 strettamente limitato; qualità generalizzata e licenza dei pesi ancora da verificare. [Lotto](docs/FASTTRACK43_MOBILENETV2.md).
 
 **Fast Track IA 4.4:** [triage dei 23 candidati E0](docs/FASTTRACK44_E0_INTAKE.md), senza ripetere verifiche su donor invariati. [Report JSON](reports/FASTTRACK44_E0_23_TRIAGE.json). Hand Landmarker FP16 TAI-015 E3 circoscritto: immagine originale Google con 2 mani e 21 landmark ciascuna, immagine vuota con 0 mani. Licenza e Android ancora aperti.
+
+**Runtime Android laboratorio:** [benchmark ARM64 release CPU-only](docs/ARM64_CPU_RUNTIME_BENCHMARK.md) e [misure JSON](reports/ARM64_CPU_TFLITE_2026-12-03.json). Delta APK +3,592,554 byte rispetto a Flutter release ARM64 base, senza GPU; inferenza fisica E4 e compatibilità 16KB non ancora verificate. Il benchmark pesante si avvia manualmente solo quando necessario.

@@ -1,0 +1,29 @@
+name: TinyAI CPU ARM64 release laboratory
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arm64-cpu-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          cache: true
+      - name: Fetch official, already-pinned tiny speech model bytes
+        run: python3 -m scripts.fetch_source_pack --model-id TAI-013 --output-dir build/source-tai013
+      - name: Measure real release ARM64 APK delta with CPU-only native bridge
+        run: |
+          python3 -m scripts.measure_arm64_runtime \
+            --model-path build/source-tai013/assets/micro_speech_quantized.tflite \
+            --build-dir build/arm64-cpu-benchmark
+      - name: Preserve measurement data only (no redistributed model or APK)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tinyai-arm64-cpu-measurement
+          path: build/arm64-cpu-benchmark/report.json
+          retention-days: 30
+          if-no-files-found: error
