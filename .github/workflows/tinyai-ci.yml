@@ -889,3 +889,29 @@ jobs:
           path: build/fasttrack50-real/sensor.json
           if-no-files-found: warn
           retention-days: 30
+
+  fasttrack50-vad-headtohead:
+    name: FastTrack 5.0 pinned VAD head-to-head diagnostic (no promotion)
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install original isolated CPU runtimes and C frontend
+        run: |
+          python3 -m pip install --user 'numpy<2' onnxruntime==1.20.1 tflite-runtime==2.14.0 pymicro-features==2.0.2
+      - name: Fetch SHA-pinned Silero model
+        run: python3 -m scripts.fetch_source_pack --model-id TAI-002 --output-dir build/silero-compare
+      - name: Infer both publisher models on the same nine SHA-pinned WAV/gain combinations
+        run: |
+          python3 -m scripts.fasttrack50_vad_headtohead --silero-model build/silero-compare/assets/silero_vad.onnx
+      - name: Archive numeric evidence even if thresholds do not pass
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack50-vad-headtohead
+          path: build/fasttrack50-vad-headtohead.json
+          if-no-files-found: warn
+          retention-days: 30
