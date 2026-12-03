@@ -30,6 +30,9 @@ jobs:
       run_wave2_selfie_segmentation: ${{ steps.diff.outputs.run_wave2_selfie_segmentation }}
       run_wave2_movenet_discovery: ${{ steps.diff.outputs.run_wave2_movenet_discovery }}
       run_wave2_rnnoise_source: ${{ steps.diff.outputs.run_wave2_rnnoise_source }}
+      run_wave3_real_pose: ${{ steps.diff.outputs.run_wave3_real_pose }}
+      run_wave3_fsrcnn_real: ${{ steps.diff.outputs.run_wave3_fsrcnn_real }}
+      run_wave3_espcn_real: ${{ steps.diff.outputs.run_wave3_espcn_real }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -407,3 +410,48 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Fetch and authenticate publisher archive against official model_version
         run: python3 -m scripts.rnnoise_source_discovery
+
+  wave3-real-pose:
+    name: TAI-047 MoveNet original human photo, mirror and blank
+    needs: impact
+    if: needs.impact.outputs.run_wave3_real_pose == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 opencv-python-headless==4.10.0.84
+      - name: Original TF fitness photograph + mirror + blank confidence and geometry
+        run: python3 -m scripts.movenet_real_pose_probe
+
+  wave3-fsrcnn-real:
+    name: TAI-045 FSRCNN x3 original frozen graph on real photo vs bicubic
+    needs: impact
+    if: needs.impact.outputs.run_wave3_fsrcnn_real == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' opencv-contrib-python-headless==4.10.0.84
+      - name: Fetch frozen graph, verify fixed real photo and measure PSNR/SSIM vs bicubic
+        run: python3 -m scripts.superres_real_image_probe --model-id TAI-045
+
+  wave3-espcn-real:
+    name: TAI-046 ESPCN x3 original frozen graph on real photo vs bicubic
+    needs: impact
+    if: needs.impact.outputs.run_wave3_espcn_real == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' opencv-contrib-python-headless==4.10.0.84
+      - name: Fetch frozen graph, verify fixed real photo and measure PSNR/SSIM vs bicubic
+        run: python3 -m scripts.superres_real_image_probe --model-id TAI-046
