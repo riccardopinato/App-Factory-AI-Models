@@ -15,8 +15,8 @@ class FastTrack44TriageTests(unittest.TestCase):
         # Historical triage report is immutable; later waves may advance only
         # explicitly audited IDs without retroactively rewriting the old 23.
         wave48_progress = {
-            "TAI-016": "EXACT_QUANTIZED_CHECKPOINT_MISSING_ORIGINAL_PYTORCH_OVER_CAP",
-            "TAI-017": "EXACT_QUANTIZED_CHECKPOINT_MISSING_ORIGINAL_PYTORCH_OVER_CAP",
+            "TAI-016": "SOURCE_PINNED_LAB_INT8_E3_NARROW_LINUX_CPU",
+            "TAI-017": "SOURCE_PINNED_LAB_INT8_E3_NARROW_LINUX_CPU",
             "TAI-027": "EXACT_SOURCE_PACK_E3_SINGLE_REAL_DEMO_DB_DETECTION_ONLY",
         }
         for row in triage["records"]:
@@ -28,8 +28,11 @@ class FastTrack44TriageTests(unittest.TestCase):
                     self.assertEqual(obj["pack_verified_bytes"],4_923_617)
                     self.assertIn("certification_evidence",obj)
                 else:
-                    self.assertEqual(obj["evidence_level"],"E0")
-                    self.assertEqual(obj["catalog_status"],"hold")
+                    self.assertEqual(obj["evidence_level"],"E3")
+                    self.assertEqual(obj["catalog_status"],"candidate")
+                    self.assertTrue(obj["inference_tested"])
+                    self.assertLess(obj["pack_verified_bytes"],10_000_000)
+                    self.assertFalse(obj["device_tested"])
                     self.assertFalse(obj["original_publisher_reference_wave48"]["quantized_checkpoint_found"])
             else:
                 self.assertEqual(obj["intake_status"],row["status"])
