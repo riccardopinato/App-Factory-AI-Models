@@ -20,11 +20,12 @@ python3 -m scripts.register_candidate \
   --category text-classification \
   --app "Notes-Ecosistema" \
   --notes "Proposta utente, da verificare"
+python3 -m scripts.generate_catalog
 python3 scripts/validate_registry.py
 python3 -m unittest discover -s tests -v
 ```
 
-L'utility assegna automaticamente il prossimo ID, rifiuta denominazioni duplicate, non riduce alcun livello di certificazione esistente e aggiunge il candidato come E0. Committare il JSON e presentare PR; non usare `--dry-run` per simulare una registrazione completata.
+La CI impedisce eliminazioni o riscritture silenziose di ID, checksum e livelli di evidenza. Un modello rifiutato resta registrato tramite `catalog_status: rejected` e motivazione.\n\nL'utility assegna automaticamente il prossimo ID, rifiuta denominazioni duplicate, non riduce alcun livello di certificazione esistente e aggiunge il candidato come E0. Committare il JSON e presentare PR; non usare `--dry-run` per simulare una registrazione completata.
 
 ## Censimento iniziale, 3 dicembre 2026
 
