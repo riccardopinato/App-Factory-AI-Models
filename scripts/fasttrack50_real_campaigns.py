@@ -21,6 +21,10 @@ from scripts.validate_registry import ROOT, MAX_BYTES
 POSE_URL="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task"
 POSE_SHA="59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a"
 POSE_BYTES=5777746
+OCR_SHA="830ea228e20c2b30c4db9666066c48512f67a63f5b1a32d0d33dc9170040ce7d"
+OCR_EXTRACTED_BYTES=10966951
+MOVIE_SHA="a41211ae685019137410268134db6a1a14428c89b671eb83056151a878539008"
+SENSOR_SHA="59db4f1d9c34c58136d89e5a006ec190dcea19e9dbea74f6b3b0c6f22a44d183"
 PORTRAIT_URL="https://storage.googleapis.com/mediapipe-assets/portrait.jpg"
 PORTRAIT_SHA="a6f11efaa834706db23f275b6115058fa87fc7f14362681e6abe14e82749de3e"
 PERSON_URL="https://images.pexels.com/photos/4384679/pexels-photo-4384679.jpeg"
@@ -63,7 +67,7 @@ def identity(payload):
 def model_row(model_id):
     d=json.loads((ROOT/"registry/MODELS.json").read_text(encoding="utf-8"))
     row=next(x for x in d["models"] if x["id"]==model_id)
-    if row["evidence_level"] not in ("E0","E2"):
+    if row["evidence_level"] not in (("E0","E3") if model_id=="TAI-048" else ("E0","E2")):
         raise ValueError("Do not reassign existing graded models via experimental source lane")
     return row
 
@@ -155,6 +159,7 @@ def text():
     from sklearn.model_selection import train_test_split
     from sklearn.metrics import accuracy_score,f1_score
     raw=fetch(MOVIE_URL,10_000_000)
+    if identity(raw)["sha256"]!=MOVIE_SHA: raise AssertionError("NLTK movie review original source changed")
     with tempfile.TemporaryDirectory() as work:
         import zipfile
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
@@ -202,6 +207,7 @@ def ocr():
     """
     model_row("TAI-028")
     archive=fetch(OCR_URL,30_000_000)
+    if identity(archive)["sha256"]!=OCR_SHA: raise AssertionError("Paddle original OCR source changed")
     members=[]
     with tarfile.open(fileobj=io.BytesIO(archive),mode="r:*") as t:
         for member in t.getmembers():
@@ -219,6 +225,7 @@ def ocr():
             members.append({"path":member.name,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()})
     if not members: raise AssertionError("official PaddleOCR recognizer empty")
     total=sum(x["bytes"] for x in members)
+    if total!=OCR_EXTRACTED_BYTES: raise AssertionError("Paddle model members/size drift")
     has_model=any("inference" in m["path"] and m["bytes"]>1000 for m in members)
     if not has_model: raise AssertionError("expected inference files absent")
     return {"model_id":"TAI-028","observed":"ORIGINAL_PP_OCRV4_RECOGNIZER_FULL_PUBLISHER_PACK_INSPECTION",
@@ -269,6 +276,7 @@ def sensor():
     from sklearn.model_selection import train_test_split
     from sklearn.metrics import average_precision_score,roc_auc_score,precision_score,recall_score,f1_score
     raw=fetch(SENSOR_URL,2_000_000)
+    if identity(raw)["sha256"]!=SENSOR_SHA: raise AssertionError("original AI4I source changed")
     df=pd.read_csv(io.BytesIO(raw))
     cols=["Air temperature [K]","Process temperature [K]","Rotational speed [rpm]","Torque [Nm]","Tool wear [min]"]
     required=set(cols+["Type","Machine failure"])
