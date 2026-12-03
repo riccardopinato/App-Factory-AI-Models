@@ -75,7 +75,8 @@ def main():
  args=parser.parse_args()
  catalog=json.loads((ROOT/"registry/MODELS.json").read_text())
  row=next(x for x in catalog["models"] if x["id"]==args.model)
- if row["evidence_level"]!="E0":raise ValueError("candidate is no longer E0; review required")
+ if row["evidence_level"] not in (("E0","E3") if args.model in ("TAI-016","TAI-017") else ("E0",)):
+  raise ValueError("Unexpected stage: no unattended promotion")
  kind,remote,revision=SOURCES[args.model]
  try:
   evidence=git_inventory(remote,revision) if kind=="github" else hf_inventory(remote)
@@ -99,8 +100,8 @@ def main():
          "audio_quality_metric_measured":False}
  report={"batch":"FASTTRACK55_ONE_PR_FIVE_JOBS","model_id":args.model,"original_source":evidence,
          **extra,"full_pack_under_10mb_verified":False,"original_model_inference_verified":False,
-         "independent_quality_verified":False,"E3_promotion_authorized":False,"stage_unchanged":"E0",
-         "decision":"HOLD until exact complete checkpoint, size, rights, model-specific inference and evaluation"}
+         "independent_quality_verified":False,"E3_promotion_authorized":False,"stage_unchanged":row["evidence_level"],
+         "decision":("SOURCE_INVENTORY_ONLY_EXPERIMENT_ALREADY_E3_NARROW_SCOPE" if row["evidence_level"]=="E3" else "HOLD until exact complete checkpoint, size, rights, model-specific inference and evaluation")}
  out=Path("build/fasttrack55")/(args.model+".json")
  out.parent.mkdir(parents=True,exist_ok=True)
  out.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf-8")
