@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 37 voci.** E0: 21 · E1: 1 · E2: 9 · E3+: 6.
+**Totale: 42 voci.** E0: 26 · E1: 1 · E2: 9 · E3+: 6.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -43,6 +43,11 @@
 | TAI-035 | [MediaPipe BlazeFace short-range float16 face detector](https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite) | vision-face | E2 | candidate | FrameLab, Android Omni Cleaner |
 | TAI-036 | [MediaPipe MobileNetV3-Small float32 image embedder](https://storage.googleapis.com/mediapipe-models/image_embedder/mobilenet_v3_small/float32/1/mobilenet_v3_small.tflite) | vision-embedding | E2 | candidate | Art Drift, FrameLab |
 | TAI-037 | [PP-OCRv4 English-only mobile recognizer](https://github.com/PaddlePaddle/PaddleOCR) | ocr-recognition | E3 | candidate | PDF Pocket Tools, Notes-Ecosistema |
+| TAI-038 | [Gemma 4 E2B-it — LiteRT-LM](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm) | generative-llm | E0 | hold | Notes-Ecosistema, Anna's Diary, World Days, Cooking Anime |
+| TAI-039 | [Gemma 4 E4B-it — LiteRT-LM](https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm) | generative-llm | E0 | hold | Notes-Ecosistema, Art Drift |
+| TAI-040 | [Gemma 4 12B Unified-it](https://huggingface.co/google/gemma-4-12B-it) | generative-llm | E0 | hold | App Factory editorial offline laboratory |
+| TAI-041 | [Gemma 4 26B A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it) | generative-llm | E0 | hold | App Factory editorial offline laboratory |
+| TAI-042 | [Gemma 4 31B-it](https://huggingface.co/google/gemma-4-31B-it) | generative-llm | E0 | hold | App Factory editorial offline laboratory |
 
 Le dimensioni e le licenze effettive sono registrate nel file [MODELS.json](../registry/MODELS.json). Le famiglie senza artefatto verificato non sono conteggiate come modelli pronti.
 
