@@ -31,7 +31,7 @@ jobs:
           if [[ "${{ matrix.model }}" == "TAI-012" || "${{ matrix.model }}" == "TAI-018" ]]; then
             python3 -m pip install --user 'xgboost==2.1.4'
           else
-            python3 -m pip install --user 'tensorflow-cpu==2.16.2' 'scipy==1.14.1'
+            python3 -m pip install --user 'tensorflow-cpu==2.15.1' 'scipy==1.14.1'
           fi
       - name: Train, deserialize, evaluate original task-specific model with independent holdout
         run: |
