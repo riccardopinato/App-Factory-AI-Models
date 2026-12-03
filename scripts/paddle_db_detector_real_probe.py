@@ -14,6 +14,7 @@ from pathlib import Path
 
 from scripts.paddle_ocr_cpu_infer import guarded_extract, read_verified_model
 from scripts.paddle_ocr_pack_probe import fetch
+from scripts.validate_registry import ROOT, MAX_BYTES
 
 ID = "TAI-027"
 DEMO_URL = "https://paddle-model-ecology.bj.bcebos.com/paddlex/imgs/demo_image/general_ocr_002.png"
@@ -85,6 +86,24 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix="tinyai-paddle-db-") as directory:
         model_path, params_path = guarded_extract(archive, members, directory)
+        # Deterministic complete model-pack identity: original archive is SHA-pinned
+        # and every extracted member is included, not just model weights.
+        pack_bytes = 0
+        packed = hashlib.sha256()
+        for asset in sorted(members, key=lambda a: a["path"]):
+            raw = (Path(directory) / asset["path"]).read_bytes()
+            if len(raw) != asset["bytes"]:
+                raise ValueError("unpacked asset bytes do not match TAR index")
+            pack_bytes += len(raw)
+            packed.update(asset["path"].encode("utf-8") + b"\\x00" +
+                          str(asset["bytes"]).encode("ascii") + b"\\x00" +
+                          hashlib.sha256(raw).digest())
+        if pack_bytes != 4_923_617 or pack_bytes >= MAX_BYTES:
+            raise ValueError("unexpected full unpacked OCR model size")
+        pack_sha256 = packed.hexdigest()
+        model_row = next(x for x in json.loads((ROOT / "registry/MODELS.json").read_text())["models"] if x["id"] == ID)
+        if model_row.get("pack_sha256") and (model_row["pack_sha256"] != pack_sha256 or model_row["pack_verified_bytes"] != pack_bytes):
+            raise ValueError("complete OCR pack identity drift")
         config = paddle.inference.Config(str(model_path), str(params_path))
         config.disable_gpu()
         config.enable_new_ir(True)
@@ -109,7 +128,7 @@ def main():
     if args.expected_fixture_sha256:
         # Limited admission screen: show nonempty text-like regions on official
         # demo while pure blank does not return equal or more segmentation.
-        if positive["box_count"] < 1 or positive["active_pixels"] <= blank["active_pixels"] + 100:
+        if positive["box_count"] < 20 or positive["active_pixels"] < 10000 or blank["box_count"] != 0 or blank["active_pixels"] != 0:
             raise AssertionError("original OCR demo does not separate from blank")
     print(json.dumps({
         "result": "SOURCE_LOCKED_REAL_OCR_DETECTION_SCOPE_PASS" if args.expected_fixture_sha256 else
@@ -119,7 +138,9 @@ def main():
         "fixture_sha256": fixture_hash,
         "fixture_bytes": len(photo),
         "fixture_shape": [image.height, image.width],
-        "model_unpacked_assets_bytes": 4_923_617,
+        "model_unpacked_assets_bytes": pack_bytes,
+        "model_complete_pack_sha256": pack_sha256,
+        "pack_digest_method": "sha256(sorted path UTF8+NUL+size UTF8+NUL+raw per-file SHA256)",
         "test": "official source demo image vs same-size generated white blank; DB probability map and bounded contours; no manual ground-truth labels",
         "positive": positive,
         "negative_blank": blank,
