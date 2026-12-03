@@ -668,12 +668,12 @@
       "license": "unknown",
       "license_status": "review_required",
       "evidence_level": "E3",
-      "size_note": "E3 narrow Linux CPU: original publisher roneneldan/TinyStories-1M source safetensors 48550912B SHA256 eb9c5893cb5dc6f78b9b5703ab77b9e94f0b056b7bd920c8fa0146c78af5b55b; exact quantized custom INT8 full archive including tokenizer.json + tokenizer_config + config 3385114B SHA256 d92f0a71af35f701043abaa518811b409168b0220101f3242eb83ba295064bc4. Original and quantized GPTNeo CPU generate 18 tokens for three English story prompts with original top-1 3/3 identical, cosine 0.998+; NO GGUF claim, no full runtime, Android, natural language general performance or commercial rights.",
+      "size_note": "E3 narrow Linux CPU: original publisher roneneldan/TinyStories-1M source safetensors 48550912B SHA256 eb9c5893cb5dc6f78b9b5703ab77b9e94f0b056b7bd920c8fa0146c78af5b55b; exact quantized custom INT8 full archive including tokenizer.json + tokenizer_config + config 3385114B SHA256 aef091c2f4fb86a0c8917ff534390787ef2f2f02af0e8dd3113e9eaa6c2f77db. Original and quantized GPTNeo CPU generate 18 tokens for three English story prompts with original top-1 3/3 identical, cosine 0.998+; NO GGUF claim, no full runtime, Android, natural language general performance or commercial rights.",
       "app_candidates": [
         "Laboratory"
       ],
       "pack_verified_bytes": 3385114,
-      "pack_sha256": "d92f0a71af35f701043abaa518811b409168b0220101f3242eb83ba295064bc4",
+      "pack_sha256": "aef091c2f4fb86a0c8917ff534390787ef2f2f02af0e8dd3113e9eaa6c2f77db",
       "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
@@ -718,22 +718,21 @@
           "sha256": "eb9c5893cb5dc6f78b9b5703ab77b9e94f0b056b7bd920c8fa0146c78af5b55b"
         }
       ],
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47226754647",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47226754647",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47227891726",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47227891726",
       "upstream_test_path": "scripts/fasttrack55_tinystories_int8_real.py",
       "model_asset_kind": "publisher_original_safetensors_requantized_custom_symmetric_int8_reconstructable_zip",
-      "test_scope": "Three original English story prefix prompts; SHA-pinned roneneldan/TinyStories-1M safetensors at immutable revision 2ad005d9b1e727d4a7ed107816c44aff9f78935f, exact full INT8 + tokenizer + config archive 3385114B SHA256 d92f0a71af35f701043abaa518811b409168b0220101f3242eb83ba295064bc4; actual original vs reconstructed 8-bit CPU next-token match 3/3, cosine 0.998811, 0.999513, 0.998772, 18 tokens generated per prompt. Last source CI PASS, offline tokenizer/config reconstruction guarded in subsequent head CI.",
+      "test_scope": "Three original English story prefix prompts; SHA-pinned roneneldan/TinyStories-1M safetensors at immutable revision 2ad005d9b1e727d4a7ed107816c44aff9f78935f, exact full INT8 + tokenizer + config archive 3385114B SHA256 aef091c2f4fb86a0c8917ff534390787ef2f2f02af0e8dd3113e9eaa6c2f77db; actual original vs reconstructed 8-bit CPU next-token match 3/3, cosine 0.998811, 0.999513, 0.998772, 18 tokens generated per prompt. Latest source CI PASS, offline tokenizer/config independently reloaded from stored deterministic INT8 archive; zip bytes and SHA checked against actual GitHub Actions artifact.",
       "certification_scope": "E3 only: publisher-authentic TinyStories autoregressive GPTNeo trained original checkpoint, self-produced quantized INT8 archive with tokenizer and architecture under 10MB, three source-authored English story prompts original-vs-quantized CPU inference 3/3 same top-1 and meaningful generated text.",
       "certification_limits": "Three manually selected English prose prefixes, not independent language/general knowledge benchmarks, no hallucination/refusal/safety evaluation, no varied-length context, no Android/ARM64 timing, no complete runtime shared libraries packed, no approved model/tokenizer commercial redistribution or integration. The INT8 package is a custom reproducible archive, not a publisher-original GGUF. Exact GitHub Actions artifact contains evidence JSON but not long-lived model archive; reproducibility via pinned script and source model must be preserved.",
       "certification_evidence": {
-        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47226754647",
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47227891726",
         "method": "SHA-pinned original official safetensors downloaded and loaded via safetensors, full custom per-tensor symmetric INT8 with fp16 tiny tensors and tokenizer+config in 10MB cap; full int8 pack SHA in original GH Actions JSON artifact; actual PyTorch GPTNeo original vs reconstructed quantized CPU, 3/3 same next-token top1, original cosine 0.998+, generation 18 tokens per prompt.",
         "original_source_sha256": "eb9c5893cb5dc6f78b9b5703ab77b9e94f0b056b7bd920c8fa0146c78af5b55b",
         "original_source_bytes": 48550912,
         "source_revision": "2ad005d9b1e727d4a7ed107816c44aff9f78935f",
-        "pack_sha256": "d92f0a71af35f701043abaa518811b409168b0220101f3242eb83ba295064bc4",
+        "pack_sha256": "aef091c2f4fb86a0c8917ff534390787ef2f2f02af0e8dd3113e9eaa6c2f77db",
         "pack_bytes": 3385114,
-        "seeded_prompt_count": 3,
         "top1_matches": 3,
         "logit_cosines": [
           0.998811,
@@ -742,7 +741,11 @@
         ],
         "original_and_quantized_inference_verified": true,
         "android_tested": false,
-        "source_pr_head_sha": "fae03e1816eeab187b76dfe4f2b9ec3ddd1287ab"
+        "source_pr_head_sha": "365aa1f9aa448c138790b6f4b5504221d03b0266",
+        "offline_tokenizer_and_config_reloaded": true,
+        "deterministic_zip_timestamps": true,
+        "published_source_artifact_retention_days": 30,
+        "prompt_count": 3
       }
     },
     {
@@ -753,12 +756,12 @@
       "license": "unknown",
       "license_status": "review_required",
       "evidence_level": "E3",
-      "size_note": "E3 narrow Linux CPU: original publisher roneneldan/TinyStories-3M source safetensors 66680832B SHA256 6492ddc2a84bc0e75efbfb0a35b5756e55ea3f35a9fa1a12a722bc86a73da1c7; exact quantized custom INT8 full archive including tokenizer.json + tokenizer_config + config 7179947B SHA256 c8e2ad1fd8b080bfc5836066a9b6db5e76086e77a46e10445fb1094913138a29. Original and quantized GPTNeo CPU generate 18 tokens for three English story prompts with original top-1 3/3 identical, cosine 0.998+; NO GGUF claim, no full runtime, Android, natural language general performance or commercial rights.",
+      "size_note": "E3 narrow Linux CPU: original publisher roneneldan/TinyStories-3M source safetensors 66680832B SHA256 6492ddc2a84bc0e75efbfb0a35b5756e55ea3f35a9fa1a12a722bc86a73da1c7; exact quantized custom INT8 full archive including tokenizer.json + tokenizer_config + config 7179947B SHA256 606686c4aa51708f0555e58fb148ef01ec5ee916eeeaefae471306e6d94c4f79. Original and quantized GPTNeo CPU generate 18 tokens for three English story prompts with original top-1 3/3 identical, cosine 0.998+; NO GGUF claim, no full runtime, Android, natural language general performance or commercial rights.",
       "app_candidates": [
         "Laboratory"
       ],
       "pack_verified_bytes": 7179947,
-      "pack_sha256": "c8e2ad1fd8b080bfc5836066a9b6db5e76086e77a46e10445fb1094913138a29",
+      "pack_sha256": "606686c4aa51708f0555e58fb148ef01ec5ee916eeeaefae471306e6d94c4f79",
       "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
@@ -792,22 +795,21 @@
           "sha256": "6492ddc2a84bc0e75efbfb0a35b5756e55ea3f35a9fa1a12a722bc86a73da1c7"
         }
       ],
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47226754647",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47226754647",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47227891726",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47227891726",
       "upstream_test_path": "scripts/fasttrack55_tinystories_int8_real.py",
       "model_asset_kind": "publisher_original_safetensors_requantized_custom_symmetric_int8_reconstructable_zip",
-      "test_scope": "Three original English story prefix prompts; SHA-pinned roneneldan/TinyStories-3M safetensors at immutable revision b5df929c931c7ce8f811abed7c8757d734b6d337, exact full INT8 + tokenizer + config archive 7179947B SHA256 c8e2ad1fd8b080bfc5836066a9b6db5e76086e77a46e10445fb1094913138a29; actual original vs reconstructed 8-bit CPU next-token match 3/3, cosine 0.999086, 0.999745, 0.99903, 18 tokens generated per prompt. Last source CI PASS, offline tokenizer/config reconstruction guarded in subsequent head CI.",
+      "test_scope": "Three original English story prefix prompts; SHA-pinned roneneldan/TinyStories-3M safetensors at immutable revision b5df929c931c7ce8f811abed7c8757d734b6d337, exact full INT8 + tokenizer + config archive 7179947B SHA256 606686c4aa51708f0555e58fb148ef01ec5ee916eeeaefae471306e6d94c4f79; actual original vs reconstructed 8-bit CPU next-token match 3/3, cosine 0.999086, 0.999745, 0.99903, 18 tokens generated per prompt. Latest source CI PASS, offline tokenizer/config independently reloaded from stored deterministic INT8 archive; zip bytes and SHA checked against actual GitHub Actions artifact.",
       "certification_scope": "E3 only: publisher-authentic TinyStories autoregressive GPTNeo trained original checkpoint, self-produced quantized INT8 archive with tokenizer and architecture under 10MB, three source-authored English story prompts original-vs-quantized CPU inference 3/3 same top-1 and meaningful generated text.",
       "certification_limits": "Three manually selected English prose prefixes, not independent language/general knowledge benchmarks, no hallucination/refusal/safety evaluation, no varied-length context, no Android/ARM64 timing, no complete runtime shared libraries packed, no approved model/tokenizer commercial redistribution or integration. The INT8 package is a custom reproducible archive, not a publisher-original GGUF. Exact GitHub Actions artifact contains evidence JSON but not long-lived model archive; reproducibility via pinned script and source model must be preserved.",
       "certification_evidence": {
-        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47226754647",
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47227891726",
         "method": "SHA-pinned original official safetensors downloaded and loaded via safetensors, full custom per-tensor symmetric INT8 with fp16 tiny tensors and tokenizer+config in 10MB cap; full int8 pack SHA in original GH Actions JSON artifact; actual PyTorch GPTNeo original vs reconstructed quantized CPU, 3/3 same next-token top1, original cosine 0.998+, generation 18 tokens per prompt.",
         "original_source_sha256": "6492ddc2a84bc0e75efbfb0a35b5756e55ea3f35a9fa1a12a722bc86a73da1c7",
         "original_source_bytes": 66680832,
         "source_revision": "b5df929c931c7ce8f811abed7c8757d734b6d337",
-        "pack_sha256": "c8e2ad1fd8b080bfc5836066a9b6db5e76086e77a46e10445fb1094913138a29",
+        "pack_sha256": "606686c4aa51708f0555e58fb148ef01ec5ee916eeeaefae471306e6d94c4f79",
         "pack_bytes": 7179947,
-        "seeded_prompt_count": 3,
         "top1_matches": 3,
         "logit_cosines": [
           0.999086,
@@ -816,7 +818,11 @@
         ],
         "original_and_quantized_inference_verified": true,
         "android_tested": false,
-        "source_pr_head_sha": "fae03e1816eeab187b76dfe4f2b9ec3ddd1287ab"
+        "source_pr_head_sha": "365aa1f9aa448c138790b6f4b5504221d03b0266",
+        "offline_tokenizer_and_config_reloaded": true,
+        "deterministic_zip_timestamps": true,
+        "published_source_artifact_retention_days": 30,
+        "prompt_count": 3
       }
     },
     {
