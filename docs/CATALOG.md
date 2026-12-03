@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 37 voci.** E0: 21 · E1: 1 · E2: 5 · E3+: 10.
+**Totale: 52 voci.** E0: 36 · E1: 1 · E2: 5 · E3+: 10.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -43,6 +43,22 @@
 | TAI-035 | [MediaPipe BlazeFace short-range float16 face detector](https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite) | vision-face | E3 | candidate | FrameLab, Android Omni Cleaner |
 | TAI-036 | [MediaPipe MobileNetV3-Small float32 image embedder](https://storage.googleapis.com/mediapipe-models/image_embedder/mobilenet_v3_small/float32/1/mobilenet_v3_small.tflite) | vision-embedding | E3 | candidate | Art Drift, FrameLab |
 | TAI-037 | [PP-OCRv4 English-only mobile recognizer](https://github.com/PaddlePaddle/PaddleOCR) | ocr-recognition | E3 | candidate | PDF Pocket Tools, Notes-Ecosistema |
+
+| TAI-038 | [RNNoise](https://github.com/xiph/rnnoise) | audio-denoising | E0 | candidate | Notes-Ecosistema, FrameLab |
+| TAI-039 | [DTLN quantized speech enhancement](https://github.com/breizhn/DTLN) | audio-denoising | E0 | candidate | Notes-Ecosistema, FrameLab |
+| TAI-040 | [DeepFilterNet lite candidate](https://github.com/Rikorose/DeepFilterNet) | audio-denoising | E0 | candidate | Notes-Ecosistema, FrameLab |
+| TAI-041 | [eSpeak NG offline speech synthesis engine](https://github.com/espeak-ng/espeak-ng) | speech-tts-non-neural | E0 | candidate | Notes-Ecosistema, World Days |
+| TAI-042 | [Piper TTS x_low quantized candidate](https://github.com/rhasspy/piper) | speech-tts | E0 | hold | Notes-Ecosistema, World Days |
+| TAI-043 | [MediaPipe Selfie Segmentation](https://github.com/google-ai-edge/mediapipe) | vision-segmentation | E0 | candidate | FrameLab, Android Omni Cleaner |
+| TAI-044 | [DeepLabV3 MobileNetV2 INT8 segmentation](https://www.tensorflow.org/lite/examples/segmentation/overview) | vision-segmentation | E0 | candidate | FrameLab |
+| TAI-045 | [FSRCNN super-resolution quantized candidate](https://github.com/Saafke/FSRCNN_Tensorflow) | vision-super-resolution | E0 | candidate | FrameLab, Android Omni Cleaner |
+| TAI-046 | [ESPCN super-resolution quantized candidate](https://github.com/leftthomas/ESPCN) | vision-super-resolution | E0 | candidate | FrameLab, Android Omni Cleaner |
+| TAI-047 | [MoveNet Lightning INT8 pose estimation](https://www.tensorflow.org/hub/tutorials/movenet) | vision-pose-estimation | E0 | candidate | FrameLab, Trailpath |
+| TAI-048 | [MediaPipe Pose Landmarker Lite](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker) | vision-pose-estimation | E0 | candidate | FrameLab, Trailpath |
+| TAI-049 | [MobileFaceNet INT8 face embeddings](https://github.com/deepinsight/insightface) | vision-face-embedding | E0 | candidate | FrameLab |
+| TAI-050 | [Google Lyra neural speech codec](https://github.com/google/lyra) | audio-neural-codec | E0 | candidate | Notes-Ecosistema |
+| TAI-051 | [Meta EnCodec ultra-light candidate](https://github.com/facebookresearch/encodec) | audio-neural-codec | E0 | candidate | Notes-Ecosistema |
+| TAI-052 | [Fast Neural Style Transfer INT8](https://www.tensorflow.org/tutorials/generative/style_transfer) | vision-style-transfer | E0 | candidate | FrameLab, Art Drift |
 
 Le dimensioni e le licenze effettive sono registrate nel file [MODELS.json](../registry/MODELS.json). Le famiglie senza artefatto verificato non sono conteggiate come modelli pronti.
 
