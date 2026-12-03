@@ -17,7 +17,7 @@ from scripts.pack_store import read_manifest, verify_files
 SOURCE_COMMIT = "5020de9386ff370dcc1f63291a2d0f98eeb98adb"
 FIXTURE_PATH = "test_data/cat.bmp"
 FIXTURE_SIZE = 523914
-FIXTURE_GIT_BLOB = "dd884c03a0d4bf9195cb8b56e7fb341e5935ad8ce"
+FIXTURE_GIT_BLOB = "dd884c03a0fdfc254e8c47a965e6bcca867f1f75"
 EXPECTED_CAT_CLASS = 286
 
 def get_fixture():
