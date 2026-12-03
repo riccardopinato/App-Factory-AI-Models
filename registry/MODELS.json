@@ -1313,7 +1313,7 @@
       "parent_id": "TAI-028",
       "license": "Apache-2.0 repository; weights/data redistribution review required",
       "license_status": "review_required",
-      "evidence_level": "E2",
+      "evidence_level": "E3",
       "size_note": "Official PaddleOCR inference TAR 7833600 B, SHA256 pinned; exact unpacked assets including dictionary if required 7826541 B, OCR inference not run. E1 only. Verified actual 3.0.0 Linux CPU JSON-graph invocation (E2) with generated text pixels; no decoded OCR, no mobile.",
       "app_candidates": [
         "PDF Pocket Tools",
@@ -1348,10 +1348,17 @@
       "observed_unpacked_bytes": 7826541,
       "observed_archive_transport_bytes": 7833600,
       "source_rights_note": "Apache-2.0 PaddleOCR code; pretrained model and dataset distribution rights NOT cleared",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47099727773",
-      "upstream_test_path": "scripts/paddle_ocr_cpu_infer.py",
-      "test_scope": "Linux Paddle3 CPU exact English model + SHA-pinned dictionary, 12 generated text images with 4 strings and 3 fonts, all matched after case/whitespace-insensitive normalization; full pack 7,833,790 transport bytes; E2 pending strict exact-head CI",
-      "pack_digest_format": "sha256(concatenate source asset path UTF8 + NUL + decimal size UTF8 + NUL + raw per-asset SHA256 bytes in canonical source_assets order)"
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47100283914",
+      "upstream_test_path": "scripts/paddle_ctc_decode_probe.py",
+      "test_scope": "12 original fixed text renderings from four English strings and three font variants CTC-decoded on Linux Paddle3 CPU, normalized 12/12; exact full model+dict SHA pinned and tested, no mobile",
+      "pack_digest_format": "sha256(concatenate source asset path UTF8 + NUL + decimal size UTF8 + NUL + raw per-asset SHA256 bytes in canonical source_assets order)",
+      "certification_scope": "Linux PaddlePaddle 3.0.0 CPU with exact SHA256-pinned official English PP-OCRv4 recognizer and 190B dictionary, full source pack 7,833,790 transport bytes / 7,826,541 unpacked bytes, actually executed greedy CTC text output on 12 fixed generated clear English text images: four specified texts × three fonts; 12/12 match after casefold and remove nonalnum",
+      "certification_limits": "E3 only 12/12 casefolded/alphanumeric-normalized synthetic English samples, not case-exact transcription (e.g. NOtEs), general documents/photo OCR, other languages, detector+recognizer combined under10MB, Android/iOS device E4, consumer E5, licensing rights or OCR reading order.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47100283914",
+        "source_pr_head_sha": "f9cca128c8fee5266f34038879ed207d8206a763",
+        "method": "Source-locked model and dictionary composite SHA256, fail-closed 12-case text regression on original Paddle3 CPU CTC softmax output; input source CI exact head green"
+      }
     }
   ]
 }

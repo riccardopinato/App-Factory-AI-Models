@@ -4,7 +4,7 @@ Catalogo permanente per modelli ultraleggeri: **meno di 10.000.000 byte** per pe
 
 ## Catalogo al 3 dicembre 2026
 
-**37 voci preservate**: 21 E0, 1 E1 HOLD (TFLM Person Detection su runtime Linux standard), **10 E2** (sorgente/pacchetti e test circoscritti), **5 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
+**37 voci preservate**: 21 E0, 1 E1 HOLD (TFLM Person Detection su runtime Linux standard), **9 E2** (sorgente/pacchetti e test circoscritti), **6 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
 
 - [Catalogo navigabile](docs/CATALOG.md) e [registro canonico con SHA-256](registry/MODELS.json).
 - [Fast Track IA 4.3 — verifica incrementale e nuovi modelli Google](docs/FASTTRACK43_INCREMENTAL.md).
