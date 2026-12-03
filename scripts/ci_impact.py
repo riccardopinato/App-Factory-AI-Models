@@ -24,6 +24,7 @@ JOBS = {
     "fasttrack43-blazeface-official": {"TAI-035"},
     "fasttrack43-mobilenetv3-embedder-official": {"TAI-036"},
     "fasttrack43-mobilenetv2-quant": {"TAI-008"},
+    "fasttrack44-hand-landmarker": {"TAI-015"},
 }
 CODE_DEPENDENCIES = {
     "pinned-source-check": {"scripts/fetch_source_pack.py"},
@@ -37,6 +38,7 @@ CODE_DEPENDENCIES = {
     "fasttrack43-blazeface-official": {"scripts/official_tflite_probe.py"},
     "fasttrack43-mobilenetv3-embedder-official": {"scripts/official_tflite_probe.py"},
     "fasttrack43-mobilenetv2-quant": {"scripts/mobilenetv2_quant_probe.py"},
+    "fasttrack44-hand-landmarker": {"scripts/hand_landmarker_probe.py"},
 }
 GLOBAL_SOURCE_DEPENDENCIES = {"scripts/pack_store.py", "scripts/fetch_source_pack.py"}
 CRITICAL_MODEL_FIELDS = {

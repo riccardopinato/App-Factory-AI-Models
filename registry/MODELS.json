@@ -110,7 +110,13 @@
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "origin": "user-proposed initial TinyAI selection",
-      "created_at": "2026-12-03"
+      "created_at": "2026-12-03",
+      "intake_status": "EXACT_INT8_CHECKPOINT_REQUIRED",
+      "intake_reason": "MobileNetV3-Small INT8 classifier remains distinct from TAI-036 (float32 embedding). Need a vendor-authorized INT8 checkpoint and complete pack.",
+      "intake_reviewed_at": "2026-12-03",
+      "related_model_ids": [
+        "TAI-036"
+      ]
     },
     {
       "id": "TAI-004",
@@ -207,7 +213,13 @@
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "origin": "user-proposed initial TinyAI selection",
-      "created_at": "2026-12-03"
+      "created_at": "2026-12-03",
+      "intake_status": "FAMILY_CHILD_EVIDENCE_EXISTS",
+      "intake_reason": "Raw short-range BlazeFace source/graph TAI-035 is E2; it does not certify complete MediaPipe Face Detection postprocessing.",
+      "intake_reviewed_at": "2026-12-03",
+      "related_model_ids": [
+        "TAI-035"
+      ]
     },
     {
       "id": "TAI-006",
@@ -228,7 +240,16 @@
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "origin": "user-proposed initial TinyAI selection",
-      "created_at": "2026-12-03"
+      "created_at": "2026-12-03",
+      "intake_status": "FAMILY_CHILD_EVIDENCE_EXISTS",
+      "intake_reason": "Four concrete microWakeWord v2 versions TAI-029–032 E2; keep generic family without duplicate CI.",
+      "intake_reviewed_at": "2026-12-03",
+      "related_model_ids": [
+        "TAI-029",
+        "TAI-030",
+        "TAI-031",
+        "TAI-032"
+      ]
     },
     {
       "id": "TAI-007",
@@ -249,7 +270,13 @@
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "origin": "user-proposed initial TinyAI selection",
-      "created_at": "2026-12-03"
+      "created_at": "2026-12-03",
+      "intake_status": "INT8_VARIANT_UNVERIFIED",
+      "intake_reason": "TAI-034 verified YAMNet float32 I/O; no evidence that the specific INT8 I/O candidate is the same artifact.",
+      "intake_reviewed_at": "2026-12-03",
+      "related_model_ids": [
+        "TAI-034"
+      ]
     },
     {
       "id": "TAI-008",
@@ -331,7 +358,14 @@
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "origin": "user-proposed initial TinyAI selection",
-      "created_at": "2026-12-03"
+      "created_at": "2026-12-03",
+      "intake_status": "COMPOUND_PACK_GATE",
+      "intake_reason": "Detection and recognition are separate assets; combined pack may exceed 10MB. Evaluate TAI-027 and TAI-028 independently.",
+      "intake_reviewed_at": "2026-12-03",
+      "related_model_ids": [
+        "TAI-027",
+        "TAI-028"
+      ]
     },
     {
       "id": "TAI-010",
@@ -351,9 +385,13 @@
       "inference_tested": false,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "origin": "user-proposed initial TinyAI selection",
-      "created_at": "2026-12-03"
+      "created_at": "2026-12-03",
+      "intake_status": "LICENSE_HOLD",
+      "intake_reason": "Ultralytics YOLO11n AGPL-3.0/Enterprise; commercial/proprietary use requires license review, no binary copied.",
+      "intake_reviewed_at": "2026-12-03",
+      "decision_reason": "Ultralytics YOLO11n AGPL-3.0/Enterprise; commercial/proprietary use requires license review, no binary copied."
     },
     {
       "id": "TAI-011",
@@ -374,7 +412,14 @@
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "origin": "user-proposed initial TinyAI selection",
-      "created_at": "2026-12-03"
+      "created_at": "2026-12-03",
+      "intake_status": "FAMILY_CHILD_EVIDENCE_PENDING",
+      "intake_reason": "Separate TinyStories variants TAI-016 and TAI-017 tracked; exact quantized checkpoints/tokenizers not pinned.",
+      "intake_reviewed_at": "2026-12-03",
+      "related_model_ids": [
+        "TAI-016",
+        "TAI-017"
+      ]
     },
     {
       "id": "TAI-012",
@@ -396,7 +441,14 @@
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "origin": "user-proposed initial TinyAI selection",
-      "created_at": "2026-12-03"
+      "created_at": "2026-12-03",
+      "intake_status": "TRAINING_REQUIRED_FAMILY",
+      "intake_reason": "XGBoost/LightGBM denote frameworks and do not supply a trained task-specific model; TAI-018/019 tracked independently.",
+      "intake_reviewed_at": "2026-12-03",
+      "related_model_ids": [
+        "TAI-018",
+        "TAI-019"
+      ]
     },
     {
       "id": "TAI-013",
@@ -459,10 +511,14 @@
       "inference_tested": false,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
-      "kind": "family_or_variant_candidate"
+      "kind": "family_or_variant_candidate",
+      "intake_status": "LICENSE_HOLD",
+      "intake_reason": "Ultralytics YOLOv8n AGPL-3.0/Enterprise; redistributing trained weights in commercial apps needs review.",
+      "intake_reviewed_at": "2026-12-03",
+      "decision_reason": "Ultralytics YOLOv8n AGPL-3.0/Enterprise; redistributing trained weights in commercial apps needs review."
     },
     {
       "id": "TAI-015",
@@ -470,9 +526,9 @@
       "category": "vision-hand-landmarks",
       "source_url": "https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker",
       "license": "unknown",
-      "license_status": "review_required",
+      "license_status": "weight_redistribution_review_required",
       "evidence_level": "E0",
-      "size_note": "Several models/asset variants; total size must be measured",
+      "size_note": "Official FP16 Hand Landmarker v1 task bundle. 7–8MB indicative only; exact bytes, internal assets, and SHA-256 must come from CI.",
       "app_candidates": [
         "FrameLab",
         "gesture utilities"
@@ -485,7 +541,12 @@
       "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
-      "kind": "family_or_variant_candidate"
+      "kind": "family_or_variant_candidate",
+      "intake_status": "OFFICIAL_TASK_BUNDLE_PILOT",
+      "intake_reason": "Hand Landmarker FP16 model bundle official Google CDN; download and full-pack under 10MB + runtime smoke pending CI. Weight license review required.",
+      "intake_reviewed_at": "2026-12-03",
+      "source_artifact_url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+      "model_asset_kind": "mediapipe_task_bundle_zip"
     },
     {
       "id": "TAI-016",
@@ -507,7 +568,10 @@
       "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
-      "kind": "family_or_variant_candidate"
+      "kind": "family_or_variant_candidate",
+      "intake_status": "PRETRAINED_CHECKPOINT_SELECTION",
+      "intake_reason": "TinyStories 1M quantized requires exact checkpoint (including tokenizer) and realistic generation quality test; not general-purpose LLM.",
+      "intake_reviewed_at": "2026-12-03"
     },
     {
       "id": "TAI-017",
@@ -529,7 +593,10 @@
       "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
-      "kind": "family_or_variant_candidate"
+      "kind": "family_or_variant_candidate",
+      "intake_status": "PRETRAINED_CHECKPOINT_SELECTION",
+      "intake_reason": "TinyStories 3M quantized requires exact checkpoint (including tokenizer) and realistic generation quality test; not general-purpose LLM.",
+      "intake_reviewed_at": "2026-12-03"
     },
     {
       "id": "TAI-018",
@@ -549,10 +616,14 @@
       "inference_tested": false,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
-      "kind": "family_or_variant_candidate"
+      "kind": "family_or_variant_candidate",
+      "intake_status": "TRAINING_REQUIRED",
+      "intake_reason": "XGBoost artifact needs input schema, labeled task dataset, trained file, independent accuracy/size validation.",
+      "intake_reviewed_at": "2026-12-03",
+      "decision_reason": "XGBoost artifact needs input schema, labeled task dataset, trained file, independent accuracy/size validation."
     },
     {
       "id": "TAI-019",
@@ -572,10 +643,14 @@
       "inference_tested": false,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
-      "kind": "family_or_variant_candidate"
+      "kind": "family_or_variant_candidate",
+      "intake_status": "TRAINING_REQUIRED",
+      "intake_reason": "LightGBM artifact needs input schema, labeled task dataset, trained file, independent accuracy/size validation.",
+      "intake_reviewed_at": "2026-12-03",
+      "decision_reason": "LightGBM artifact needs input schema, labeled task dataset, trained file, independent accuracy/size validation."
     },
     {
       "id": "TAI-020",
@@ -595,10 +670,14 @@
       "inference_tested": false,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
-      "kind": "family_or_variant_candidate"
+      "kind": "family_or_variant_candidate",
+      "intake_status": "TRAINING_REQUIRED",
+      "intake_reason": "INT8 TinyML autoencoder is a model architecture; sensors/normal-data training, anomaly thresholds and validation needed.",
+      "intake_reviewed_at": "2026-12-03",
+      "decision_reason": "INT8 TinyML autoencoder is a model architecture; sensors/normal-data training, anomaly thresholds and validation needed."
     },
     {
       "id": "TAI-021",
@@ -617,10 +696,14 @@
       "inference_tested": false,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
-      "kind": "family_or_variant_candidate"
+      "kind": "family_or_variant_candidate",
+      "intake_status": "TRAINING_REQUIRED",
+      "intake_reason": "Custom KWS INT8 requires specified keywords/languages, audio training, real false-positive tests; do not duplicate TAI-029–032.",
+      "intake_reviewed_at": "2026-12-03",
+      "decision_reason": "Custom KWS INT8 requires specified keywords/languages, audio training, real false-positive tests; do not duplicate TAI-029–032."
     },
     {
       "id": "TAI-022",
@@ -639,10 +722,14 @@
       "inference_tested": false,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
-      "kind": "family_or_variant_candidate"
+      "kind": "family_or_variant_candidate",
+      "intake_status": "SAFETY_CRITICAL_TRAINING_REQUIRED",
+      "intake_reason": "Fall detection requires sensor sample rate, device-specific labeled data and false negative validation; not ready for personal safety claims.",
+      "intake_reviewed_at": "2026-12-03",
+      "decision_reason": "Fall detection requires sensor sample rate, device-specific labeled data and false negative validation; not ready for personal safety claims."
     },
     {
       "id": "TAI-023",
@@ -662,10 +749,14 @@
       "inference_tested": false,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
-      "kind": "family_or_variant_candidate"
+      "kind": "family_or_variant_candidate",
+      "intake_status": "TRAINING_REQUIRED",
+      "intake_reason": "Motion/gesture classifier requires real sensor windows, hardware sampling/placement and labeled validation.",
+      "intake_reviewed_at": "2026-12-03",
+      "decision_reason": "Motion/gesture classifier requires real sensor windows, hardware sampling/placement and labeled validation."
     },
     {
       "id": "TAI-024",
@@ -685,10 +776,14 @@
       "inference_tested": false,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
-      "kind": "family_or_variant_candidate"
+      "kind": "family_or_variant_candidate",
+      "intake_status": "MISSING_QUALIFIED_TRANSLATOR",
+      "intake_reason": "SentencePiece is a tokenizer framework, not an already-trained under-10MB multilingual neural translator.",
+      "intake_reviewed_at": "2026-12-03",
+      "decision_reason": "SentencePiece is a tokenizer framework, not an already-trained under-10MB multilingual neural translator."
     },
     {
       "id": "TAI-025",
@@ -707,10 +802,14 @@
       "inference_tested": false,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
-      "kind": "family_or_variant_candidate"
+      "kind": "family_or_variant_candidate",
+      "intake_status": "TRAINING_REQUIRED",
+      "intake_reason": "fastText compressed sentiment model must be trained on task-specific labeled dataset; fastText LID TAI-001 is unrelated.",
+      "intake_reviewed_at": "2026-12-03",
+      "decision_reason": "fastText compressed sentiment model must be trained on task-specific labeled dataset; fastText LID TAI-001 is unrelated."
     },
     {
       "id": "TAI-026",
@@ -729,10 +828,14 @@
       "inference_tested": false,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
-      "kind": "family_or_variant_candidate"
+      "kind": "family_or_variant_candidate",
+      "intake_status": "TRAINING_REQUIRED",
+      "intake_reason": "fastText compressed spam model must be trained on task-specific labeled dataset; fastText LID TAI-001 is unrelated.",
+      "intake_reviewed_at": "2026-12-03",
+      "decision_reason": "fastText compressed spam model must be trained on task-specific labeled dataset; fastText LID TAI-001 is unrelated."
     },
     {
       "id": "TAI-027",
@@ -754,7 +857,10 @@
       "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
-      "kind": "family_or_variant_candidate"
+      "kind": "family_or_variant_candidate",
+      "intake_status": "EXACT_OCR_DETECTION_PACK_REQUIRED",
+      "intake_reason": "PaddleOCR docs list PP-OCRv4 mobile detector about 4.7MB; must pin exact inference assets and test on document examples.",
+      "intake_reviewed_at": "2026-12-03"
     },
     {
       "id": "TAI-028",
@@ -774,10 +880,14 @@
       "inference_tested": false,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
-      "kind": "family_or_variant_candidate"
+      "kind": "family_or_variant_candidate",
+      "intake_status": "OCR_RECOGNIZER_SIZE_AND_LOCALE_HOLD",
+      "intake_reason": "PaddleOCR lists PP-OCRv4 mobile recognizer 10.5MB and English variant 7.5MB; specific language and dictionary may change admissibility; verify full pack.",
+      "intake_reviewed_at": "2026-12-03",
+      "decision_reason": "PaddleOCR lists PP-OCRv4 mobile recognizer 10.5MB and English variant 7.5MB; specific language and dictionary may change admissibility; verify full pack."
     },
     {
       "id": "TAI-029",

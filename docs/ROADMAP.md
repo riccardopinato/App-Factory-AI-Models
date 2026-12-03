@@ -33,3 +33,5 @@
 - [x] Fast Track IA 4.3 Google Coral MobileNetV2 INT8: 3,605,643 B model+labels, SHA-256 per asset, source revision 5020de9386ff370dcc1f63291a2d0f98eeb98adb, real labeled `cat.bmp` predicted top-1 class 286 in Linux CPU, E2 until pinned CI and E3 scoped admission.
 
 - [x] MobileNetV2 INT8 TAI-008 E3 scoped Linux CPU: SHA256-locked model+labels and real official cat.bmp classification expected class 286 top-1; [CI PASS](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47088363556). General ImageNet quality, model weights rights and Android adapter still pending.
+
+- [x] Fast Track IA 4.4 E0 triage: all 23 outstanding candidates mapped to exact checkpoint vs training vs license vs family reuse; no duplicate model certification, no deletions. TAI-015 official Hand Landmarker FP16 task model under direct source/Tasks compatibility pilot, not yet admitted.
