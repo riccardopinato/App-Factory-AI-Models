@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 37 voci.** E0: 21 · E1: 3 · E2: 8 · E3+: 5.
+**Totale: 37 voci.** E0: 21 · E1: 1 · E2: 10 · E3+: 5.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -32,7 +32,7 @@
 | TAI-024 | [Ultra-pruned NMT / neural dictionary](https://github.com/google/sentencepiece) | text-translation | E0 | hold | World Days, Cooking Anime |
 | TAI-025 | [fastText compressed sentiment classifier](https://fasttext.cc/docs/en/supervised-tutorial.html) | text-classification | E0 | hold | Notes-Ecosistema |
 | TAI-026 | [fastText compressed spam classifier](https://fasttext.cc/docs/en/supervised-tutorial.html) | text-classification | E0 | hold | Notes-Ecosistema |
-| TAI-027 | [PP-OCRv4 mobile text detector](https://github.com/PaddlePaddle/PaddleOCR) | ocr-detection | E1 | candidate | PDF Pocket Tools |
+| TAI-027 | [PP-OCRv4 mobile text detector](https://github.com/PaddlePaddle/PaddleOCR) | ocr-detection | E2 | candidate | PDF Pocket Tools |
 | TAI-028 | [PP-OCRv4 mobile text recognizer](https://github.com/PaddlePaddle/PaddleOCR) | ocr-recognition | E0 | hold | PDF Pocket Tools, Notes-Ecosistema |
 | TAI-029 | [microWakeWord V2 — Okay Nabu](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E2 | candidate | Notes-Ecosistema, Voice utility |
 | TAI-030 | [microWakeWord V2 — VAD](https://github.com/esphome/micro-wake-word-models) | audio-vad | E2 | candidate | Notes-Ecosistema, Anna's Diary |
@@ -42,7 +42,7 @@
 | TAI-034 | [MediaPipe YAMNet 521 sound classes (float32 I/O)](https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/latest/yamnet.tflite) | audio-classification | E2 | candidate | Notes-Ecosistema, Android Omni Cleaner |
 | TAI-035 | [MediaPipe BlazeFace short-range float16 face detector](https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite) | vision-face | E2 | candidate | FrameLab, Android Omni Cleaner |
 | TAI-036 | [MediaPipe MobileNetV3-Small float32 image embedder](https://storage.googleapis.com/mediapipe-models/image_embedder/mobilenet_v3_small/float32/1/mobilenet_v3_small.tflite) | vision-embedding | E2 | candidate | Art Drift, FrameLab |
-| TAI-037 | [PP-OCRv4 English-only mobile recognizer](https://github.com/PaddlePaddle/PaddleOCR) | ocr-recognition | E1 | candidate | PDF Pocket Tools, Notes-Ecosistema |
+| TAI-037 | [PP-OCRv4 English-only mobile recognizer](https://github.com/PaddlePaddle/PaddleOCR) | ocr-recognition | E2 | candidate | PDF Pocket Tools, Notes-Ecosistema |
 
 Le dimensioni e le licenze effettive sono registrate nel file [MODELS.json](../registry/MODELS.json). Le famiglie senza artefatto verificato non sono conteggiate come modelli pronti.
 
