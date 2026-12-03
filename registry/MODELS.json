@@ -51,8 +51,8 @@
       "source_url": "https://github.com/snakers4/silero-vad",
       "license": "MIT",
       "license_status": "review_required",
-      "evidence_level": "E0",
-      "size_note": "exact ONNX version and complete runtime size pending",
+      "evidence_level": "E1",
+      "size_note": "GitHub source tree pinned ONNX size 2,204,103 bytes; SHA256 and real inference pending CI",
       "app_candidates": [
         "Notes-Ecosistema",
         "Anna's Diary"
@@ -64,7 +64,18 @@
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "origin": "user-proposed initial TinyAI selection",
-      "created_at": "2026-12-03"
+      "created_at": "2026-12-03",
+      "source_repo": "snakers4/silero-vad",
+      "source_commit": "446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4",
+      "source_assets": [
+        {
+          "path": "src/silero_vad/data/silero_vad.onnx",
+          "bytes": 2204103,
+          "git_blob_sha": "f3aa68d990e039c19832edc9c04f79e473bf71b3"
+        }
+      ],
+      "source_total_bytes": 2204103,
+      "source_rights_note": "Official repository MIT verified at pinned source; runtime license and audio fixture rights require separate downstream review."
     },
     {
       "id": "TAI-003",
