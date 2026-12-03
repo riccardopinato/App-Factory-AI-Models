@@ -23,3 +23,5 @@ Real CI [discovery run](https://github.com/riccardopinato/App-Factory-AI-Models/
 | TAI-033 | 300,568 B | `808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d` | **HOLD** — model authentic, standard Linux TFLite runtime 2.14.0 raises `quantized_dimension must be in range`, so no actual person classification established |
 
 Next pinned CI runs per-file hash gates for TAI-031/032 and **explicitly detects/documented HOLD** for TAI-033. This is not a test pass for person classification. Preserve TAI-033 as a sourced E1 blocked candidate for native MicroInterpreter validation. Do not copy model into apps.
+
+Additional regression boundary: binary model is SHA-verified, but TFLite interpreter initialization fails before any official BMP images can be evaluated. Original fixture download/integrity remains separately unverified; no claimed image classification. This CI job checks for the exact known incompatibility and records HOLD, not a successful detector.
