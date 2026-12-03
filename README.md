@@ -14,6 +14,7 @@ Catalogo permanente per modelli ultraleggeri: **meno di 10.000.000 byte** per pe
 - [Proposte e conservazione storica](docs/CATALOG_POLICY.md).
 - [Fast Track IA 4.7: prove reali YAMNet e BlazeFace (E3 circoscritti)](docs/FASTTRACK47_REAL_FUNCTIONAL.md).
 - [Nuova roadmap Fast Track IA 4.8 — quattro corsie parallele, 37 ID, coorti e gate E3/E4](docs/FASTTRACK48_PARALLEL_CERTIFICATION_ROADMAP.md) · [Queue machine-readable](reports/FASTTRACK48_PARALLEL_QUEUE.json).
+- [Fast Track IA 4.9 — consolidamento e certificazione dei 52 modelli](docs/FASTTRACK49_CERTIFICATION_FREEZE.md) · [Matrice completa dei gap e prove registrate](reports/FASTTRACK49_CERTIFICATION_MATRIX.json).
 - [Roadmap reale](docs/ROADMAP.md).
 
 I controlli GitHub Actions analizzano quali modelli, script condivisi o workflow sono cambiati. **Modelli già verificati e invariati non vengono ripetuti automaticamente.** L'audit del catalogo si esegue sempre; è possibile una regressione completa manuale. Pesi di terzi mai committati nel repository.
