@@ -1,0 +1,27 @@
+name: TinyAI FastTrack 5.4 042-piper-xlow independent E3 evidence candidate
+on:
+  pull_request:
+    paths:
+      - 'scripts/fasttrack54_042_piper_xlow.py'
+      - '.github/workflows/fasttrack54-042-piper-xlow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-model-functional-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Run publisher original source gate, no blind promotion
+        run: python3 -m scripts.fasttrack54_042_piper_xlow
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack54-042-piper-xlow-evidence
+          path: build/fasttrack54-042/report.json
+          if-no-files-found: warn
+          retention-days: 30
