@@ -1,0 +1,26 @@
+name: TinyAI FastTrack 5.1 E0 original MobileNetV3 source discovery
+on:
+  pull_request:
+    paths: ['scripts/fasttrack51_e0_mobilenetv3.py', '.github/workflows/fasttrack51-e0-mobilenetv3.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobilenetv3-real-int8-cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' huggingface_hub==0.36.0 tflite-runtime==2.14.0 pillow==10.4.0
+      - name: Fetch exact upstream checkpoint, log revision + binary hash, execute 3 CPU image probes
+        run: python3 -m scripts.fasttrack51_e0_mobilenetv3
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack51-e0-mobilenetv3-source-discovery
+          path: build/fasttrack51-mobilenetv3.json
+          if-no-files-found: warn
+          retention-days: 30
