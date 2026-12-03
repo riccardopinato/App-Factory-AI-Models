@@ -11,8 +11,17 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - name: Catalog provenance and size policy
-        run: python3 scripts/validate_registry.py
+        run: |
+          python3 scripts/validate_registry.py
+          python3 -m scripts.generate_catalog --check
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            python3 -m scripts.check_catalog_immutability --baseline-ref origin/main
+          else
+            python3 -m scripts.check_catalog_immutability --baseline-ref HEAD^
+          fi
       - name: Python syntax and offline tests
         run: |
           python3 -m compileall -q scripts tests
