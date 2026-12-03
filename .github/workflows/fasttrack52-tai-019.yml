@@ -1,0 +1,30 @@
+name: FastTrack 5.2 TAI-019 candidate quality gate
+on:
+  pull_request:
+    paths:
+      - 'scripts/fasttrack52_tai_019_gate.py'
+      - '.github/workflows/fasttrack52-tai-019.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-original-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' lightgbm==4.6.0 pandas==2.2.3 scikit-learn==1.5.2
+      - name: Real isolated training, hash validation and fail-closed scoped E3 gates
+        run: python3 -m scripts.fasttrack52_tai_019_gate
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack52-tai_019-original-model-gate
+          path: |
+            build/fasttrack51-lightgbm/report.json
+            build/fasttrack51-lightgbm/e3-gate.json
+          if-no-files-found: warn
+          retention-days: 30
