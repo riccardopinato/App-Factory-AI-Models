@@ -11,7 +11,7 @@
       "source_url": "https://fasttext.cc/docs/en/language-identification.html",
       "license": "CC-BY-SA-3.0",
       "license_status": "review_required",
-      "evidence_level": "E2",
+      "evidence_level": "E3",
       "size_note": "Actual official ftz 938013 bytes; full embedded labels; no Android runtime or commercial-rights clearance",
       "app_candidates": [
         "Notes-Ecosistema",
@@ -36,13 +36,20 @@
       ],
       "source_total_bytes": 938013,
       "source_bytes_verified": true,
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47077460997",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47097660366",
       "upstream_test_path": "scripts/fasttext_lid_smoke.py",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47077460997",
-      "test_scope": "GitHub Actions Ubuntu Python 3.11 fasttext-wheel 0.9.2 numpy<2, IT EN ES FR fixture only",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47097660366",
+      "test_scope": "IT EN ES FR DE PT: 30/30 new sample predictions + 4/4 existing baselines, Linux fasttext-wheel 0.9.2",
       "catalog_status": "candidate",
       "origin": "user-proposed initial TinyAI selection",
-      "created_at": "2026-12-03"
+      "created_at": "2026-12-03",
+      "certification_scope": "Pinned fastText LID 938,013B Linux CPU fasttext-wheel 0.9.2: 4/4 original IT/EN/ES/FR sentences and 30/30 curated longer app-style sentences (5/5 IT EN ES FR DE PT), total 34/34",
+      "certification_limits": "Only 34 curated sentences; not general language accuracy, short/mixed text, typos, confidence calibration, Android/iOS device, or CC BY-SA 3.0 commercial rights",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47097660366",
+        "source_pr_head_sha": "322137ea108037598d67b46fb9273fe9e88704ea",
+        "method": "Source SHA256 locked and real Linux fastText inference on 34 distinct 6-locale sentences, expected locale match all"
+      }
     },
     {
       "id": "TAI-002",

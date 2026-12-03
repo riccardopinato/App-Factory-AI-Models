@@ -29,7 +29,7 @@ JOBS = {
 }
 CODE_DEPENDENCIES = {
     "pinned-source-check": {"scripts/fetch_source_pack.py"},
-    "fasttext-lid-discovery": {"scripts/fasttext_lid_smoke.py"},
+    "fasttext-lid-discovery": {"scripts/fasttext_lid_smoke.py", "data/fasttext_lid_6locale.json"},
     "fasttrack43-silero-onnx": {"scripts/silero_vad_probe.py"},
     "fasttrack43-model2vec": {"scripts/model2vec_probe.py"},
     "fasttrack43-microwakeword-v2": {"scripts/microwakeword_probe.py"},

@@ -1,0 +1,164 @@
+{
+  "dataset_version": 1,
+  "source": "App Factory authored app-style sentences; curated not external benchmark",
+  "supported_locales": [
+    "it",
+    "en",
+    "es",
+    "fr",
+    "de",
+    "pt"
+  ],
+  "cases": [
+    {
+      "locale": "it",
+      "text": "Questa applicazione organizza i tuoi appunti e ti consente di cercare rapidamente le informazioni salvate.",
+      "case_id": "it-01"
+    },
+    {
+      "locale": "it",
+      "text": "Per favore aggiungi questa ricetta al mio ricettario personale e imposta un promemoria per domani.",
+      "case_id": "it-02"
+    },
+    {
+      "locale": "it",
+      "text": "Il calendario mostra tutte le attività del mese, gli appuntamenti e i compleanni della famiglia.",
+      "case_id": "it-03"
+    },
+    {
+      "locale": "it",
+      "text": "Oggi ho visitato un museo e ho fotografato alcuni dipinti di artisti italiani del Rinascimento.",
+      "case_id": "it-04"
+    },
+    {
+      "locale": "it",
+      "text": "Quando apri le impostazioni puoi scegliere la lingua preferita e modificare le notifiche.",
+      "case_id": "it-05"
+    },
+    {
+      "locale": "en",
+      "text": "The application organizes your personal notes and helps you search through everything saved on your phone.",
+      "case_id": "en-01"
+    },
+    {
+      "locale": "en",
+      "text": "Please add this recipe to my cookbook and remind me to prepare it tomorrow morning.",
+      "case_id": "en-02"
+    },
+    {
+      "locale": "en",
+      "text": "The calendar displays your appointments, meetings, family events and important birthdays.",
+      "case_id": "en-03"
+    },
+    {
+      "locale": "en",
+      "text": "Today I visited a museum and photographed several paintings by famous artists.",
+      "case_id": "en-04"
+    },
+    {
+      "locale": "en",
+      "text": "Open the settings screen to change your preferred language and notification preferences.",
+      "case_id": "en-05"
+    },
+    {
+      "locale": "es",
+      "text": "Esta aplicación organiza tus notas personales y te permite encontrar rápidamente la información guardada.",
+      "case_id": "es-01"
+    },
+    {
+      "locale": "es",
+      "text": "Por favor añade esta receta a mi libro de cocina y recuérdame prepararla mañana.",
+      "case_id": "es-02"
+    },
+    {
+      "locale": "es",
+      "text": "El calendario muestra todas las citas, reuniones y celebraciones importantes de mi familia.",
+      "case_id": "es-03"
+    },
+    {
+      "locale": "es",
+      "text": "Hoy he visitado un museo y he fotografiado varias pinturas de artistas conocidos.",
+      "case_id": "es-04"
+    },
+    {
+      "locale": "es",
+      "text": "En la pantalla de ajustes puedes cambiar el idioma de la aplicación y las notificaciones.",
+      "case_id": "es-05"
+    },
+    {
+      "locale": "fr",
+      "text": "Cette application organise vos notes personnelles et permet de retrouver rapidement les informations enregistrées.",
+      "case_id": "fr-01"
+    },
+    {
+      "locale": "fr",
+      "text": "Veuillez ajouter cette recette à mon livre de cuisine et me rappeler de la préparer demain.",
+      "case_id": "fr-02"
+    },
+    {
+      "locale": "fr",
+      "text": "Le calendrier affiche les rendez-vous, les réunions et les anniversaires de toute la famille.",
+      "case_id": "fr-03"
+    },
+    {
+      "locale": "fr",
+      "text": "Aujourd'hui j'ai visité un musée et photographié plusieurs tableaux de peintres célèbres.",
+      "case_id": "fr-04"
+    },
+    {
+      "locale": "fr",
+      "text": "Dans les paramètres vous pouvez changer la langue préférée et régler les notifications.",
+      "case_id": "fr-05"
+    },
+    {
+      "locale": "de",
+      "text": "Diese Anwendung organisiert deine persönlichen Notizen und hilft dir dabei, gespeicherte Informationen zu finden.",
+      "case_id": "de-01"
+    },
+    {
+      "locale": "de",
+      "text": "Bitte füge dieses Rezept meinem Kochbuch hinzu und erinnere mich morgen an die Zubereitung.",
+      "case_id": "de-02"
+    },
+    {
+      "locale": "de",
+      "text": "Der Kalender zeigt alle Termine, Besprechungen und wichtigen Geburtstage meiner Familie an.",
+      "case_id": "de-03"
+    },
+    {
+      "locale": "de",
+      "text": "Heute habe ich ein Museum besucht und mehrere Gemälde berühmter Künstler fotografiert.",
+      "case_id": "de-04"
+    },
+    {
+      "locale": "de",
+      "text": "In den Einstellungen kannst du die bevorzugte Sprache auswählen und Benachrichtigungen ändern.",
+      "case_id": "de-05"
+    },
+    {
+      "locale": "pt",
+      "text": "Esta aplicação organiza as tuas notas pessoais e ajuda a encontrar rapidamente as informações guardadas.",
+      "case_id": "pt-01"
+    },
+    {
+      "locale": "pt",
+      "text": "Por favor adiciona esta receita ao meu livro de cozinha e lembra-me de a preparar amanhã.",
+      "case_id": "pt-02"
+    },
+    {
+      "locale": "pt",
+      "text": "O calendário mostra todos os compromissos, reuniões e aniversários importantes da família.",
+      "case_id": "pt-03"
+    },
+    {
+      "locale": "pt",
+      "text": "Hoje visitei um museu e fotografei várias pinturas de artistas conhecidos.",
+      "case_id": "pt-04"
+    },
+    {
+      "locale": "pt",
+      "text": "Nas definições podes escolher o idioma preferido e alterar as notificações da aplicação.",
+      "case_id": "pt-05"
+    }
+  ]
+}
