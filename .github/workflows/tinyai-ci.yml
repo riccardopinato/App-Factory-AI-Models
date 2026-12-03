@@ -12,7 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Catalog provenance and size policy
-        run: python3 scripts/validate_registry.py
+        run: |
+          python3 scripts/validate_registry.py
+          python3 -m scripts.generate_catalog --check
       - name: Python syntax and offline tests
         run: |
           python3 -m compileall -q scripts tests

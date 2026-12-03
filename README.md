@@ -12,7 +12,8 @@ Repository centrale per **modelli IA locali ultraleggeri**, mantenuto separato d
 
 ## Esplora la libreria
 
-- [Registro modelli](registry/MODELS.json)
+- [Catalogo navigabile di tutti i modelli](docs/CATALOG.md)
+- [Registro modelli (JSON)](registry/MODELS.json)
 - [Compatibilità con le app](registry/APP_COMPATIBILITY.json)
 - [Roadmap reale](docs/ROADMAP.md)
 - [Certificazione E0–E5](docs/CERTIFICATION.md)
