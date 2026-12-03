@@ -216,6 +216,10 @@ jobs:
       - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0
       - name: Fetch official MediaPipe binary, measure exact bytes, and invoke graph
         run: python3 -m scripts.official_tflite_probe --model-id TAI-034 --expected-sha256 4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf
+      - name: Install isolated MediaPipe Tasks CPU evaluator and WAV decoder
+        run: python3 -m pip install --user 'mediapipe==0.10.21' 'scipy==1.14.1'
+      - name: Execute original source on official real cat audio and silent negative
+        run: python3 -m scripts.yamnet_real_audio_probe
 
   fasttrack43-blazeface-official:
     name: TAI-035 official Google short-range BlazeFace graph
@@ -231,6 +235,10 @@ jobs:
       - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0
       - name: Fetch official MediaPipe binary, measure exact bytes, and invoke graph
         run: python3 -m scripts.official_tflite_probe --model-id TAI-035 --expected-sha256 b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f
+      - name: Install isolated MediaPipe Tasks CPU image evaluator
+        run: python3 -m pip install --user 'mediapipe==0.10.21' 'Pillow==10.4.0'
+      - name: Run real portrait-face detection and blank-image negative
+        run: python3 -m scripts.blazeface_real_image_probe
 
   fasttrack43-mobilenetv3-embedder-official:
     name: TAI-036 official MediaPipe MobileNetV3 image embedding graph
