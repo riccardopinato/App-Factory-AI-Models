@@ -95,8 +95,8 @@ def main():
             if len(raw) != asset["bytes"]:
                 raise ValueError("unpacked asset bytes do not match TAR index")
             pack_bytes += len(raw)
-            packed.update(asset["path"].encode("utf-8") + b"\\x00" +
-                          str(asset["bytes"]).encode("ascii") + b"\\x00" +
+            packed.update(asset["path"].encode("utf-8") + b"\x00" +
+                          str(asset["bytes"]).encode("ascii") + b"\x00" +
                           hashlib.sha256(raw).digest())
         if pack_bytes != 4_923_617 or pack_bytes >= MAX_BYTES:
             raise ValueError("unexpected full unpacked OCR model size")
