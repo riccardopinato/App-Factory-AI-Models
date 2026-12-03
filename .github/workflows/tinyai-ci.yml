@@ -60,6 +60,7 @@ jobs:
       - name: Catalog provenance and size policy
         run: |
           python3 scripts/validate_registry.py
+          python3 -m scripts.fasttrack49_certification --check
           python3 -m scripts.generate_catalog --check
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
             python3 -m scripts.check_catalog_immutability --baseline-ref origin/main
@@ -455,3 +456,19 @@ jobs:
       - run: python3 -m pip install --user 'numpy<2' opencv-contrib-python-headless==4.10.0.84
       - name: Fetch frozen graph, verify fixed real photo and measure PSNR/SSIM vs bicubic
         run: python3 -m scripts.superres_real_image_probe --model-id TAI-046
+
+  fasttrack49-cohort-gates:
+    name: Fast Track 4.9 existing-52 gate — ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lane: [quality, source, candidate, release]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate immutable cohort and generated evidence matrix
+        run: |
+          python3 scripts/validate_registry.py
+          python3 -m scripts.fasttrack49_certification --check --lane ${{ matrix.lane }}
