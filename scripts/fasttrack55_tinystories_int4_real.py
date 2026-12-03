@@ -44,7 +44,8 @@ def main():
  os.environ["HF_HUB_DISABLE_TELEMETRY"]="1"
  files={name:hf_hub_download(REPO,name,revision=REV) for name in
         ["model.safetensors","config.json","tokenizer.json","tokenizer_config.json"]}
- weights=load_file(files["model.safetensors"],device="cpu")
+ weights={k:v for k,v in load_file(files["model.safetensors"],device="cpu").items()
+          if not k.endswith(("attn.attention.bias","attn.attention.masked_bias"))}
  original_sha=hashlib.sha256(Path(files["model.safetensors"]).read_bytes()).hexdigest()
  config=AutoConfig.from_pretrained(REPO,revision=REV)
  tok=AutoTokenizer.from_pretrained(REPO,revision=REV,use_fast=True)
