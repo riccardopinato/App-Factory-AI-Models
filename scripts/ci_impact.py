@@ -29,6 +29,8 @@ JOBS = {
     "fasttrack45-paddle-inference": {"TAI-027", "TAI-037"},
     "fasttrack46-paddle-ctc": {"TAI-037"},
     "fasttrack48-paddle-det-real": {"TAI-027"},
+    "wave2-selfie-segmentation": {"TAI-043"},
+    "wave2-movenet-discovery": {"TAI-047"},
 }
 CODE_DEPENDENCIES = {
     "pinned-source-check": {"scripts/fetch_source_pack.py"},
@@ -47,6 +49,8 @@ CODE_DEPENDENCIES = {
     "fasttrack45-paddle-inference": {"scripts/paddle_ocr_cpu_infer.py"},
     "fasttrack46-paddle-ctc": {"scripts/paddle_ctc_decode_probe.py"},
     "fasttrack48-paddle-det-real": {"scripts/paddle_db_detector_real_probe.py"},
+    "wave2-selfie-segmentation": {"scripts/selfie_segmentation_real_probe.py"},
+    "wave2-movenet-discovery": {"scripts/movenet_source_probe.py"},
 }
 GLOBAL_SOURCE_DEPENDENCIES = {"scripts/pack_store.py", "scripts/fetch_source_pack.py"}
 CRITICAL_MODEL_FIELDS = {
