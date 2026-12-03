@@ -17,9 +17,14 @@ def run():
     with urllib.request.urlopen(request,timeout=80) as f:
         if f.geturl()!=MODEL_URL:
             raise ValueError("unexpected archive redirect")
-        payload=f.read(50_000_000+1)
-    if len(payload)>50_000_000:
-        raise ValueError("RNNoise transport archive exceeds bounded 50MB discovery cap; not a model pack assertion")
+        payload=f.read(10_000_000+1)
+    if len(payload)>10_000_000:
+        print(json.dumps({"model_id":"TAI-038","source_commit":SOURCE_COMMIT,
+           "official_archive_url":MODEL_URL,"transport_bytes_exceed":10_000_000,
+           "status":"HOLD_TRANSPORT_ABOVE_DISCOVERY_CAP",
+           "note":"Not an estimate of actual executable weights; separate compact model pack not verified",
+           "inference_tested":False,"eligible_pack_verified":False},sort_keys=True),flush=True)
+        return
     digest=hashlib.sha256(payload).hexdigest()
     print(json.dumps({"archive_http_bytes":len(payload),"observed_sha256":digest,"expected_sha256":MODEL_ARCHIVE_SHA,"magic_hex":payload[:8].hex()}),flush=True)
     if digest!=MODEL_ARCHIVE_SHA:
