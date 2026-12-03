@@ -292,7 +292,7 @@
         {
           "path": "test_data/cat.bmp",
           "bytes": 523914,
-          "git_blob_sha": "dd884c03a0d4bf9195cb8b56e7fb341e5935ad8ce"
+          "git_blob_sha": "dd884c03a0fdfc254e8c47a965e6bcca867f1f75"
         }
       ]
     },
