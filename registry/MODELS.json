@@ -356,7 +356,7 @@
       "inference_tested": false,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "origin": "user-proposed initial TinyAI selection",
       "created_at": "2026-12-03",
       "intake_status": "COMPOUND_PACK_GATE",
@@ -365,7 +365,9 @@
       "related_model_ids": [
         "TAI-027",
         "TAI-028"
-      ]
+      ],
+      "decision_reason": "Complete detection 4,923,617B + English recognition 7,826,541B = 12,750,158B, exceeding strict 10,000,000B combined package threshold. Separate packs each qualify by size, but do not jointly.",
+      "estimated_compound_bytes": 12750158
     },
     {
       "id": "TAI-010",
@@ -866,8 +868,8 @@
       "source_url": "https://github.com/PaddlePaddle/PaddleOCR",
       "license": "unknown",
       "license_status": "review_required",
-      "evidence_level": "E0",
-      "size_note": "Official PP-OCRv4 mobile detection archive; documentation 4.70 MB indicative only. Archive source SHA-256, full unpacked pack size, license and inference pending CI.",
+      "evidence_level": "E1",
+      "size_note": "Official PaddleOCR inference TAR 4935680 B, SHA256 pinned; exact unpacked assets including dictionary if required 4923617 B, OCR inference not run. E1 only.",
       "app_candidates": [
         "PDF Pocket Tools"
       ],
@@ -885,7 +887,22 @@
       "intake_reviewed_at": "2026-12-03",
       "source_artifact_url": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv4_mobile_det_infer.tar",
       "model_asset_kind": "paddle_inference_tar",
-      "paddle_docs_source_commit": "5cf92330404ea5860077b488557bdce2268e980e"
+      "paddle_docs_source_commit": "5cf92330404ea5860077b488557bdce2268e980e",
+      "source_type": "publisher_sha256",
+      "source_sha256": "d212d7a9684e33696f3c817ff1dd8ff23a942c5d4449e6f19c8f3e8259a266ab",
+      "source_assets": [
+        {
+          "path": "PP-OCRv4_mobile_det_infer.tar",
+          "bytes": 4935680,
+          "sha256": "d212d7a9684e33696f3c817ff1dd8ff23a942c5d4449e6f19c8f3e8259a266ab"
+        }
+      ],
+      "source_total_bytes": 4935680,
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47092286729",
+      "observed_unpacked_bytes": 4923617,
+      "observed_archive_transport_bytes": 4935680,
+      "source_rights_note": "Apache-2.0 PaddleOCR code; pretrained model and dataset distribution rights NOT cleared"
     },
     {
       "id": "TAI-028",
@@ -1286,8 +1303,8 @@
       "parent_id": "TAI-028",
       "license": "Apache-2.0 repository; weights/data redistribution review required",
       "license_status": "review_required",
-      "evidence_level": "E0",
-      "size_note": "Official English-specific model listed 7.5 MB (not general PP-OCRv4 Chinese 10.5 MB), exact full pack and dictionary SHA/size pending verification",
+      "evidence_level": "E1",
+      "size_note": "Official PaddleOCR inference TAR 7833600 B, SHA256 pinned; exact unpacked assets including dictionary if required 7826541 B, OCR inference not run. E1 only.",
       "app_candidates": [
         "PDF Pocket Tools",
         "Notes-Ecosistema"
@@ -1300,7 +1317,27 @@
       "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "Fast Track IA 4.4 targeted English-only PP-OCRv4 recognition variant, not duplicate general recognizer TAI-028",
-      "paddle_docs_source_commit": "5cf92330404ea5860077b488557bdce2268e980e"
+      "paddle_docs_source_commit": "5cf92330404ea5860077b488557bdce2268e980e",
+      "source_type": "publisher_sha256",
+      "source_sha256": "42067abe43473ce9d68e3b4bf050765038062acfd810f7e1738af078c3198c8a",
+      "source_assets": [
+        {
+          "path": "en_PP-OCRv4_mobile_rec_infer.tar",
+          "bytes": 7833600,
+          "sha256": "42067abe43473ce9d68e3b4bf050765038062acfd810f7e1738af078c3198c8a"
+        },
+        {
+          "path": "PaddleOCR/ppocr/utils/en_dict.txt",
+          "bytes": 190,
+          "sha256": "5662df9d2d03f0e8ca0d3b0649d6acbab904b6a14b3d3521463c71c37c668ce3"
+        }
+      ],
+      "source_total_bytes": 7833790,
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47092286729",
+      "observed_unpacked_bytes": 7826541,
+      "observed_archive_transport_bytes": 7833600,
+      "source_rights_note": "Apache-2.0 PaddleOCR code; pretrained model and dataset distribution rights NOT cleared"
     }
   ]
 }

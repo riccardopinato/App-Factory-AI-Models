@@ -29,3 +29,5 @@ Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 
 **Runtime Android laboratorio:** [benchmark ARM64 release CPU-only](docs/ARM64_CPU_RUNTIME_BENCHMARK.md) e [misure JSON](reports/ARM64_CPU_TFLITE_2026-12-03.json). Delta APK +3,592,554 byte rispetto a Flutter release ARM64 base, senza GPU; inferenza fisica E4 e compatibilità 16KB non ancora verificate. Il benchmark pesante si avvia manualmente solo quando necessario.
 
 **PaddleOCR intake:** [detector TAI-027 e riconoscitore inglese TAI-037](docs/FASTTRACK44_PADDLE_OCR.md) — misure complete e vincoli di licenza prima di qualunque livello superiore a E0.
+
+**PP-OCRv4 verificato solo come sorgente:** [TAI-027 4.923.617 B e inglese TAI-037 7.826.541 B](docs/FASTTRACK44_PADDLE_OCR.md), entrambi E1 senza inferenza; pacchetto combinato TAI-009 12.750.158 B è HOLD oltre 10MB.

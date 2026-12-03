@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "source_paddle_git": "5cf92330404ea5860077b488557bdce2268e980e",
+  "discovery_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47092286729",
+  "byte_limit_exclusive": 10000000,
+  "models": [
+    {
+      "id": "TAI-027",
+      "archive_bytes": 4935680,
+      "archive_sha256": "d212d7a9684e33696f3c817ff1dd8ff23a942c5d4449e6f19c8f3e8259a266ab",
+      "unpacked_model_and_dictionary_bytes": 4923617,
+      "english_dictionary_sha256": null,
+      "ocr_inference_executed": false,
+      "full_licensing_cleared": false
+    },
+    {
+      "id": "TAI-037",
+      "archive_bytes": 7833600,
+      "archive_sha256": "42067abe43473ce9d68e3b4bf050765038062acfd810f7e1738af078c3198c8a",
+      "unpacked_model_and_dictionary_bytes": 7826541,
+      "english_dictionary_sha256": "5662df9d2d03f0e8ca0d3b0649d6acbab904b6a14b3d3521463c71c37c668ce3",
+      "ocr_inference_executed": false,
+      "full_licensing_cleared": false
+    }
+  ],
+  "compound_id": "TAI-009",
+  "compound_model_bytes": 12750158,
+  "compound_status": "HOLD_GT_10MB"
+}

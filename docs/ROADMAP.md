@@ -43,3 +43,5 @@
 - [x] Fast Track IA 4.4 P1 runtime build-size laboratory: Flutter ARM64 release baseline 15,045,239 B vs CPU-only TensorFlow Lite 2.17 + pinned 18,800 B TAI-013 18,637,793 B, **+3,592,554 B**. Verified real release APK compilation and JNI member (3,549,376 B); actual Android device inference, 16KB page alignment and rights remain pending. [Exact measured run](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47090148741). Heavy benchmark only via workflow_dispatch, not re-run for unrelated model catalog edits.
 
 - [ ] Fast Track IA 4.4 OCR intake: PP-OCRv4 TAI-027 detector and TAI-037 distinct English recognizer full inference TAR and dictionary measured in two CI lanes; E0 until exact archive SHA-256, complete pack and rights evidence. Generic recognizer TAI-028 and combined TAI-009 remain separate. No OCR inference implied.
+
+- [x] Fast Track IA 4.4 OCR source: official PaddleOCR TAI-027 detector 4,923,617 B complete and English TAI-037 recognizer 7,826,541 B incl. dictionary, publisher digests pinned; individual E1, NO OCR inference. Combined TAI-009 minimum 12,750,158 B >10MB HOLD.

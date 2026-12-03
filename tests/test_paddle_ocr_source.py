@@ -23,7 +23,8 @@ class PaddleOCRSourceGuards(unittest.TestCase):
     def test_append_only_specific_english_variant(self):
         db=json.loads((ROOT/"registry/MODELS.json").read_text())
         r={m["id"]:m for m in db["models"]}
-        self.assertEqual(r["TAI-037"]["evidence_level"],"E0")
+        self.assertEqual(r["TAI-037"]["evidence_level"],"E1")
         self.assertEqual(r["TAI-037"]["parent_id"],"TAI-028")
-        self.assertEqual(r["TAI-027"]["evidence_level"],"E0")
+        self.assertEqual(r["TAI-027"]["evidence_level"],"E1")
         self.assertEqual(len(r),37)
+        self.assertEqual(r["TAI-009"]["catalog_status"],"hold")

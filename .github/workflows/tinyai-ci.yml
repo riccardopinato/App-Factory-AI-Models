@@ -295,4 +295,4 @@ jobs:
         with:
           python-version: '3.11'
       - name: Fetch and inspect official inference TAR and required recognition dictionary
-        run: python3 -m scripts.paddle_ocr_pack_probe --model-id ${{ matrix.model_id }} --observe-unpinned
+        run: python3 -m scripts.paddle_ocr_pack_probe --model-id ${{ matrix.model_id }} --expected-archive-sha256 ${{ matrix.model_id == 'TAI-027' && 'd212d7a9684e33696f3c817ff1dd8ff23a942c5d4449e6f19c8f3e8259a266ab' || '42067abe43473ce9d68e3b4bf050765038062acfd810f7e1738af078c3198c8a' }} --expected-dict-sha256 5662df9d2d03f0e8ca0d3b0649d6acbab904b6a14b3d3521463c71c37c668ce3
