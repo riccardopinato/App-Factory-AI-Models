@@ -57,8 +57,8 @@ class FunctionalLanesTests(unittest.TestCase):
     def test_routing_cannot_promote_evidence(self):
         report = make(self.registry, self.lock)
         self.assertEqual(
-            [x["id"] for l in report["lanes"] for x in l["models"] if x["stage"] == "E3"],
-            [x["id"] for x in self.registry["models"] if x["evidence_level"] == "E3"],
+            sorted(x["id"] for l in report["lanes"] for x in l["models"] if x["stage"] == "E3"),
+            sorted(x["id"] for x in self.registry["models"] if x["evidence_level"] == "E3"),
         )
         self.assertTrue(all(not x["android_device_tested"] for l in report["lanes"] for x in l["models"]))
         self.assertTrue(all(not x["commercial_rights_approved"] for l in report["lanes"] for x in l["models"]))
