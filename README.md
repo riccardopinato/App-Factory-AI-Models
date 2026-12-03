@@ -4,7 +4,7 @@ Catalogo permanente per modelli ultraleggeri: **meno di 10.000.000 byte** per pe
 
 ## Catalogo al 3 dicembre 2026
 
-**36 voci preservate**: 22 E0, 1 E1 HOLD (TFLM Person Detection su runtime Linux standard), **8 E2** (sorgente/pacchetti e test circoscritti), **5 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
+**37 voci preservate**: 21 E0, 1 E1 HOLD (TFLM Person Detection su runtime Linux standard), **10 E2** (sorgente/pacchetti e test circoscritti), **5 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
 
 - [Catalogo navigabile](docs/CATALOG.md) e [registro canonico con SHA-256](registry/MODELS.json).
 - [Fast Track IA 4.3 — verifica incrementale e nuovi modelli Google](docs/FASTTRACK43_INCREMENTAL.md).
@@ -30,4 +30,6 @@ Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 
 
 **PaddleOCR intake:** [detector TAI-027 e riconoscitore inglese TAI-037](docs/FASTTRACK44_PADDLE_OCR.md) — misure complete e vincoli di licenza prima di qualunque livello superiore a E0.
 
-**PP-OCRv4 verificato solo come sorgente:** [TAI-027 4.923.617 B e inglese TAI-037 7.826.541 B](docs/FASTTRACK44_PADDLE_OCR.md), entrambi E1 senza inferenza; pacchetto combinato TAI-009 12.750.158 B è HOLD oltre 10MB.
+**PP-OCRv4 anche con inferenza CPU di grafo:** [TAI-027 4.923.617 B e inglese TAI-037 7.826.541 B](docs/FASTTRACK44_PADDLE_OCR.md), entrambi E1 senza inferenza; pacchetto combinato TAI-009 12.750.158 B è HOLD oltre 10MB.
+
+**PP-OCRv4 E2:** detector e riconoscitore inglese invocati realmente su immagini di testo generato tramite CPU Paddle 3: [prova sorgente e output](docs/PADDLE_OCR_CPU_INFERENCE.md). Non ancora trascrizione corretta, OCR completo o Android.

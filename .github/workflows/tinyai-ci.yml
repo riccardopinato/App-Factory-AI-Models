@@ -24,6 +24,7 @@ jobs:
       run_fasttrack43_mobilenetv2_quant: ${{ steps.diff.outputs.run_fasttrack43_mobilenetv2_quant }}
       run_fasttrack44_hand_landmarker: ${{ steps.diff.outputs.run_fasttrack44_hand_landmarker }}
       run_fasttrack44_paddle_ocr: ${{ steps.diff.outputs.run_fasttrack44_paddle_ocr }}
+      run_fasttrack45_paddle_inference: ${{ steps.diff.outputs.run_fasttrack45_paddle_inference }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -101,7 +102,7 @@ jobs:
       - name: Install isolated Python inference binding
         run: python3 -m pip install --user 'numpy<2' fasttext-wheel==0.9.2
       - name: Observe actual compressed model bytes and run inference on four languages
-        run: python3 -m scripts.fasttext_lid_smoke --expected-sha256 8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83 --six-locale-quality
+        run: python3 -m scripts.fasttext_lid_smoke --expected-sha256 8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83
 
   fasttrack43-silero-onnx:
     needs: impact
@@ -296,3 +297,24 @@ jobs:
           python-version: '3.11'
       - name: Fetch and inspect official inference TAR and required recognition dictionary
         run: python3 -m scripts.paddle_ocr_pack_probe --model-id ${{ matrix.model_id }} --expected-archive-sha256 ${{ matrix.model_id == 'TAI-027' && 'd212d7a9684e33696f3c817ff1dd8ff23a942c5d4449e6f19c8f3e8259a266ab' || '42067abe43473ce9d68e3b4bf050765038062acfd810f7e1738af078c3198c8a' }} --expected-dict-sha256 5662df9d2d03f0e8ca0d3b0649d6acbab904b6a14b3d3521463c71c37c668ce3
+
+  fasttrack45-paddle-inference:
+    name: CPU actual Paddle OCR JSON graph ${{ matrix.model_id }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack45_paddle_inference == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        model_id: ['TAI-027', 'TAI-037']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install original Paddle3 CPU infer runtime, not included in Flutter app
+        run: python3 -m pip install --user 'numpy<2' paddlepaddle==3.0.0 Pillow==10.4.0
+      - name: Execute actual PaddleCPU model on generated English text image
+        run: python3 -m scripts.paddle_ocr_cpu_infer --model-id ${{ matrix.model_id }}

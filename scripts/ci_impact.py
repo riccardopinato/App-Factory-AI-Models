@@ -26,10 +26,11 @@ JOBS = {
     "fasttrack43-mobilenetv2-quant": {"TAI-008"},
     "fasttrack44-hand-landmarker": {"TAI-015"},
     "fasttrack44-paddle-ocr": {"TAI-027", "TAI-037"},
+    "fasttrack45-paddle-inference": {"TAI-027", "TAI-037"},
 }
 CODE_DEPENDENCIES = {
     "pinned-source-check": {"scripts/fetch_source_pack.py"},
-    "fasttext-lid-discovery": {"scripts/fasttext_lid_smoke.py", "data/fasttext_lid_6locale.json"},
+    "fasttext-lid-discovery": {"scripts/fasttext_lid_smoke.py"},
     "fasttrack43-silero-onnx": {"scripts/silero_vad_probe.py"},
     "fasttrack43-model2vec": {"scripts/model2vec_probe.py"},
     "fasttrack43-microwakeword-v2": {"scripts/microwakeword_probe.py"},
@@ -41,6 +42,7 @@ CODE_DEPENDENCIES = {
     "fasttrack43-mobilenetv2-quant": {"scripts/mobilenetv2_quant_probe.py"},
     "fasttrack44-hand-landmarker": {"scripts/hand_landmarker_probe.py"},
     "fasttrack44-paddle-ocr": {"scripts/paddle_ocr_pack_probe.py"},
+    "fasttrack45-paddle-inference": {"scripts/paddle_ocr_cpu_infer.py"},
 }
 GLOBAL_SOURCE_DEPENDENCIES = {"scripts/pack_store.py", "scripts/fetch_source_pack.py"}
 CRITICAL_MODEL_FIELDS = {

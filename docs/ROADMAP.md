@@ -47,3 +47,5 @@
 - [x] Fast Track IA 4.4 OCR source: official PaddleOCR TAI-027 detector 4,923,617 B complete and English TAI-037 recognizer 7,826,541 B incl. dictionary, publisher digests pinned; individual E1, NO OCR inference. Combined TAI-009 minimum 12,750,158 B >10MB HOLD.
 
 - [x] Fast Track IA 4.5: compact fastText LID 938,013 B, 34/34 hand-authored app phrases correct on six languages IT EN ES FR DE PT, E3 strictly Linux suite, [CI PASS](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47097660366); CC-BY-SA rights and mobile remain unresolved.
+
+- [x] Fast Track IA 4.5: original Google PaddleOCR PP-OCRv4 TAI-027 and TAI-037 sources downloaded and Python Paddle3 CPU PIR model graph executed on generated real text pixels. Finite tensors [1,1,640,640] detector and [1,40,97] recognition. E2 scoped Linux inference only, no decoded text or real document accuracy. [CI proof](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47098290458).
