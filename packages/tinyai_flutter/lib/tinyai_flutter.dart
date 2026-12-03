@@ -1,7 +1,7 @@
-/// TinyAI: checks exact package evidence before opening the native model.
-///
-/// Only compatible .tflite models are supported by this adapter.
-/// This is NOT a generic fastText / ONNX / GGUF runtime.
+// TinyAI: checks exact package evidence before opening the native model.
+//
+// Only compatible .tflite models are supported by this adapter.
+// This is NOT a generic fastText / ONNX / GGUF runtime.
 import 'dart:io';
 import 'dart:typed_data';
 
