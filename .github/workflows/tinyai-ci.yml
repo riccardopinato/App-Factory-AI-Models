@@ -78,6 +78,7 @@ jobs:
         run: |
           python3 scripts/validate_registry.py
           python3 -m scripts.fasttrack49_certification --check
+          python3 -m scripts.fasttrack50_functional_lanes --check
           python3 -m scripts.generate_catalog --check
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
             python3 -m scripts.check_catalog_immutability --baseline-ref origin/main
@@ -746,3 +747,17 @@ jobs:
       - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 pymicro-features==2.0.2 huggingface_hub==0.36.0 scipy==1.14.1
       - name: Run publisher original C audio frontend, streaming TFLite, positives and negatives
         run: python3 -m scripts.fasttrack49_wake_original_frontend --model-id TAI-032 --require-e3
+  fasttrack50-functional-lanes:
+    name: Fast Track 5.0 functional ${{ matrix.family }} — validated evidence/gaps
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        family: [vision, audio, text, ocr, generative, sensor]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate only this family's original models and stage gates
+        run: python3 -m scripts.fasttrack50_functional_lanes --lane ${{ matrix.family }}
