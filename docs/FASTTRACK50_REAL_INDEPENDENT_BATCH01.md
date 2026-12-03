@@ -21,4 +21,33 @@ Questa non è un'altra sola classificazione: la CI `tinyai-ci.yml` avvia **sei j
 - L'audio VAD rimane bloccato se si attiva sul silenzio o manca il parlato. Le varianti con volume modificato non sono speaker indipendenti.
 - CI reali in parallelo `fasttrack50-real-{vision,audio,text,ocr,generative,sensor}`. Un singolo fallimento non nasconde quelli degli altri; correggere la causa ed eseguire una nuova CI prima del merge.
 
-**Nessun E3/E4/E5 aggiuntivo è previsto da queste sole campagne**, a meno di prova completa con sorgente/pesi/dati/qualità e rivalutazione documentata del singolo modello.
+**La promozione di Pose Landmarker Lite a E3 è stata rivalutata dopo la prova originale CPU**, con modello e immagini SHA256 fissati; nessun altro candidato viene promosso dalle sole prove esplorative.
+
+## Risultati realmente misurati (CI dopo correzione runtime)
+
+[GitHub Actions — sei lane reali, run #47141045521](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47141045521). I dati sono JSON stampati dai processi e allegati come sei artefatti indipendenti in Actions (retention 30 giorni).
+
+| Corsia | Modello | Misure | Esito registrato |
+|---|---|---|---|
+| Vision | TAI-048 MediaPipe Pose Lite | **5.777.746 B**, SHA `59929e1d...`; 2 foto persone originali → **1 posa × 33 landmark ciascuna**, bianco → **0** | **E0→E3**, limitato al runtime Linux MediaPipe Tasks CPU |
+| Audio | TAI-030 VAD | 3 registrazioni publisher × 3 volumi = **9 prove**: parlato 3/6 trigger; silenzio 2/3 senza trigger, **4 errori** | **E2 HOLD**, persistente |
+| Testo | TAI-025 fastText sentiment | IMDb/NLTK 2.000 recensioni; train 1.500, holdout 500; **accuracy 0,856**, **F1 0,85366**; modello FTZ **700.171 B** vs pesi non compressi **194.790.018 B** | **E0**, prototipo addestrato nel job, checkpoint da pubblicare/versionare e valutazione per Notes ancora assenti |
+| OCR | TAI-028 PP-OCRv4 recognizer cinese | TAR **10.977.280 B** SHA `830ea228...`; 3 file inference estratti **10.966.951 B** >10 MB anche senza runtime/dizionario | **E0 HOLD**, supera limite pack |
+| Generativo | TAI-016 TinyStories 1M originale | checkpoint PyTorch **48.578.813 B** (LFS SHA `07f9609e...`); peso checkpoint + tokenizer/config **51.943.120 B** | **E0 HOLD**, manca modello quantizzato verificato sotto 10 MB |
+| Sensori | TAI-018 XGBoost | Dataset AI4I2020 originale sintetico, **10.000 righe**; test 2.000/positivi 68; PR-AUC **0,682422**, ROC-AUC **0,965511**, precision@0,5 **0,303922**, recall@0,5 **0,911765**, F1 **0,455882**; booster **104.332 B** | **E0**, modello addestrato per macchine industriali; non è il predittore per Battery Guard |
+
+**Provenienza dati:** NLTK `movie_reviews.zip` fissato a commit `550b6625bcef1f2abff2ff770a5a0d272c9c6b2a` SHA `a41211ae...`, sensori `jackquill/ai4i-predictive-maintenance@39c054c6c16d49575d130280624a9b5905901148` CSV SHA `59db4f1d...`; tutti controllati con SHA256 nel codice. TinyStories `roneneldan/TinyStories-1M@31b56c644cc4c1a22fab966be0dff14c8e997b2f`, snapshot API con dimensioni reali `blobs=true`.
+
+**Decisione di ammissione:** TAI-048 è assimilabile ai precedenti E3 MediaPipe Landmarker: esecuzione dell'esatto modello del publisher, SHA asset, positivi reali, negativo sintetico e documentazione della semantica dei 33 landmark. L'E3 indica solo questa **funzionalità dimostrata sul runner**, non accuratezza generale, diritti di distribuzione o Android. Gli altri cinque modelli non passano automaticamente, anche quando il prototipo di addestramento o il download sono riusciti.
+
+**Distribuzione dopo il lotto:** 52 ID immutati = **31 E0, 0 E1, 1 E2, 20 E3, 0 E4/E5**. Il passaggio da E0 a E3 per Pose Lite non rimuove il bisogno di un test E4 su dispositivo fisico.
+
+## Azioni successive misurabili
+
+- **Audio:** confrontare il VAD TAI-030 con TAI-002 Silero VAD già E3 sugli *stessi* WAV e su un corpus con persone e rumori indipendenti, prima di decidere di sostituirlo nel catalogo.
+- **Testo:** rendere riproducibili e versionati i pesi FTZ del prototipo, separare un corpus più simile a Notes e rivedere la licenza dei dati.
+- **OCR:** cercare riconoscitore PP-OCRv4 specifico più piccolo per lingua e verificare dizionario + runtime prima di E3; la variante cinese scelta non rientra nel cap.
+- **Generativo:** identificare una quantizzazione reale 1M sotto 10 MB *incluso tokenizer*, poi solo dopo eseguire generazione con checkpoint esatto.
+- **Sensori:** raccogliere dati realmente pertinenti a Battery Guard/Trailpath e metriche temporalmente holdout, evitando dataset industriali sintetici come sostituti.
+
+Lavoro operativo già svolto: ci sono sei job CI reali in parallelo e artefatti JSON; non soltanto un piano di ricerca.
