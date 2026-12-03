@@ -36,7 +36,7 @@ def main():
   names=archive.namelist()
   if any(n.startswith("/") or ".." in Path(n).parts for n in names):raise ValueError("unsafe Google speech archive")
   items=[(name,label) for name in sorted(names) for label,word in ((0,"stop"),(1,"go"))
-          if f"/{word}/" in f"/{name}" and name.lower().endswith(".wav")]
+          if f"/{word}/" in f"/{name}" and name.lower().endswith(".wav") and not Path(name).name.startswith("._") and "__MACOSX" not in name]
   for name,label in items:
    raw=archive.read(name)
    sr,w=wavfile.read(io.BytesIO(raw))
