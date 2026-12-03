@@ -1,0 +1,46 @@
+name: TinyAI FastTrack 5.5 — ONE PR, five independent AI evidence lanes
+on:
+  pull_request:
+    paths:
+      - 'scripts/fasttrack55_five_parallel.py'
+      - '.github/workflows/fasttrack55-five-parallel.yml'
+      - 'docs/FASTTRACK55_FIVE_PARALLEL_ONE_PR.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-model-gates:
+    name: E0 admission / ${{ matrix.model }}
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        model: [TAI-009, TAI-016, TAI-017, TAI-050, TAI-051]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # pinned v6
+        with:
+          python-version: '3.11'
+      - name: Fetch publisher metadata and apply independent model-specific E3 fail-closed admission
+        run: python3 -m scripts.fasttrack55_five_parallel --model "${{ matrix.model }}"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # pinned v4.6.2
+        with:
+          name: fasttrack55-${{ matrix.model }}-source-evidence
+          path: build/fasttrack55/${{ matrix.model }}.json
+          if-no-files-found: warn
+          retention-days: 30
+  batch-validation:
+    name: Five lanes completed, central certification is separate
+    if: always()
+    needs: [source-model-gates]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail when any independent model evidence lane failed
+        env:
+          MATRIX_RESULT: ${{ needs.source-model-gates.result }}
+        run: |
+          echo "Five model-specific lanes: $MATRIX_RESULT"
+          test "$MATRIX_RESULT" = success
