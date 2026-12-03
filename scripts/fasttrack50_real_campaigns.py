@@ -67,7 +67,7 @@ def identity(payload):
 def model_row(model_id):
     d=json.loads((ROOT/"registry/MODELS.json").read_text(encoding="utf-8"))
     row=next(x for x in d["models"] if x["id"]==model_id)
-    if row["evidence_level"] not in (("E0","E3") if model_id=="TAI-048" else ("E0","E2")):
+    if row["evidence_level"] not in (("E0","E3") if model_id in ("TAI-048","TAI-025") else ("E0","E2")):
         raise ValueError("Do not reassign existing graded models via experimental source lane")
     return row
 
