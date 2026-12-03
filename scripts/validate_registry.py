@@ -86,6 +86,23 @@ def validate(data):
                 errors.append(f"{mid}: E3+ requires verified pack and real inference evidence")
         if lvl in {"E4", "E5"} and not item.get("device_tested"):
             errors.append(f"{mid}: E4+ requires real device evidence")
+        # Consumer deployment and production adoption are separate from E3 donor evidence.
+        # This is a mandatory recorded-rights gate, NOT an automated legal opinion.
+        production_use = item.get("consumer_integrated") is True or item.get("catalog_status") == "adopted" or lvl == "E5"
+        if production_use:
+            rights = item.get("commercial_rights") or {}
+            if rights.get("review_status") != "approved_for_recorded_scope":
+                errors.append(f"{mid}: consumer/adopted release requires explicit commercial model rights review")
+            if rights.get("approved_pack_sha256") != item.get("pack_sha256") or sz is None:
+                errors.append(f"{mid}: rights review must bind this exact verified model pack SHA-256")
+            if not str(rights.get("license_evidence_url", "")).startswith("https://"):
+                errors.append(f"{mid}: rights review needs official license provenance URL")
+            if not str(rights.get("use_scope", "")).strip():
+                errors.append(f"{mid}: rights review needs exact documented distribution/use scope")
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(rights.get("reviewed_at", ""))):
+                errors.append(f"{mid}: rights review date must be YYYY-MM-DD")
+            if not str(rights.get("reviewer_note", "")).strip():
+                errors.append(f"{mid}: rights review requires documented human acknowledgment")
         if lvl == "E5" and not item.get("consumer_integrated"):
             errors.append(f"{mid}: E5 requires independent consumer evidence")
     return errors
