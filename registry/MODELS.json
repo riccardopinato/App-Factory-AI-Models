@@ -995,25 +995,62 @@
       "category": "text-classification",
       "source_url": "https://fasttext.cc/docs/en/supervised-tutorial.html",
       "license": "training-required",
-      "license_status": "review_required",
-      "evidence_level": "E0",
-      "size_note": "Separate supervised model requiring task data; not LID-176",
+      "license_status": "technical_linux_only_redistribution_not_reviewed",
+      "evidence_level": "E3",
+      "size_note": "E3 narrowly scoped Linux fastText 0.9.2 English UCI SMS spam ham corpus; 3 stratified seeded independent train/holdout splits, 5,160 deduplicated SMS, seed49 quantized .ftz 705,637B SHA256 5acaea12ccdf8bd045e6a41bb4e669ed3fe5e3039197ebafca0445ff3abaf2b6. NO general email, Italian, external domain quality, Android E4 or redistribution rights.",
       "app_candidates": [
         "Notes-Ecosistema"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 705637,
+      "pack_sha256": "5acaea12ccdf8bd045e6a41bb4e669ed3fe5e3039197ebafca0445ff3abaf2b6",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "hold",
+      "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
       "kind": "family_or_variant_candidate",
       "intake_status": "TRAINING_REQUIRED",
       "intake_reason": "fastText compressed spam model must be trained on task-specific labeled dataset; fastText LID TAI-001 is unrelated.",
       "intake_reviewed_at": "2026-12-03",
-      "decision_reason": "fastText compressed spam model must be trained on task-specific labeled dataset; fastText LID TAI-001 is unrelated."
+      "decision_reason": "fastText compressed spam model must be trained on task-specific labeled dataset; fastText LID TAI-001 is unrelated.",
+      "source_repo": "riccardopinato/App-Factory-AI-Models",
+      "source_commit": "70ae5037cb92be604cc79feadbb8019c240a50b7",
+      "source_artifact_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47215485333/artifacts/15778202488",
+      "source_assets": [
+        {
+          "path": "scripts/fasttrack51_e0_spam.py",
+          "bytes": 4183,
+          "git_blob_sha": "21f7a66bbdb1171d4ce76857e4c878a05802b2c8"
+        }
+      ],
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47215485333",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47218237682",
+      "upstream_test_path": "scripts/fasttrack52_tai_026_gate.py",
+      "model_asset_kind": "original_newly_trained_fasttext_supervised_binary_from_pinned_uci_dataset",
+      "test_scope": "Original UCI SMS Spam corpus ZIP SHA256 1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3; 5,160 deduplicated English SMS. Source training fastText wheel 0.9.2, three stratified 4128 training/1032 holdout splits. Seed49 model exact 705637 bytes, SHA256 5acaea12ccdf8bd045e6a41bb4e669ed3fe5e3039197ebafca0445ff3abaf2b6. Roundtrip reload passed and same SHA replicated independent CI runs.",
+      "certification_scope": "E3 strictly Linux CPU technical: authentic newly trained English UCI SMS fastText compressed classifier, three overlapping but stratified heldout test splits on exactly the original English SMS dataset, spam F1 0.861538-0.936; original trained seed49 .ftz reproducibly SHA-pinned and archived as GitHub Action evidence.",
+      "certification_limits": "Three overlapping partitions of only one historical English SMS dataset, not independent external emails, Italian texts, realistic modern spam, adversarial inputs or evaluated cost-sensitive false positives; production precision/recall not established. Reconstructable training recipe pinned; GitHub Actions weight artifact retention is finite, not a permanently published distribution. Runtime binary/APK overhead, Android ARM64, commercial data/model rights and app integration not certified. E3 is NOT a recommendation for consumer spam filtering.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47218237682",
+        "source_pr_head_sha": "99536ce49aca7c9e8f0f2f1118ce32daad6d0fea",
+        "method": "Publisher-source SHA-pinned UCI corpus with 5,160 duplicate-filtered English SMS; three full real fastText C++ supervised train/quantize/checkpoint workflows; per-seed accuracy/precision/recall/F1 on heldout split, reloaded seed49 .ftz SHA exact reproducibility across source run and re-certification run; all three narrow quality thresholds pass.",
+        "source_training_run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47215485333",
+        "source_archive_sha256": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3",
+        "source_checkpoint_artifact_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47215485333/artifacts/15778202488",
+        "selected_seed": 49,
+        "checkpoint_bytes": 705637,
+        "checkpoint_sha256": "5acaea12ccdf8bd045e6a41bb4e669ed3fe5e3039197ebafca0445ff3abaf2b6",
+        "original_english_sms_unique_rows": 5160,
+        "split_count": 3,
+        "heldout_per_split": 1032,
+        "spam_f1": [
+          0.906883,
+          0.936,
+          0.861538
+        ],
+        "android_tested": false
+      }
     },
     {
       "id": "TAI-027",

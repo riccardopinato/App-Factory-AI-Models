@@ -8,11 +8,11 @@
 |---|---:|---:|---:|---:|---:|---:|---|
 | Vision (immagini/visione) | 17 | 7 | 0 | 0 | 10 | 0 | Correzione checkpoint E0 e benchmark etichettati per rilevamento, pose, maschere, SR |
 | Audio e voce | 17 | 9 | 0 | **1** | 7 | 0 | **TAI-030 VAD HOLD**: voce/rumore/silenzio con frontend originale; gli altri E3 su corpus indipendenti |
-| Testo e NLP | 5 | 3 | 0 | 0 | 2 | 0 | Accuratezza lingue su frasi brevi e confronto semantico italiano |
+| Testo e NLP | 5 | 2 | 0 | 0 | 3 | 0 | Accuratezza lingue su frasi brevi e confronto semantico italiano |
 | OCR/documenti | 4 | 2 | 0 | 0 | 2 | 0 | Dataset documenti annotati, scoring riconoscitore e detector |
 | Generazione di testo | 3 | 3 | 0 | 0 | 0 | 0 | Prima identificare checkpoint e tokenizer completi sotto 10 MB |
 | Sensori/dati tabellari | 6 | 6 | 0 | 0 | 0 | 0 | Dataset per manutenzione/anomalie, training data leakage, target/app specifici |
-| **Totale** | **52** | **30** | **0** | **1** | **21** | **0** | |
+| **Totale** | **52** | **29** | **0** | **1** | **22** | **0** | |
 
 `registry/MODELS.json` resta l'unica source of truth degli stadi. Il nuovo [registro derivato delle corsie](../reports/FASTTRACK50_FUNCTIONAL_LANES.json) viene rigenerato da `scripts/fasttrack50_functional_lanes.py` e verifica l'assegnazione **esatta una volta** di tutti i 52 ID. Le corsie non sono rami Git permanenti: sono unità di lavoro, PR indipendenti per le modifiche reali e job CI separati (niente sei copie divergenti di un catalogo).
 
@@ -45,3 +45,7 @@ python3 -m unittest discover -s tests -v
 ## Batch 04 — nuova certificazione E3 limitata, eSpeak NG TAI-041
 
 La [CI originale https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47216825556](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47216825556) su commit `770f16e23c15847cb1ed77f7a907656021e15718` verifica la compilazione dal commit Git `ee9fa7cc4704d683020526f47a9655f14c8d5f4c`, la sintesi di due frasi italiane e due inglesi e l'identità byte-per-byte dei quattro WAV (22.050 Hz PCM16) fra il pacchetto completo e quello selezionato. Il pacchetto di dati contiene **261 file**, **1.137.357 byte**, SHA256 manifesto `172befe915848678c98add08ba381f49f977bfdddac73b983df1213466b68968`; eseguibile Linux **634.008 byte** separato. Livello E3 soltanto sul funzionamento TTS offline Linux con le quattro fixture, **non** qualità percettiva, Android E4, licenze commerciali né prodotto E5. Modello **non neurale**.
+
+## Batch 05 — TAI-026 SMS spam E3 strettamente circoscritto
+
+[CI di certificazione](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47218237682) e [CI di addestramento con checkpoint](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47215485333) entrambe PASS: originale UCI SMS ZIP SHA256, 5160 esempi inglesi deduplicati, tre train/holdout stratificati (4128/1032), F1 spam 0.861538–0.936; file .ftz seed49 705637 byte, SHA256 `5acaea12ccdf8bd045e6a41bb4e669ed3fe5e3039197ebafca0445ff3abaf2b6` identico in due esecuzioni. **E3 solo su questo corpus SMS inglese**, modello addestrato nel laboratorio (non publisher-pretrained), nessuna prova su email, italiano, Android, diritti commerciali o qualità esterna. Il file originale rimane artefatto GitHub Actions con retention limitata e ricostruibile dal codice/data hash.
