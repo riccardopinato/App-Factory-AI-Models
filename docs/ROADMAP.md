@@ -39,3 +39,5 @@
 - [ ] Hand Landmarker positive input — verify original Google sample woman_hands.jpg and at least one 21-landmark hand with pinned v1 FP16 bundle; no claim of general accuracy, physical device, model redistribution or production suitability.
 
 - [x] Hand Landmarker TAI-015 real positive image: official 640x960 woman_hands.jpg produced 2 hands with 21 landmarks each, blank negative 0; pinned model SHA256 and fixture SHA256, scoped E3 Linux MediaPipe Tasks only; device/rights pending.
+
+- [x] Fast Track IA 4.4 P1 runtime build-size laboratory: Flutter ARM64 release baseline 15,045,239 B vs CPU-only TensorFlow Lite 2.17 + pinned 18,800 B TAI-013 18,637,793 B, **+3,592,554 B**. Verified real release APK compilation and JNI member (3,549,376 B); actual Android device inference, 16KB page alignment and rights remain pending. [Exact measured run](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47090148741). Heavy benchmark only via workflow_dispatch, not re-run for unrelated model catalog edits.

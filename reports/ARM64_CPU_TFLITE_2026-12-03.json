@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source": "github_actions_run",
+  "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47090148741",
+  "head_sha": "ce4400fb3de64b8f3b16ceed3a250c8bdb4bba79",
+  "test_platform": "GitHub Actions ubuntu-latest, Flutter Android ARM64 release build (not Android device)",
+  "source_model_id": "TAI-013",
+  "source_model_bytes": 18800,
+  "source_model_sha256": "09e5e2a9dfb2d8ed78802bf18ce297bff54281a66ca18e0c23d69ca14f822a83",
+  "dependency": "org.tensorflow:tensorflow-lite:2.17.0",
+  "baseline_apk_bytes": 15045239,
+  "baseline_sha256": "04558d25d2c015c3659e830baf59f487abd65cc841ce7b72dce574c98511f8d0",
+  "cpu_apk_bytes": 18637793,
+  "cpu_apk_sha256": "42ee1ed8ecb507fd6b190a982aec585ae1701142141ecc9486a8d7b113edd2a2",
+  "apk_delta_bytes": 3592554,
+  "apk_delta_bytes_excluding_model": 3573754,
+  "native_lib": {
+    "name": "lib/arm64-v8a/libtensorflowlite_jni.so",
+    "uncompressed_bytes": 3549376
+  },
+  "actual_android_device_inference": false,
+  "android_16kb_page_size_compatibility": "not_verified",
+  "runtime_license_and_weights_rights": "not_cleared_for_consumer_distribution",
+  "result": "ARM64_RELEASE_APKS_BUILT_NOT_HARDWARE_INFERENCE"
+}
