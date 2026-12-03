@@ -32,7 +32,9 @@ def run():
   data=path.read_bytes()
   if not 0<len(data)<LIMIT:raise ValueError("original binary exceeds 10MB")
   digest=hashlib.sha256(data).hexdigest()
-  if asset.lfs and asset.lfs.sha256 and asset.lfs.sha256!=digest:
+  lfs=getattr(asset,"lfs",None) or {}
+  publisher_sha=lfs.get("sha256") if isinstance(lfs,dict) else getattr(lfs,"sha256",None)
+  if publisher_sha and publisher_sha!=digest:
    raise ValueError("publisher model LFS hash mismatch")
   runtime=Interpreter(model_path=str(path),num_threads=1)
   runtime.allocate_tensors()
@@ -53,7 +55,7 @@ def run():
  result={"model_id":"TAI-003","experiment":"FASTTRACK51_ORIGINAL_INT8_MOBILENETV3_SOURCE_DISCOVERY",
          "repo":REPO,"revision_observed":revision,"checkpoint":FILE,
          "checkpoint_bytes":len(data),"checkpoint_sha256":digest,
-         "model_lfs_publisher_sha256":getattr(getattr(asset,"lfs",None),"sha256",None),
+         "model_lfs_publisher_sha256":publisher_sha,
          "input_shape":shape,"input_dtype":str(inp["dtype"]),"output_shape":list(out["shape"]),
          "inference_cases":results,
          "source_pinned_in_script":False,"semantic_ground_truth_checked":False,
