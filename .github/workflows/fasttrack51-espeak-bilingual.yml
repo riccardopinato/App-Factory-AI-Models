@@ -1,0 +1,36 @@
+name: TinyAI FastTrack 5.1 eSpeak English-Italian mini pack
+on:
+  pull_request:
+    paths: ['scripts/fasttrack51_espeak_bilingual_pack.py', '.github/workflows/fasttrack51-espeak-bilingual.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-espeak-compact-it-en-pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 27
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch and verify exact original public Git commit
+        run: |
+          mkdir -p build/fasttrack51-espeak
+          git clone --no-checkout --filter=blob:none https://github.com/espeak-ng/espeak-ng.git build/fasttrack51-espeak/upstream
+          git -C build/fasttrack51-espeak/upstream checkout --detach ee9fa7cc4704d683020526f47a9655f14c8d5f4c
+          test "$(git -C build/fasttrack51-espeak/upstream rev-parse HEAD)" = "ee9fa7cc4704d683020526f47a9655f14c8d5f4c"
+      - name: Build native original speech engine and data
+        run: |
+          cmake -S build/fasttrack51-espeak/upstream -B build/fasttrack51-espeak/upstream/build -DCMAKE_BUILD_TYPE=Release -DUSE_SPEECHPLAYER=OFF -DUSE_LIBSONIC=OFF -DUSE_MBROLA=OFF
+          cmake --build build/fasttrack51-espeak/upstream/build --parallel 2
+          cmake --build build/fasttrack51-espeak/upstream/build --target data --parallel 2
+      - name: Build restricted two-language pack and assert bit-identical synthesized WAV
+        run: python3 -m scripts.fasttrack51_espeak_bilingual_pack
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack51-espeak-bilingual-pack-evidence
+          path: |
+            build/fasttrack51-espeak/mini-report.json
+            build/fasttrack51-espeak/mini-it-*.wav
+            build/fasttrack51-espeak/mini-en-*.wav
+          if-no-files-found: warn
+          retention-days: 30

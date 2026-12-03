@@ -1908,21 +1908,53 @@
       "source_url": "https://github.com/espeak-ng/espeak-ng",
       "license": "unknown",
       "license_status": "unreviewed",
-      "evidence_level": "E0",
-      "size_note": "P2; non-neural synthesizer, not a neural model; voice/dictionaries + runtime must be counted separately and verified.",
+      "evidence_level": "E3",
+      "size_note": "E3 Linux narrow original source-built eSpeak NG non-neural C TTS; exact English/Italian compact 261-file voice resource pack 1,137,357 B, manifest SHA256 172befe915848678c98add08ba381f49f977bfdddac73b983df1213466b68968; executable 634,008 B measured separately; 4 WAVs bit-identical to full 30.35MB source pack; no Android, no pronunciation MOS, no commercial redistribution rights.",
       "app_candidates": [
         "Notes-Ecosistema",
         "World Days"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 1137357,
+      "pack_sha256": "172befe915848678c98add08ba381f49f977bfdddac73b983df1213466b68968",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "User proposal 2026-12-03: eight sub-10MB AI categories; unverified model family",
-      "kind": "unverified_user_proposal"
+      "kind": "unverified_user_proposal",
+      "source_repo": "espeak-ng/espeak-ng",
+      "source_commit": "ee9fa7cc4704d683020526f47a9655f14c8d5f4c",
+      "source_assets": [
+        {
+          "path": "CMakeLists.txt",
+          "bytes": 2539,
+          "git_blob_sha": "22b766f8519be84d6b1977f8edb3dd5550eb3cbc"
+        },
+        {
+          "path": "docs/building.md",
+          "bytes": 12627,
+          "git_blob_sha": "2945c8620e005ecde2a0c64a3a02e1dda1abd95e"
+        }
+      ],
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47216825556",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47216825556",
+      "upstream_test_path": "scripts/fasttrack51_espeak_bilingual_pack.py",
+      "model_asset_kind": "original_source_built_espeak_bilingual_voice_data",
+      "test_scope": "Original eSpeak NG native C Linux build pinned to Git SHA ee9fa7...; 2 author texts/locale, Italian and English; four 22,050Hz PCM16 mono WAVs non-silent and bit-identical when generated from compact 261-file voice pack versus full all-language installed data. Full all-language data 30,352,916 B. Compact data 1,137,357 B, executable 634,008 B separate.",
+      "certification_scope": "E3 scoped Linux CPU only: source-built non-neural eSpeak NG offline Italian and English TTS produces four valid and non-silent WAVs bit-identical to full publisher-source resource installation; compact 261-file data pack 1,137,357 B and measured original executable 634,008 B; complete source revision and compact data manifest are pinned.",
+      "certification_limits": "Only 2 author-selected phrases per language and exact waveform equality, not naturalness/intelligibility, phonetic correctness, diverse pronunciation, platform ABI, Android ARM64 test, mobile memory/energy, all-language coverage, all dynamic system dependencies, license clearance, or product integration. Compiled package derivation from original C source, not a neural model. No E4/E5.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47216825556",
+        "source_pr_head_sha": "770f16e23c15847cb1ed77f7a907656021e15718",
+        "method": "Pinned original Git CMake native build and compiled voice dictionaries. Compare four 22,050 Hz source-generated English/Italian PCM16 WAV SHA-256 from full assets vs deterministic 261-file compact voice pack: all exact matches, RMS nonzero; manifest SHA-256 and exact byte count validated.",
+        "positive_cases": 4,
+        "bit_identical_cases": 4,
+        "pack_manifest_sha256": "172befe915848678c98add08ba381f49f977bfdddac73b983df1213466b68968",
+        "pack_data_bytes": 1137357,
+        "executable_bytes": 634008,
+        "device_tested": false
+      }
     },
     {
       "id": "TAI-042",
