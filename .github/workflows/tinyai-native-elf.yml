@@ -1,0 +1,18 @@
+name: TinyAI native TensorFlow Lite prebuilt ELF 16KiB audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/tflite_elf_16k_audit.py'
+      - 'tests/test_tflite_elf_16k_audit.py'
+      - '.github/workflows/tinyai-native-elf.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  elf-maven-android-arm64:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch Maven AAR and inspect ARM64 PT_LOAD segment alignment
+        run: python3 -m scripts.tflite_elf_16k_audit --expected-sha256 467679820f836fe70418f01c9f6689f328f79fbf2cbabe197eab70b209b43e8d
