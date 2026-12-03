@@ -21,6 +21,7 @@ jobs:
       run_fasttrack43_yamnet_official: ${{ steps.diff.outputs.run_fasttrack43_yamnet_official }}
       run_fasttrack43_blazeface_official: ${{ steps.diff.outputs.run_fasttrack43_blazeface_official }}
       run_fasttrack43_mobilenetv3_embedder_official: ${{ steps.diff.outputs.run_fasttrack43_mobilenetv3_embedder_official }}
+      run_fasttrack43_mobilenetv2_quant: ${{ steps.diff.outputs.run_fasttrack43_mobilenetv2_quant }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -241,3 +242,20 @@ jobs:
       - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0
       - name: Fetch official MediaPipe binary, measure exact bytes, and invoke graph
         run: python3 -m scripts.official_tflite_probe --model-id TAI-036 --expected-sha256 bbbb4c51a55a53905af1daec995ca1aae355046f8839bb8c9f5ce9271394bc40
+
+  fasttrack43-mobilenetv2-quant:
+    name: TAI-008 official quant MobileNetV2 original labeled cat fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack43_mobilenetv2_quant == 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 Pillow==10.4.0
+      - name: Fetch complete original pinned quant MobileNetV2 and Imagenet labels
+        run: python3 -m scripts.fetch_source_pack --model-id TAI-008 --output-dir build/mobilenetv2
+      - name: Perform real classification on source pinned Google Coral cat BMP
+        run: python3 -m scripts.mobilenetv2_quant_probe --source-dir build/mobilenetv2 --model-sha256 51e8256b05665529f8836fe6e8eeed41b2fc75a900d8eebda338d70a6726f8da
