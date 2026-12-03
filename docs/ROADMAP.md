@@ -37,3 +37,5 @@
 - [x] Fast Track IA 4.4 E0 triage: all 23 outstanding candidates mapped to exact checkpoint vs training vs license vs family reuse; no duplicate model certification, no deletions. TAI-015 official Hand Landmarker FP16 task model measured at 7,819,105 B, source SHA256 locked and real Tasks blank-image CPU runtime smoke observed in CI; E2 limited, not E3 hand landmark accuracy. Exact pinned rerun pending.
 
 - [ ] Hand Landmarker positive input — verify original Google sample woman_hands.jpg and at least one 21-landmark hand with pinned v1 FP16 bundle; no claim of general accuracy, physical device, model redistribution or production suitability.
+
+- [x] Hand Landmarker TAI-015 real positive image: official 640x960 woman_hands.jpg produced 2 hands with 21 landmarks each, blank negative 0; pinned model SHA256 and fixture SHA256, scoped E3 Linux MediaPipe Tasks only; device/rights pending.
