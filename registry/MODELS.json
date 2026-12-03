@@ -2522,7 +2522,10 @@
         },
         "external_io_type": "float32",
         "android_tested": false
-      }
+      },
+      "source_type": "publisher_sha256",
+      "source_sha256": "3967c07defe09a3b1608f0634ea2a5761511e8c8f5a2ada9414ba9f64a03e175",
+      "source_sha256_scope": "SHA-256 of documented ordered filename:size:individual_publisher_file_SHA256 manifest, not of publisher standalone binary"
     }
   ]
 }
