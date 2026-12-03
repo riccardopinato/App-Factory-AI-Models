@@ -21,7 +21,11 @@ def run():
  revision=info.sha
  if len(revision)!=40:raise ValueError("unverifiable model revision")
  asset=next((x for x in info.siblings if x.rfilename==FILE),None)
- if asset is None:raise ValueError("original model filename missing")
+ if asset is None:
+  catalog=HfApi().list_repo_files(REPO,revision=revision)
+  if FILE not in catalog:raise ValueError("original model filename missing; publisher files: "+repr(catalog[:30]))
+  from types import SimpleNamespace
+  asset=SimpleNamespace(size=None,lfs=None)
  if asset.size is not None and asset.size>=LIMIT:raise ValueError("model exceeds limit")
  with tempfile.TemporaryDirectory() as work:
   path=Path(hf_hub_download(REPO,FILE,revision=revision,local_dir=work))
