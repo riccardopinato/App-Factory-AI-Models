@@ -867,7 +867,7 @@
       "license": "unknown",
       "license_status": "review_required",
       "evidence_level": "E0",
-      "size_note": "Detection-only; select real checkpoint/format and runtime",
+      "size_note": "Official PP-OCRv4 mobile detection archive; documentation 4.70 MB indicative only. Archive source SHA-256, full unpacked pack size, license and inference pending CI.",
       "app_candidates": [
         "PDF Pocket Tools"
       ],
@@ -882,7 +882,10 @@
       "kind": "family_or_variant_candidate",
       "intake_status": "EXACT_OCR_DETECTION_PACK_REQUIRED",
       "intake_reason": "PaddleOCR docs list PP-OCRv4 mobile detector about 4.7MB; must pin exact inference assets and test on document examples.",
-      "intake_reviewed_at": "2026-12-03"
+      "intake_reviewed_at": "2026-12-03",
+      "source_artifact_url": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv4_mobile_det_infer.tar",
+      "model_asset_kind": "paddle_inference_tar",
+      "paddle_docs_source_commit": "5cf92330404ea5860077b488557bdce2268e980e"
     },
     {
       "id": "TAI-028",
@@ -909,7 +912,10 @@
       "intake_status": "OCR_RECOGNIZER_SIZE_AND_LOCALE_HOLD",
       "intake_reason": "PaddleOCR lists PP-OCRv4 mobile recognizer 10.5MB and English variant 7.5MB; specific language and dictionary may change admissibility; verify full pack.",
       "intake_reviewed_at": "2026-12-03",
-      "decision_reason": "PaddleOCR lists PP-OCRv4 mobile recognizer 10.5MB and English variant 7.5MB; specific language and dictionary may change admissibility; verify full pack."
+      "decision_reason": "PaddleOCR lists PP-OCRv4 mobile recognizer 10.5MB and English variant 7.5MB; specific language and dictionary may change admissibility; verify full pack.",
+      "related_model_ids": [
+        "TAI-037"
+      ]
     },
     {
       "id": "TAI-029",
@@ -1269,6 +1275,32 @@
       "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47087336396",
       "upstream_test_path": "scripts/official_tflite_probe.py",
       "test_scope": "Linux CPU TFLite 2.14.0 synthetic tensor probe only: [1,224,224,3] float32 image input -> 1024D output; no image similarity quality tested"
+    },
+    {
+      "id": "TAI-037",
+      "name": "PP-OCRv4 English-only mobile recognizer",
+      "category": "ocr-recognition",
+      "source_url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "source_artifact_url": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/en_PP-OCRv4_mobile_rec_infer.tar",
+      "model_asset_kind": "paddle_inference_tar",
+      "parent_id": "TAI-028",
+      "license": "Apache-2.0 repository; weights/data redistribution review required",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "Official English-specific model listed 7.5 MB (not general PP-OCRv4 Chinese 10.5 MB), exact full pack and dictionary SHA/size pending verification",
+      "app_candidates": [
+        "PDF Pocket Tools",
+        "Notes-Ecosistema"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "Fast Track IA 4.4 targeted English-only PP-OCRv4 recognition variant, not duplicate general recognizer TAI-028",
+      "paddle_docs_source_commit": "5cf92330404ea5860077b488557bdce2268e980e"
     }
   ]
 }

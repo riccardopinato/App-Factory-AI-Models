@@ -23,6 +23,7 @@ jobs:
       run_fasttrack43_mobilenetv3_embedder_official: ${{ steps.diff.outputs.run_fasttrack43_mobilenetv3_embedder_official }}
       run_fasttrack43_mobilenetv2_quant: ${{ steps.diff.outputs.run_fasttrack43_mobilenetv2_quant }}
       run_fasttrack44_hand_landmarker: ${{ steps.diff.outputs.run_fasttrack44_hand_landmarker }}
+      run_fasttrack44_paddle_ocr: ${{ steps.diff.outputs.run_fasttrack44_paddle_ocr }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -276,3 +277,22 @@ jobs:
         run: python3 -m pip install --user 'numpy<2' mediapipe==0.10.21
       - name: Download complete official bundle, inspect its assets, run actual blank-image task
         run: python3 -m scripts.hand_landmarker_probe --expected-sha256 fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1 --positive-image --expected-image-sha256 70cbeb38e198c9862202e0979c21a99b40ca980d3e7b250176c85b1636a40f12
+
+  fasttrack44-paddle-ocr:
+    name: PP-OCRv4 source pack ${{ matrix.model_id }} independent size lane
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack44_paddle_ocr == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        model_id: ['TAI-027','TAI-037']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Fetch and inspect official inference TAR and required recognition dictionary
+        run: python3 -m scripts.paddle_ocr_pack_probe --model-id ${{ matrix.model_id }} --observe-unpinned
