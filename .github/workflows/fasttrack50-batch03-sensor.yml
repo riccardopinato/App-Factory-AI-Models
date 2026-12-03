@@ -1,0 +1,28 @@
+name: TinyAI Batch 03 Sensor XGBoost holdouts
+on:
+  pull_request:
+    paths:
+      - 'scripts/fasttrack50_batch03_sensor.py'
+      - '.github/workflows/fasttrack50-batch03-sensor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sensor-five-splits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' pandas==2.2.3 scikit-learn==1.5.2 xgboost==2.1.4
+      - name: Run five stratified authentic source training experiments
+        run: python3 -m scripts.fasttrack50_batch03_sensor
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack50-batch03-sensor
+          path: build/fasttrack50-batch03-sensor.json
+          if-no-files-found: warn
+          retention-days: 30
