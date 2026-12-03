@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "byte_limit_exclusive": 10000000,
+  "as_of": "2026-12-03",
+  "factory_baseline": "44bdca48b0c27ee4692780ff666102dac2221b2b",
+  "models": [
+    {
+      "id": "TAI-001",
+      "name": "fastText LID-176 compressed",
+      "category": "text-language",
+      "source_url": "https://fasttext.cc/docs/en/language-identification.html",
+      "license": "CC-BY-SA-3.0",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "917 kB from publisher; exact artifact bytes/hash pending",
+      "app_candidates": [
+        "Notes-Ecosistema",
+        "World Days",
+        "Cooking Anime"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false
+    },
+    {
+      "id": "TAI-002",
+      "name": "Silero VAD ONNX",
+      "category": "audio-vad",
+      "source_url": "https://github.com/snakers4/silero-vad",
+      "license": "MIT",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "exact ONNX version and complete runtime size pending",
+      "app_candidates": [
+        "Notes-Ecosistema",
+        "Anna's Diary"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false
+    },
+    {
+      "id": "TAI-003",
+      "name": "MobileNetV3 Small INT8",
+      "category": "vision-classification",
+      "source_url": "https://ai.google.dev/edge/litert",
+      "license": "unknown",
+      "license_status": "unreviewed",
+      "evidence_level": "E0",
+      "size_note": "quantized checkpoint not selected",
+      "app_candidates": [
+        "Android Omni Cleaner",
+        "FrameLab"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false
+    },
+    {
+      "id": "TAI-004",
+      "name": "Model2Vec potion-base-2M",
+      "category": "text-embedding",
+      "source_url": "https://huggingface.co/minishlab/potion-base-2M",
+      "license": "MIT",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "weights + tokenizer total to confirm; evaluate Italian",
+      "app_candidates": [
+        "Notes-Ecosistema"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false
+    },
+    {
+      "id": "TAI-005",
+      "name": "MediaPipe Face Detection",
+      "category": "vision-face",
+      "source_url": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector",
+      "license": "unknown",
+      "license_status": "unreviewed",
+      "evidence_level": "E0",
+      "size_note": "exact variant + all assets + redistribution review",
+      "app_candidates": [
+        "Android Omni Cleaner",
+        "FrameLab"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false
+    },
+    {
+      "id": "TAI-006",
+      "name": "microWakeWord",
+      "category": "audio-keyword",
+      "source_url": "https://github.com/esphome/micro-wake-word-models",
+      "license": "varies-by-model",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "licence and acoustic features vary by checkpoint",
+      "app_candidates": [
+        "Notes-Ecosistema"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false
+    },
+    {
+      "id": "TAI-007",
+      "name": "YAMNet INT8",
+      "category": "audio-classification",
+      "source_url": "https://www.tensorflow.org/hub/tutorials/yamnet",
+      "license": "unknown",
+      "license_status": "unreviewed",
+      "evidence_level": "E0",
+      "size_note": "select verifiable quantized checkpoint and classes map",
+      "app_candidates": [
+        "Notes-Ecosistema"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false
+    },
+    {
+      "id": "TAI-008",
+      "name": "MobileNetV2 INT8",
+      "category": "vision-classification",
+      "source_url": "https://ai.google.dev/edge/litert",
+      "license": "unknown",
+      "license_status": "unreviewed",
+      "evidence_level": "E0",
+      "size_note": "select exact checkpoint and label vocabulary",
+      "app_candidates": [
+        "Art Drift",
+        "FrameLab"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false
+    },
+    {
+      "id": "TAI-009",
+      "name": "PP-OCRv4 mobile detection + recognition",
+      "category": "ocr",
+      "source_url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "license": "varies-by-assets",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "count detection, recognition, dictionaries and runtime separately",
+      "app_candidates": [
+        "Notes-Ecosistema",
+        "PDF Pocket Tools"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false
+    },
+    {
+      "id": "TAI-010",
+      "name": "YOLO11n INT8",
+      "category": "vision-object-detection",
+      "source_url": "https://docs.ultralytics.com/models/yolo11/",
+      "license": "AGPL-3.0-or-enterprise",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "commercial proprietary licensing hold; exact INT8 output pending",
+      "app_candidates": [
+        "Android Omni Cleaner",
+        "FrameLab"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false
+    },
+    {
+      "id": "TAI-011",
+      "name": "TinyStories 1M/3M quantized",
+      "category": "text-generation-experimental",
+      "source_url": "https://huggingface.co/roneneldan/TinyStories-1M",
+      "license": "unknown",
+      "license_status": "unreviewed",
+      "evidence_level": "E0",
+      "size_note": "not recommended for production conversational tasks",
+      "app_candidates": [
+        "Laboratory"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false
+    },
+    {
+      "id": "TAI-012",
+      "name": "XGBoost/LightGBM task-specific small predictor",
+      "category": "tabular-anomaly",
+      "source_url": "https://xgboost.readthedocs.io/",
+      "license": "not-a-specific-checkpoint",
+      "license_status": "unreviewed",
+      "evidence_level": "E0",
+      "size_note": "framework not a pretrained model; requires app-specific training",
+      "app_candidates": [
+        "Battery Guard",
+        "TrailPath"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false
+    },
+    {
+      "id": "TAI-013",
+      "name": "TFLM Micro Speech yes/no (two-stage)",
+      "category": "audio-keyword",
+      "source_url": "https://github.com/tensorflow/tflite-micro/tree/4952ab5ce4a291ec56a8e427b45756590601d4d0/tensorflow/lite/micro/examples/micro_speech",
+      "license": "Apache-2.0 (repository)",
+      "license_status": "review_required",
+      "evidence_level": "E1",
+      "size_note": "source file sizes and Git blob identities verified; distribution/quality/runtime not yet certified",
+      "app_candidates": [
+        "Notes-Ecosistema",
+        "TinyAI Lab"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "source_commit": "4952ab5ce4a291ec56a8e427b45756590601d4d0",
+      "source_repo": "tensorflow/tflite-micro",
+      "source_assets": [
+        {
+          "path": "tensorflow/lite/micro/examples/micro_speech/models/micro_speech_quantized.tflite",
+          "bytes": 18800,
+          "git_blob_sha": "4d10b2ee2378c4f85ce5c58b2bd11ce18b3d09be"
+        },
+        {
+          "path": "tensorflow/lite/micro/examples/micro_speech/models/audio_preprocessor_int8.tflite",
+          "bytes": 8772,
+          "git_blob_sha": "790087b76697027f7026a75a92449e189d0beb99"
+        }
+      ],
+      "source_total_bytes": 27572,
+      "source_rights_note": "Apache-2.0 repository; Speech Commands training data CC BY; check attribution and model distribution obligations before bundling."
+    }
+  ]
+}

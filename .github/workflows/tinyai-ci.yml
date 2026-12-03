@@ -1,0 +1,24 @@
+name: TinyAI offline catalog and lifecycle gates
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Catalog provenance and size policy
+        run: python3 scripts/validate_registry.py
+      - name: Python syntax and offline tests
+        run: |
+          python3 -m compileall -q scripts tests
+          python3 -m unittest discover -s tests -v
+      - name: No model weights or native runtimes committed
+        run: |
+          if find . -path './.git' -prune -o -type f \( -name '*.onnx' -o -name '*.ftz' -o -name '*.tflite' -o -name '*.safetensors' -o -name '*.gguf' \) -print | grep .; then
+            echo "BINARY_ASSET_NOT_ALLOWED_IN_SOURCE_CATALOG"; exit 1
+          fi

@@ -1,0 +1,10 @@
+# Source ledger and research distinctions
+
+- **fastText LID-176**: publisher states 176 languages, compressed 917 kB, CC BY-SA 3.0. https://fasttext.cc/docs/en/language-identification.html . No artifact hash measured here.
+- **Silero VAD**: MIT is declared upstream, ONNX interface documented. https://github.com/snakers4/silero-vad . Exact ONNX artifact/version and output quality not checked.
+- **Model2Vec potion-base-2M**: model card MIT; weights alone are not the complete tokenizer/package. https://huggingface.co/minishlab/potion-base-2M .
+- **microWakeWord**: model repositories can have model-specific licenses and wake phrases; review each exact release. https://github.com/esphome/micro-wake-word-models .
+- **YOLO11n**: Ultralytics AGPL/Enterprise licensing means no assumed commercial proprietary redistribution. https://docs.ultralytics.com/models/yolo11/ .
+- **TFLM Micro Speech**: upstream pinned `4952ab5ce4a291ec56a8e427b45756590601d4d0`. From the GitHub tree API: classifier 18,800 B, preprocessing 8,772 B; source blob hashes are recorded in `registry/MODELS.json`. These are **source-reported file sizes and Git SHA-1 object identifiers, NOT independently downloaded SHA-256 evidence**. Upstream documentation says pretrained English yes/no, also silence/unknown. https://github.com/tensorflow/tflite-micro/tree/4952ab5ce4a291ec56a8e427b45756590601d4d0/tensorflow/lite/micro/examples/micro_speech . Source repo Apache-2.0; training data Speech Commands under CC BY; redistribution review is pending. No runtime tests executed in this repo.
+
+All unverified sizes for other families are intentionally omitted from `pack_verified_bytes`. E0 models are backlog candidates, not evidence that a corresponding quantized checkpoint exists.
