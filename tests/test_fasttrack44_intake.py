@@ -40,7 +40,7 @@ class FastTrack44TriageTests(unittest.TestCase):
         self.assertEqual(model_by_id["TAI-015"]["evidence_level"],"E3")
     def test_no_fake_certification(self):
         db=json.loads((ROOT/"registry/MODELS.json").read_text())
-        for mid in ("TAI-018","TAI-019","TAI-025"):
+        for mid in ("TAI-018","TAI-019"):
             m=next(x for x in db["models"] if x["id"]==mid)
             self.assertEqual(m["evidence_level"],"E0")
             self.assertEqual(m["catalog_status"],"hold")
@@ -49,5 +49,9 @@ class FastTrack44TriageTests(unittest.TestCase):
         self.assertIn("exactly the original English SMS dataset",promoted["certification_scope"])
         self.assertFalse(promoted["device_tested"])
         self.assertFalse(promoted["consumer_integrated"])
+        film=next(x for x in db["models"] if x["id"]=="TAI-025")
+        self.assertEqual(film["evidence_level"],"E3")
+        self.assertIn("exactly the original NLTK movie_reviews dataset",film["certification_scope"])
+        self.assertFalse(film["device_tested"])
 if __name__=="__main__":
     unittest.main()
