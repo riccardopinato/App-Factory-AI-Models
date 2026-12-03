@@ -32,6 +32,9 @@ JOBS = {
     "wave2-selfie-segmentation": {"TAI-043"},
     "wave2-movenet-discovery": {"TAI-047"},
     "wave2-rnnoise-source": {"TAI-038"},
+    "wave3-real-pose": {"TAI-047"},
+    "wave3-fsrcnn-real": {"TAI-045"},
+    "wave3-espcn-real": {"TAI-046"},
 }
 CODE_DEPENDENCIES = {
     "pinned-source-check": {"scripts/fetch_source_pack.py"},
@@ -53,6 +56,9 @@ CODE_DEPENDENCIES = {
     "wave2-selfie-segmentation": {"scripts/selfie_segmentation_real_probe.py"},
     "wave2-movenet-discovery": {"scripts/movenet_source_probe.py"},
     "wave2-rnnoise-source": {"scripts/rnnoise_source_discovery.py"},
+    "wave3-real-pose": {"scripts/movenet_real_pose_probe.py"},
+    "wave3-fsrcnn-real": {"scripts/superres_real_image_probe.py"},
+    "wave3-espcn-real": {"scripts/superres_real_image_probe.py"},
 }
 GLOBAL_SOURCE_DEPENDENCIES = {"scripts/pack_store.py", "scripts/fetch_source_pack.py"}
 CRITICAL_MODEL_FIELDS = {
