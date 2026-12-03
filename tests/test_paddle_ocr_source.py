@@ -7,7 +7,7 @@ from scripts.validate_registry import ROOT
 
 class PaddleOCRSourceGuards(unittest.TestCase):
     def test_strict_official_sources(self):
-        self.assertIn("PaddleOCR",URLS["TAI-027"])
+        self.assertIn("paddle-model-ecology.bj.bcebos.com",URLS["TAI-027"])
         self.assertIn("en_PP-OCRv4_mobile_rec_infer.tar",URLS["TAI-037"])
         self.assertEqual(len(SOURCE_COMMIT),40)
 
