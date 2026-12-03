@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 52 voci.** E0: 34 · E1: 1 · E2: 6 · E3+: 11.
+**Totale: 52 voci.** E0: 32 · E1: 1 · E2: 5 · E3+: 14.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -50,9 +50,9 @@
 | TAI-042 | [Piper TTS x_low quantized candidate](https://github.com/rhasspy/piper) | speech-tts | E0 | hold | Notes-Ecosistema, World Days |
 | TAI-043 | [MediaPipe Selfie Segmentation](https://github.com/google-ai-edge/mediapipe) | vision-segmentation | E3 | candidate | FrameLab, Android Omni Cleaner |
 | TAI-044 | [DeepLabV3 MobileNetV2 INT8 segmentation](https://www.tensorflow.org/lite/examples/segmentation/overview) | vision-segmentation | E0 | candidate | FrameLab |
-| TAI-045 | [FSRCNN super-resolution quantized candidate](https://github.com/Saafke/FSRCNN_Tensorflow) | vision-super-resolution | E0 | candidate | FrameLab, Android Omni Cleaner |
-| TAI-046 | [ESPCN super-resolution quantized candidate](https://github.com/leftthomas/ESPCN) | vision-super-resolution | E0 | candidate | FrameLab, Android Omni Cleaner |
-| TAI-047 | [MoveNet Lightning INT8 pose estimation](https://www.tensorflow.org/hub/tutorials/movenet) | vision-pose-estimation | E2 | candidate | FrameLab, Trailpath |
+| TAI-045 | [FSRCNN x3 pretrained TensorFlow frozen graph](https://github.com/Saafke/FSRCNN_Tensorflow) | vision-super-resolution | E3 | candidate | FrameLab, Android Omni Cleaner |
+| TAI-046 | [ESPCN x3 pretrained TensorFlow frozen graph](https://github.com/fannymonori/TF-ESPCN) | vision-super-resolution | E3 | candidate | FrameLab, Android Omni Cleaner |
+| TAI-047 | [MoveNet Lightning INT8 pose estimation](https://www.tensorflow.org/hub/tutorials/movenet) | vision-pose-estimation | E3 | candidate | FrameLab, Trailpath |
 | TAI-048 | [MediaPipe Pose Landmarker Lite](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker) | vision-pose-estimation | E0 | candidate | FrameLab, Trailpath |
 | TAI-049 | [MobileFaceNet INT8 face embeddings](https://github.com/deepinsight/insightface) | vision-face-embedding | E0 | candidate | FrameLab |
 | TAI-050 | [Google Lyra neural speech codec](https://github.com/google/lyra) | audio-neural-codec | E0 | candidate | Notes-Ecosistema |

@@ -1672,59 +1672,127 @@
     },
     {
       "id": "TAI-045",
-      "name": "FSRCNN super-resolution quantized candidate",
+      "name": "FSRCNN x3 pretrained TensorFlow frozen graph",
       "category": "vision-super-resolution",
       "source_url": "https://github.com/Saafke/FSRCNN_Tensorflow",
-      "license": "unknown",
-      "license_status": "unreviewed",
-      "evidence_level": "E0",
-      "size_note": "P1; architecture alone not a trained mobile INT8 pack; evaluate PSNR/SSIM, runtime latency and image artifacts.",
+      "license": "Apache-2.0 license in source repository; pretrained model and dataset distribution rights require release review",
+      "license_status": "review_required",
+      "evidence_level": "E3",
+      "size_note": "E3 only x3 original TensorFlow frozen graph, 40093B SHA256 verified; actual OpenCV CPU real Google portrait center crop PSNR 26.9975 dB vs bicubic 26.3327, SSIM 0.848059 vs bicubic 0.845595; NOT INT8 model.",
       "app_candidates": [
         "FrameLab",
         "Android Omni Cleaner"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 40093,
+      "pack_sha256": "efd38655a815908c6c8954db6052f128e76a735f1de657894c477d0dc0b64481",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "User proposal 2026-12-03: eight sub-10MB AI categories; unverified model family",
-      "kind": "unverified_user_proposal"
+      "kind": "unverified_user_proposal",
+      "aliases": [
+        "FSRCNN super-resolution quantized candidate"
+      ],
+      "source_repo": "Saafke/FSRCNN_Tensorflow",
+      "source_commit": "6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d",
+      "source_artifact_url": "https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d/models/FSRCNN_x3.pb",
+      "source_type": "publisher_sha256",
+      "source_sha256": "efd38655a815908c6c8954db6052f128e76a735f1de657894c477d0dc0b64481",
+      "source_assets": [
+        {
+          "path": "models/FSRCNN_x3.pb",
+          "bytes": 40093,
+          "sha256": "efd38655a815908c6c8954db6052f128e76a735f1de657894c477d0dc0b64481"
+        }
+      ],
+      "source_total_bytes": 40093,
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47119629239",
+      "upstream_test_path": "scripts/superres_real_image_probe.py",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47119629239",
+      "test_scope": "SHA256 pinned original TensorFlow frozen graph from immutable upstream Git commit, actual OpenCV dnn_superres x3 on center-cropped real Google MediaPipe portrait; compare 128x128 downsample to 384x384 original and bicubic baseline, OpenCV4.10 CPU.",
+      "certification_scope": "E3 Linux CPU fixed real-photo super-resolution: original 40093-B FSRCNN x3 publisher checkpoint, SHA256 efd38655a815908c6c8954db6052f128e76a735f1de657894c477d0dc0b64481; original portrait fixture SHA256 a6f11e...; output 384x384 from 128x128; observed PSNR 26.99747 dB vs bicubic 26.33267 and SSIM 0.848059 vs bicubic 0.845595; strictly positive gain on the fixed image.",
+      "certification_limits": "Single Google portrait center crop /3 synthetic downsample, not a held-out diverse benchmark, subjective beauty/artifact guarantee, native TFLite INT8 quantized checkpoint, Android/iOS device E4, runtime/APK-size measurement, pretrained weight/data redistribution clearance or consumer E5. Original graph is TensorFlow .pb, not INT8 TFLite.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47119629239",
+        "source_pr_head_sha": "4a5baad6c9697e845f2bb19a59b04c088272732d",
+        "method": "Exactly pinned original frozen graph SHA256 and real Google portrait fixture, actual OpenCV4.10 dnn_superres CPU x3 learned inference; fixed PSNR and SSIM both beat same bicubic baseline in original-source exact-head GitHub Actions."
+      },
+      "test_fixture_refs": [
+        {
+          "url": "https://storage.googleapis.com/mediapipe-assets/portrait.jpg",
+          "sha256": "a6f11efaa834706db23f275b6115058fa87fc7f14362681e6abe14e82749de3e"
+        }
+      ]
     },
     {
       "id": "TAI-046",
-      "name": "ESPCN super-resolution quantized candidate",
+      "name": "ESPCN x3 pretrained TensorFlow frozen graph",
       "category": "vision-super-resolution",
-      "source_url": "https://github.com/leftthomas/ESPCN",
-      "license": "unknown",
-      "license_status": "unreviewed",
-      "evidence_level": "E0",
-      "size_note": "P1; architecture and training source, no pinned tested INT8 weights; quality benchmarks required.",
+      "source_url": "https://github.com/fannymonori/TF-ESPCN",
+      "license": "Apache-2.0 license in source repository; pretrained model and dataset distribution rights require release review",
+      "license_status": "review_required",
+      "evidence_level": "E3",
+      "size_note": "E3 only x3 original TensorFlow frozen graph, 92226B SHA256 verified; actual OpenCV CPU real Google portrait center crop PSNR 26.9815 dB vs bicubic 26.3327, SSIM 0.851778 vs bicubic 0.845595; NOT INT8 model.",
       "app_candidates": [
         "FrameLab",
         "Android Omni Cleaner"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 92226,
+      "pack_sha256": "0e667db7a431d14c32568ed79bf21701a64df8b1d162e48ca1f8800affe2c2b3",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "User proposal 2026-12-03: eight sub-10MB AI categories; unverified model family",
-      "kind": "unverified_user_proposal"
+      "kind": "unverified_user_proposal",
+      "aliases": [
+        "ESPCN super-resolution quantized candidate"
+      ],
+      "source_repo": "fannymonori/TF-ESPCN",
+      "source_commit": "5c628eca82028161a53e1265cc3a5b571ab8625f",
+      "source_artifact_url": "https://raw.githubusercontent.com/fannymonori/TF-ESPCN/5c628eca82028161a53e1265cc3a5b571ab8625f/export/ESPCN_x3.pb",
+      "source_type": "publisher_sha256",
+      "source_sha256": "0e667db7a431d14c32568ed79bf21701a64df8b1d162e48ca1f8800affe2c2b3",
+      "source_assets": [
+        {
+          "path": "export/ESPCN_x3.pb",
+          "bytes": 92226,
+          "sha256": "0e667db7a431d14c32568ed79bf21701a64df8b1d162e48ca1f8800affe2c2b3"
+        }
+      ],
+      "source_total_bytes": 92226,
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47119629239",
+      "upstream_test_path": "scripts/superres_real_image_probe.py",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47119629239",
+      "test_scope": "SHA256 pinned original TensorFlow frozen graph from immutable upstream Git commit, actual OpenCV dnn_superres x3 on center-cropped real Google MediaPipe portrait; compare 128x128 downsample to 384x384 original and bicubic baseline, OpenCV4.10 CPU.",
+      "certification_scope": "E3 Linux CPU fixed real-photo super-resolution: original 92226-B ESPCN x3 publisher checkpoint, SHA256 0e667db7a431d14c32568ed79bf21701a64df8b1d162e48ca1f8800affe2c2b3; original portrait fixture SHA256 a6f11e...; output 384x384 from 128x128; observed PSNR 26.98151 dB vs bicubic 26.33267 and SSIM 0.851778 vs bicubic 0.845595; strictly positive gain on the fixed image.",
+      "certification_limits": "Single Google portrait center crop /3 synthetic downsample, not a held-out diverse benchmark, subjective beauty/artifact guarantee, native TFLite INT8 quantized checkpoint, Android/iOS device E4, runtime/APK-size measurement, pretrained weight/data redistribution clearance or consumer E5. Original graph is TensorFlow .pb, not INT8 TFLite.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47119629239",
+        "source_pr_head_sha": "4a5baad6c9697e845f2bb19a59b04c088272732d",
+        "method": "Exactly pinned original frozen graph SHA256 and real Google portrait fixture, actual OpenCV4.10 dnn_superres CPU x3 learned inference; fixed PSNR and SSIM both beat same bicubic baseline in original-source exact-head GitHub Actions."
+      },
+      "test_fixture_refs": [
+        {
+          "url": "https://storage.googleapis.com/mediapipe-assets/portrait.jpg",
+          "sha256": "a6f11efaa834706db23f275b6115058fa87fc7f14362681e6abe14e82749de3e"
+        }
+      ]
     },
     {
       "id": "TAI-047",
       "name": "MoveNet Lightning INT8 pose estimation",
       "category": "vision-pose-estimation",
       "source_url": "https://www.tensorflow.org/hub/tutorials/movenet",
-      "license": "unknown",
+      "license": "Apache-2.0 as per official MoveNet.SinglePose model card; exact app redistribution rights review pending",
       "license_status": "review_required",
-      "evidence_level": "E2",
-      "size_note": "Original official 2894840 B INT8 MoveNet Lightning SHA256 measured on source, blank zero-tensor graph invocation Linux PASS only (E2). No real-pose detection accuracy tested; rights/mobile pending.",
+      "evidence_level": "E3",
+      "size_note": "E3 narrowly scoped real TensorFlow MoveNet fitness photo 16/17 confident >=0.3 joints vs blank 0 >=0.5, mirrored pose x consistency (12 comparisons max error 0.04543) on Linux CPU; model 2894840B, fixture SHA pinned; no ground truth or mobile.",
       "app_candidates": [
         "FrameLab",
         "Trailpath"
@@ -1751,9 +1819,23 @@
       "source_total_bytes": 2894840,
       "source_bytes_verified": true,
       "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47116643573",
-      "upstream_test_path": "scripts/movenet_source_probe.py",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47116643573",
-      "test_scope": "Exact official TF Hub MoveNet singlepose lightning tflite/int8/4 2894840 B SHA256 pinned, 192x192 uint8 black input zero tensor; executes and yields [1,1,17,3] float32 on Linux tflite-runtime 2.14.0; no real person image."
+      "upstream_test_path": "scripts/movenet_real_pose_probe.py",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47119629239",
+      "test_scope": "Original TensorFlow MoveNet tutorial Pexels real fitness photo SHA 4dbdf2..., 725960B, 3989x3268; 16 of 17 pose keypoints confidence >=0.3, 8 >=0.5; blank control zero >=0.5; 12 mirrored keypoint coordinate comparisons, max x delta 0.045433; geometrically ordered shoulders/hips/ankles; Linux TFLite CPU.",
+      "certification_scope": "E3 Linux CPU only: source SHA256 pinned official 2,894,840B MoveNet Lightning INT8 and published 725,960B real fitness photograph; 16/17 keypoints confidence>=0.3, white negative 0 confident points at>=0.5, 12 mirror-consistency x comparisons max deviation 0.045433, shoulder-hip-ankle geometric order validated.",
+      "certification_limits": "Single published exercise photo and mirrored variant; no annotated human keypoint ground truth, joint localization mAP, multiple bodies, varied demographics/backgrounds, latency/mobile E4, Flutter integration, privacy or commercial release approval. Confidence thresholds are not general accuracy statistics.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47119629239",
+        "source_pr_head_sha": "4a5baad6c9697e845f2bb19a59b04c088272732d",
+        "method": "Source-locked publisher model and immutable SHA256 fitness photo; actual TFLite CPU on real human, mirrored image and blank white negative; fail-closed confidence and body geometry assertions."
+      },
+      "test_fixture_refs": [
+        {
+          "url": "https://images.pexels.com/photos/4384679/pexels-photo-4384679.jpeg",
+          "bytes": 725960,
+          "sha256": "4dbdf2f342597a2415c96e82052217e083e61d72500c711b2cd0eebaeb8a58c6"
+        }
+      ]
     },
     {
       "id": "TAI-048",
