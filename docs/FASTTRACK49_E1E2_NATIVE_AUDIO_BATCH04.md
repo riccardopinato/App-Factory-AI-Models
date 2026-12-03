@@ -26,3 +26,15 @@ La prima prova di build ha fallito per **Pillow mancante nello script upstream `
 - E4 su ARM64 fisico ed E5 sull'app consumer: **nessuna** prova prodotta in questa wave.
 
 Nessun nuovo modello aggiunto. Le certificazioni E3 pregresse e i blocchi di produzione restano intatti.
+
+## Esito effettivo dopo la verifica dei byte C++ compilati
+
+La [CI 47130886984](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47130886984) su commit di sorgente `f23f2f5d941bf1622f8b804c051cae01cc89b406` è **PASS nelle sei corsie**, compresi entrambi i target nativi C++.
+
+- **TAI-013: E2 → E3 limitato a Linux C++ TFLM**. `test_micro_speech_test` ufficiale ha completato le prove con audio originali e pipeline reali; il codice C++ generato dal Makefile contiene *esattamente* i 18.800 byte del riconoscitore SHA `09e5e2a9dfb2d8ed78802bf18ce297bff54281a66ca18e0c23d69ca14f822a83` e gli 8.772 byte del preprocessore SHA `278949d197166fb8b580c0bdc94e902fb709fec0569dcf5766816b28285440e5`. Totale pesi **27.572 B** (non comprensivo di librerie runtime), SHA composito del manifesto `3b71bc2afb1d2e82af5220627f1af0fea8efdd2239b6387f57a879767e2e025e`.
+- **TAI-033: E1 → E3 limitato a Linux C++ TFLM**. `test_person_detection_test` ufficiale ha superato la prova su persona/non-persona; il codice C++ generato contiene *esattamente* i **300.568 B** del modello SHA `808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d`. Il precedente errore `quantized_dimension` permane nel runtime standard tflite-runtime Python: non equipararlo al runtime originale MicroInterpreter.
+- **TAI-029/030/031/032: E2 invariato**, l'audio originale con frontend approssimato è solo diagnostico e mancano keyword positive e stato streaming equivalente.
+
+**Distribuzione dopo questa wave:** E0 32, E1 0, E2 4, E3 16, E4/E5 0, totale 52. **Non significa** che TAI-013 o TAI-033 funzionino automaticamente in un'app Android: il codice nativo originale è stato compilato e testato su runner Linux x86_64, non su telefono ARM64.
+
+La prima compilazione aveva trovato solo l'assenza del prerequisito Python Pillow: la correzione è stata introdotta prima dei test finali, e tutti i risultati sono fail-closed con verifica di provenienza e asset.
