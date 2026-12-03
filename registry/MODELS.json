@@ -834,6 +834,130 @@
       "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47084654442",
       "upstream_test_path": "scripts/microwakeword_probe.py",
       "test_scope": "Linux Python tflite_runtime 2.14.0: verified graph invoked with synthetic quantized zero-feature input; no actual speech/wake word accuracy test"
+    },
+    {
+      "id": "TAI-031",
+      "name": "microWakeWord V2 — Hey Jarvis",
+      "category": "audio-keyword",
+      "source_url": "https://github.com/esphome/micro-wake-word-models",
+      "license": "Apache-2.0",
+      "license_status": "source_and_model_weights_apache_2_verified",
+      "evidence_level": "E1",
+      "size_note": "Pinned Git repo lists model 52272 B and manifest 388 B; actual SHA256 and TFLite inference pending CI.",
+      "app_candidates": [
+        "Notes-Ecosistema",
+        "Voice utility"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "Fast Track IA 4.3 additional source-pinned ESPHome model variants",
+      "parent_id": "TAI-006",
+      "source_repo": "esphome/micro-wake-word-models",
+      "source_commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225",
+      "source_assets": [
+        {
+          "path": "models/v2/hey_jarvis.tflite",
+          "bytes": 52272,
+          "git_blob_sha": "0075302434cc72a460ced0b8f6c09c69214e5cf0"
+        },
+        {
+          "path": "models/v2/hey_jarvis.json",
+          "bytes": 388,
+          "git_blob_sha": "e6733fe13852f04a5a3ae83e0d39b5726aee62cc"
+        }
+      ],
+      "source_total_bytes": 52660,
+      "source_rights_note": "ESPHome micro-wake-word-models README/NOTICE explicitly applies Apache-2.0 to weights and JSON. Wake names may be trademarks; no affiliation."
+    },
+    {
+      "id": "TAI-032",
+      "name": "microWakeWord V2 — Hey Mycroft",
+      "category": "audio-keyword",
+      "source_url": "https://github.com/esphome/micro-wake-word-models",
+      "license": "Apache-2.0",
+      "license_status": "source_and_model_weights_apache_2_verified",
+      "evidence_level": "E1",
+      "size_note": "Pinned Git repo lists model 57248 B and manifest 390 B; actual SHA256 and TFLite inference pending CI.",
+      "app_candidates": [
+        "Notes-Ecosistema",
+        "Voice utility"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "Fast Track IA 4.3 additional source-pinned ESPHome model variants",
+      "parent_id": "TAI-006",
+      "source_repo": "esphome/micro-wake-word-models",
+      "source_commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225",
+      "source_assets": [
+        {
+          "path": "models/v2/hey_mycroft.tflite",
+          "bytes": 57248,
+          "git_blob_sha": "0ab2f75372442bb65aa963afac1e1c1383da0b5c"
+        },
+        {
+          "path": "models/v2/hey_mycroft.json",
+          "bytes": 390,
+          "git_blob_sha": "995c1889cf693f14cd87ddbef2fc41f0ad69b7d3"
+        }
+      ],
+      "source_total_bytes": 57638,
+      "source_rights_note": "ESPHome micro-wake-word-models README/NOTICE explicitly applies Apache-2.0 to weights and JSON. Wake names may be trademarks; no affiliation."
+    },
+    {
+      "id": "TAI-033",
+      "name": "TFLM Person Detection 96×96 INT8",
+      "category": "vision-person-classification",
+      "source_url": "https://github.com/tensorflow/tflite-micro",
+      "license": "Apache-2.0",
+      "license_status": "source_verified_runtime_distribution_pending",
+      "evidence_level": "E1",
+      "size_note": "Source Git TFLM person_detect.tflite weighs 300,568 bytes; real Git SHA256 and person/no-person image inference pending CI",
+      "app_candidates": [
+        "Android Omni Cleaner",
+        "FrameLab",
+        "Art Drift"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "Fast Track IA 4.3: distinct TinyML person/not-person vision donor (not a general MobileNet object recognizer)",
+      "source_repo": "tensorflow/tflite-micro",
+      "source_commit": "4952ab5ce4a291ec56a8e427b45756590601d4d0",
+      "source_assets": [
+        {
+          "path": "tensorflow/lite/micro/models/person_detect.tflite",
+          "bytes": 300568,
+          "git_blob_sha": "8159d01e5b5971605fbd2d8a22d16a74b4ec178b"
+        }
+      ],
+      "source_total_bytes": 300568,
+      "source_rights_note": "TensorFlow Lite Micro repository Apache-2.0; original test images kept upstream, not model pack; source runtime and image data licenses need review.",
+      "test_fixture_refs": [
+        {
+          "path": "tensorflow/lite/micro/examples/person_detection/testdata/person.bmp",
+          "bytes": 10294,
+          "git_blob_sha": "0230b117bd8759f3e6d9cabe0bdd4b7112714403"
+        },
+        {
+          "path": "tensorflow/lite/micro/examples/person_detection/testdata/no_person.bmp",
+          "bytes": 10294,
+          "git_blob_sha": "d1b3d23983c4e3c244250fb1714be10b8b30bf18f"
+        }
+      ]
     }
   ]
 }

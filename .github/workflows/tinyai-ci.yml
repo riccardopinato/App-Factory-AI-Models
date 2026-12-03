@@ -113,3 +113,40 @@ jobs:
         run: python3 -m scripts.fetch_source_pack --model-id ${{ matrix.model_id }} --output-dir build/microwake
       - name: Run real TFLite graph with synthetic zero features
         run: python3 -m scripts.microwakeword_probe --model-id ${{ matrix.model_id }} --source-dir build/microwake --expected-model-sha256 ${{ matrix.model_id == 'TAI-029' && '0689abe1912a95a3318a0d8cb2e67bad0cbcfe3e24dd6e050c75debddfb6f891' || '7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f' }}
+
+  fasttrack43-wakeword-third-cohort:
+    name: wakeword V2 ${{ matrix.model_id }} exact source and runtime
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        model_id: ['TAI-031', 'TAI-032']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install Linux CPU-only TFLite
+        run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0
+      - name: Download exact Git-blob verified model and manifest
+        run: python3 -m scripts.fetch_source_pack --model-id ${{ matrix.model_id }} --output-dir build/model
+      - name: Actually invoke the model graph and report SHA-256
+        run: python3 -m scripts.microwakeword_probe --model-id ${{ matrix.model_id }} --source-dir build/model --observe-unpinned
+
+  fasttrack43-person-detector:
+    name: TFLM 96x96 person/no-person vision source and images
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install isolated TFLite + Pillow image decode runtime
+        run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 Pillow==10.4.0
+      - name: Pin and download original TFLM person detector
+        run: python3 -m scripts.fetch_source_pack --model-id TAI-033 --output-dir build/person
+      - name: Evaluate official person and nonperson BMP fixtures
+        run: python3 -m scripts.vision_person_probe --source-dir build/person --observe-unpinned
