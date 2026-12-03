@@ -53,4 +53,4 @@ jobs:
       - name: Install isolated Python inference binding
         run: python3 -m pip install --user 'numpy<2' fasttext-wheel==0.9.2
       - name: Observe actual compressed model bytes and run inference on four languages
-        run: python3 -m scripts.fasttext_lid_smoke --observe-unpinned
+        run: python3 -m scripts.fasttext_lid_smoke --expected-sha256 8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83

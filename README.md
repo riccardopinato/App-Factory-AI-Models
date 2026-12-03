@@ -4,7 +4,7 @@ Repository centrale per **modelli IA locali ultraleggeri**, mantenuto separato d
 
 ## Stato attuale
 
-- 12 famiglie candidate in E0 + un modello TensorFlow Lite Micro Speech con sorgente GitHub pinned in E2 (upstream tests individuati, non eseguiti).
+- 11 famiglie candidate in E0 + due riferimenti E2: TensorFlow Micro Speech e fastText LID-176 (upstream tests individuati, non eseguiti).
 - Nessun modello ancora certificato E3, testato su dispositivo (E4) o integrato nelle app (E5).
 - Il codice implementa un **verificatore/installatore locale per pacchetti**; non un motore di inferenza.
 - Un controllo CI scarica soltanto i due piccoli asset TensorFlow ufficiali da un commit immutabile e ne verifica SHA Git e SHA-256. Non pubblica i binari.
@@ -31,3 +31,5 @@ python3 scripts/pack_store.py verify --manifest build/source-tai013/pack.json --
 L'ultimo comando di download è facoltativo e usa Internet soltanto per recuperare asset **già individuati nel registro e bloccati a un commit**. Il controllo standard del catalogo e i test sintetici non richiedono rete. Non incorporare i pesi in app commerciali senza esame della licenza del modello, dei dati di addestramento e delle dipendenze.
 
 **App Factory baseline:** [App-Factory-Core@44bdca48](https://github.com/riccardopinato/App-Factory-Core/commit/44bdca48b0c27ee4692780ff666102dac2221b2b) (Master v27, Golden Index v31). Le regole correnti si risolvono sempre da `CURRENT.yaml` nei nuovi incarichi.
+
+**Pilot fastText:** 938.013 byte reali, 4/4 frasi di controllo riconosciute in CI Linux; download vincolato a SHA-256 e nessuna autorizzazione alla redistribuzione commerciale implicita. [Scheda](models/TAI-001.md).

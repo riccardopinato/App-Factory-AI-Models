@@ -39,15 +39,24 @@ def validate(data):
         if sz is not None and not re.fullmatch(r"[a-f0-9]{64}", str(item.get("pack_sha256", ""))):
             errors.append(f"{mid}: verified pack requires SHA-256")
         if lvl in {"E1", "E2", "E3", "E4", "E5"}:
-            if not re.fullmatch(r"[a-f0-9]{40}", str(item.get("source_commit", ""))):
-                errors.append(f"{mid}: E1+ requires pinned upstream 40-hex source commit")
+            publisher_pinned = item.get("source_type") == "publisher_sha256"
+            if publisher_pinned:
+                if not str(item.get("source_artifact_url", "")).startswith("https://"):
+                    errors.append(f"{mid}: invalid publisher URL")
+                if not re.fullmatch(r"[a-f0-9]{64}", str(item.get("source_sha256", ""))):
+                    errors.append(f"{mid}: publisher source must be pinned by SHA-256")
+            elif not re.fullmatch(r"[a-f0-9]{40}", str(item.get("source_commit", ""))):
+                errors.append(f"{mid}: E1+ requires pinned upstream commit or publisher SHA-256")
             assets = item.get("source_assets")
             if not isinstance(assets, list) or not assets:
                 errors.append(f"{mid}: E1+ requires source assets")
             else:
                 for a in assets:
-                    if not re.fullmatch(r"[a-f0-9]{40}", str(a.get("git_blob_sha", ""))):
-                        errors.append(f"{mid}: source asset missing Git blob SHA")
+                    if publisher_pinned:
+                        if not re.fullmatch(r"[a-f0-9]{64}", str(a.get("sha256", ""))):
+                            errors.append(f"{mid}: publisher source asset missing SHA-256")
+                    elif not re.fullmatch(r"[a-f0-9]{40}", str(a.get("git_blob_sha", ""))):
+                        errors.append(f"{mid}: Git source asset missing blob SHA")
                     if type(a.get("bytes")) is not int or a["bytes"] < 1:
                         errors.append(f"{mid}: invalid source asset length")
         if item.get("source_bytes_verified"):

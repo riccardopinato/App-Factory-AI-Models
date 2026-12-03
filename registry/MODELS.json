@@ -11,18 +11,35 @@
       "source_url": "https://fasttext.cc/docs/en/language-identification.html",
       "license": "CC-BY-SA-3.0",
       "license_status": "review_required",
-      "evidence_level": "E0",
-      "size_note": "917 kB from publisher; exact artifact bytes/hash pending",
+      "evidence_level": "E2",
+      "size_note": "Actual official ftz 938013 bytes; full embedded labels; no Android runtime or commercial-rights clearance",
       "app_candidates": [
         "Notes-Ecosistema",
         "World Days",
         "Cooking Anime"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 938013,
+      "pack_sha256": "8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83",
+      "inference_tested": true,
       "device_tested": false,
-      "consumer_integrated": false
+      "consumer_integrated": false,
+      "source_type": "publisher_sha256",
+      "source_repo": "facebookresearch/fastText",
+      "source_artifact_url": "https://dl.fbaipublicfiles.com/fasttext/supervised-models/lid.176.ftz",
+      "source_sha256": "8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83",
+      "source_assets": [
+        {
+          "path": "lid.176.ftz",
+          "bytes": 938013,
+          "sha256": "8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83"
+        }
+      ],
+      "source_total_bytes": 938013,
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47077460997",
+      "upstream_test_path": "scripts/fasttext_lid_smoke.py",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47077460997",
+      "test_scope": "GitHub Actions Ubuntu Python 3.11 fasttext-wheel 0.9.2 numpy<2, IT EN ES FR fixture only"
     },
     {
       "id": "TAI-002",
