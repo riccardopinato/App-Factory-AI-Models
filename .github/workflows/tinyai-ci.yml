@@ -22,3 +22,21 @@ jobs:
           if find . -path './.git' -prune -o -type f \( -name '*.onnx' -o -name '*.ftz' -o -name '*.tflite' -o -name '*.safetensors' -o -name '*.gguf' \) -print | grep .; then
             echo "BINARY_ASSET_NOT_ALLOWED_IN_SOURCE_CATALOG"; exit 1
           fi
+  pinned-source-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch and verify exact official Micro Speech asset bytes
+        run: |
+          python3 -m scripts.fetch_source_pack --model-id TAI-013 --output-dir build/source-tai013
+          python3 scripts/pack_store.py verify --manifest build/source-tai013/pack.json --source-dir build/source-tai013
+      - name: Assert source measured bytes and SHA-256 manifest
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          m=json.loads(pathlib.Path("build/source-tai013/pack.json").read_text())
+          assert len(m["assets"])==2 and sum(x["bytes"] for x in m["assets"])==27572
+          assert all(len(x["sha256"])==64 for x in m["assets"])
+          print("REAL_OFFICIAL_SOURCE_BYTES_SHA256_VERIFIED_NOT_INFERENCE")
+          PY

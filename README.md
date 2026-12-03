@@ -1,11 +1,33 @@
 # App Factory AI Models — TinyAI Library
 
-Catalogo centrale per modelli di intelligenza artificiale ultraleggeri e offline, riutilizzabili nelle app di App Factory.
+Repository centrale per **modelli IA locali ultraleggeri**, mantenuto separato dalle app consumer. Il repository ha un limite di **meno di 10.000.000 byte per modello + asset necessari all'inferenza**. Il runtime e il delta APK sono misurati separatamente.
 
-**Ambito:** un pacchetto modello ammissibile deve richiedere **meno di 10.000.000 byte**, contando pesi, tokenizer, etichette e ogni asset necessario all'inferenza; runtime e impatto APK sono contabilizzati separatamente. La soglia non dimostra da sola la compatibilità Android, iOS o Flutter.
+## Stato attuale
 
-**Policy:** nessun modello si considera certificato senza artefatto identificato, licenza e test riproducibili. Modelli di terze parti non vengono caricati automaticamente nel repository. Dati personali non vanno inviati a servizi esterni dai benchmark.
+- 12 famiglie candidate in E0 + un modello TensorFlow Lite Micro Speech con sorgente GitHub pinned in E1.
+- Nessun modello ancora certificato E3, testato su dispositivo (E4) o integrato nelle app (E5).
+- Il codice implementa un **verificatore/installatore locale per pacchetti**; non un motore di inferenza.
+- Un controllo CI scarica soltanto i due piccoli asset TensorFlow ufficiali da un commit immutabile e ne verifica SHA Git e SHA-256. Non pubblica i binari.
+- Nessuna API IA a pagamento, nessun invio di dati utente, nessuna modifica alle app.
 
-**Baseline App Factory:** [App-Factory-Core](https://github.com/riccardopinato/App-Factory-Core), commit `44bdca48b0c27ee4692780ff666102dac2221b2b` (Master v27, Golden Index v31). Seguire sempre `CURRENT.yaml` nei lavori successivi.
+## Esplora la libreria
 
-Questo README inizializza il repository; catalogo, manifest, controlli e roadmap sono sviluppati in branch e revisionati tramite pull request.
+- [Registro modelli](registry/MODELS.json)
+- [Compatibilità con le app](registry/APP_COMPATIBILITY.json)
+- [Roadmap reale](docs/ROADMAP.md)
+- [Certificazione E0–E5](docs/CERTIFICATION.md)
+- [Provenienza e limiti](docs/PROVENANCE.md)
+- [Contratto integrazione e download](docs/INTEGRATION.md)
+
+## Comandi di verifica
+
+```bash
+python3 scripts/validate_registry.py
+python3 -m unittest discover -s tests -v
+python3 -m scripts.fetch_source_pack --model-id TAI-013 --output-dir build/source-tai013
+python3 scripts/pack_store.py verify --manifest build/source-tai013/pack.json --source-dir build/source-tai013
+```
+
+L'ultimo comando di download è facoltativo e usa Internet soltanto per recuperare asset **già individuati nel registro e bloccati a un commit**. Il controllo standard del catalogo e i test sintetici non richiedono rete. Non incorporare i pesi in app commerciali senza esame della licenza del modello, dei dati di addestramento e delle dipendenze.
+
+**App Factory baseline:** [App-Factory-Core@44bdca48](https://github.com/riccardopinato/App-Factory-Core/commit/44bdca48b0c27ee4692780ff666102dac2221b2b) (Master v27, Golden Index v31). Le regole correnti si risolvono sempre da `CURRENT.yaml` nei nuovi incarichi.
