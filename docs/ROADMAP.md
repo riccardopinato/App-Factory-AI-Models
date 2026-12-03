@@ -29,3 +29,5 @@
 - [ ] TFLM person detector (TAI-033) source-verified 300,568 B — HOLD: standard Linux tflite-runtime 2.14.0 cannot import model (per-channel quantization dimension); native TFLM MicroInterpreter proof and mobile release size needed. No E2/E3 inference promotion.
 
 - [ ] Fast Track IA 4.3 incremental: new impact-gated CI preserves prior verified model evidence; only altered model inputs or dependent code run model jobs. Source verified and synthetic Linux TFLite graph executed for TAI-034 YAMNet 4,126,810 B, TAI-035 BlazeFace 229,746 B and TAI-036 MobileNetV3 image embedder 4,117,670 B. E2 ONLY; licenses, representative accuracy and Android runtime still pending.
+
+- [x] Fast Track IA 4.3 Google Coral MobileNetV2 INT8: 3,605,643 B model+labels, SHA-256 per asset, source revision 5020de9386ff370dcc1f63291a2d0f98eeb98adb, real labeled `cat.bmp` predicted top-1 class 286 in Linux CPU, E2 until pinned CI and E3 scoped admission.

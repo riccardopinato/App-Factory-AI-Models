@@ -22,4 +22,4 @@ Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 
 
 **Factory baseline**: App-Factory-Core `44bdca48b0c27ee4692780ff666102dac2221b2b`.
 
-**MobileNetV2 INT8 (TAI-008)**: variante originale Google Coral da 3,605,643 byte con etichette; test con immagine reale e licensing ancora in verifica. [Lotto](docs/FASTTRACK43_MOBILENETV2.md).
+**MobileNetV2 INT8 (TAI-008)**: variante originale Google Coral da 3,605,643 byte con etichette e inferenza reale sul campione Google Coral, E2; qualità generalizzata e licenza dei pesi ancora da verificare. [Lotto](docs/FASTTRACK43_MOBILENETV2.md).

@@ -13,6 +13,7 @@ import urllib.request
 from pathlib import Path
 from scripts.fetch_source_pack import verify_git_blob
 from scripts.pack_store import read_manifest, verify_files
+from scripts.validate_registry import ROOT
 
 SOURCE_COMMIT = "5020de9386ff370dcc1f63291a2d0f98eeb98adb"
 FIXTURE_PATH = "test_data/cat.bmp"
@@ -38,6 +39,13 @@ def main():
     root=Path(args.source_dir)
     manifest=read_manifest(root/"pack.json")
     verify_files(manifest,root)
+    digest = hashlib.sha256()
+    for asset in manifest["assets"]:
+        digest.update(asset["path"].encode("utf-8") + b"\x00" + str(asset["bytes"]).encode("ascii") + b"\x00" + bytes.fromhex(asset["sha256"]))
+    full_pack_sha = digest.hexdigest()
+    entry = next(m for m in json.loads((ROOT/"registry/MODELS.json").read_text())["models"] if m["id"]=="TAI-008")
+    if entry.get("pack_sha256") and entry["pack_sha256"] != full_pack_sha:
+        raise ValueError("multi-asset model and label pack checksum mismatch")
     model=root/"assets/mobilenet_v2_1.0_224_quant.tflite"
     labels=root/"assets/imagenet_labels.txt"
     data=model.read_bytes()
@@ -49,7 +57,7 @@ def main():
         raise ValueError("unexpected Imagenet label file")
     print(json.dumps({"stage":"source_verified" if args.model_sha256 else "source_discovery",
                       "model_bytes":len(data),"label_bytes":labels.stat().st_size,
-                      "model_sha256":sha,"labels_sha256":hashlib.sha256(labels.read_bytes()).hexdigest()}),flush=True)
+                      "model_sha256":sha,"labels_sha256":hashlib.sha256(labels.read_bytes()).hexdigest(),"pack_sha256":full_pack_sha}),flush=True)
     from PIL import Image,ImageOps
     import numpy as np
     from tflite_runtime.interpreter import Interpreter
@@ -76,7 +84,7 @@ def main():
     if EXPECTED_CAT_CLASS not in top3:
         raise ValueError(f"official cat fixture expected class 286 in top3, got {top3}")
     result={"result":"PINNED_MOBILENETV2_REAL_CAT_CLASSIFICATION_PASS" if args.model_sha256 else "SOURCE_PINNED_MOBILENETV2_CAT_DISCOVERY",
-            "source_commit":SOURCE_COMMIT,"model_bytes":len(data),"model_sha256":sha,
+            "source_commit":SOURCE_COMMIT,"model_bytes":len(data),"model_sha256":sha,"pack_sha256":full_pack_sha,
             "fixture_sha256":hashlib.sha256(get_fixture()).hexdigest(),
             "top3_indexes":top3,"expected_class":EXPECTED_CAT_CLASS,
             "input_shape":[1,224,224,3],"output_classes":int(outarr.size),

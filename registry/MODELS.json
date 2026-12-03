@@ -258,15 +258,15 @@
       "source_url": "https://github.com/google-coral/edgetpu",
       "license": "Apache-2.0 (repository); model redistribution terms require separate review",
       "license_status": "source_repo_apache_2_model_weights_review_required",
-      "evidence_level": "E1",
-      "size_note": "Exact Google Coral Git blobs: quantized MobileNetV2 3,577,952 B + required 1001-class labels 27,691 B = 3,605,643 B. SHA-256 and actual class test pending",
+      "evidence_level": "E2",
+      "size_note": "3,577,952B quantized model + 27,691B Imagenet labels = 3,605,643B complete, actual SHA256 and real pinned cat.bmp inference verified; model output top3 [286,282,283].",
       "app_candidates": [
         "Art Drift",
         "FrameLab"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 3605643,
+      "pack_sha256": "427a62609ed326cf88c224afb6ae72fbd32edf834686240f581f07e7a6f996cf",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
@@ -278,12 +278,14 @@
         {
           "path": "test_data/mobilenet_v2_1.0_224_quant.tflite",
           "bytes": 3577952,
-          "git_blob_sha": "5ef23e35d8242c62a7799887dce9ecdc9b4bd254"
+          "git_blob_sha": "5ef23e35d8242c62a7799887dce9ecdc9b4bd254",
+          "sha256": "51e8256b05665529f8836fe6e8eeed41b2fc75a900d8eebda338d70a6726f8da"
         },
         {
           "path": "test_data/imagenet_labels.txt",
           "bytes": 27691,
-          "git_blob_sha": "a99870825a4988b9cc346bdbaa4efa39df3e8e47"
+          "git_blob_sha": "a99870825a4988b9cc346bdbaa4efa39df3e8e47",
+          "sha256": "50f42753c6c6a76d4257b5f72cb506e6b8f7266cf8819edf7d3812cf549c4d41"
         }
       ],
       "source_total_bytes": 3605643,
@@ -294,7 +296,13 @@
           "bytes": 523914,
           "git_blob_sha": "dd884c03a0fdfc254e8c47a965e6bcca867f1f75"
         }
-      ]
+      ],
+      "pack_digest_format": "sha256(join asset local path UTF8 + NUL + decimal size UTF8 + NUL + raw per-asset SHA256 in source manifest order)",
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47088157123",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47088157123",
+      "upstream_test_path": "scripts/mobilenetv2_quant_probe.py",
+      "test_scope": "Google Coral pinned cat.bmp test: MobileNetV2 INT8 224x224 RGB, 1001 Imagenet classes, expected class 286 appears top3 [286,282,283] with Linux CPU TFLite 2.14.0; general accuracy/mobile not validated"
     },
     {
       "id": "TAI-009",

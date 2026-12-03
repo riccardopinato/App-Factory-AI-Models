@@ -258,4 +258,4 @@ jobs:
       - name: Fetch complete original pinned quant MobileNetV2 and Imagenet labels
         run: python3 -m scripts.fetch_source_pack --model-id TAI-008 --output-dir build/mobilenetv2
       - name: Perform real classification on source pinned Google Coral cat BMP
-        run: python3 -m scripts.mobilenetv2_quant_probe --source-dir build/mobilenetv2 --observe-unpinned
+        run: python3 -m scripts.mobilenetv2_quant_probe --source-dir build/mobilenetv2 --model-sha256 51e8256b05665529f8836fe6e8eeed41b2fc75a900d8eebda338d70a6726f8da

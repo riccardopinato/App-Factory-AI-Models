@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 36 voci.** E0: 23 · E1: 2 · E2: 9 · E3+: 2.
+**Totale: 36 voci.** E0: 23 · E1: 1 · E2: 10 · E3+: 2.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -13,7 +13,7 @@
 | TAI-005 | [MediaPipe Face Detection](https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector) | vision-face | E0 | candidate | Android Omni Cleaner, FrameLab |
 | TAI-006 | [microWakeWord](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E0 | candidate | Notes-Ecosistema |
 | TAI-007 | [YAMNet INT8](https://www.tensorflow.org/hub/tutorials/yamnet) | audio-classification | E0 | candidate | Notes-Ecosistema |
-| TAI-008 | [MobileNetV2 INT8](https://github.com/google-coral/edgetpu) | vision-classification | E1 | candidate | Art Drift, FrameLab |
+| TAI-008 | [MobileNetV2 INT8](https://github.com/google-coral/edgetpu) | vision-classification | E2 | candidate | Art Drift, FrameLab |
 | TAI-009 | [PP-OCRv4 mobile detection + recognition](https://github.com/PaddlePaddle/PaddleOCR) | ocr | E0 | candidate | Notes-Ecosistema, PDF Pocket Tools |
 | TAI-010 | [YOLO11n INT8](https://docs.ultralytics.com/models/yolo11/) | vision-object-detection | E0 | candidate | Android Omni Cleaner, FrameLab |
 | TAI-011 | [TinyStories 1M/3M quantized](https://huggingface.co/roneneldan/TinyStories-1M) | text-generation-experimental | E0 | candidate | Laboratory |
