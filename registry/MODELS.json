@@ -1488,7 +1488,7 @@
       "license": "unknown",
       "license_status": "unreviewed",
       "evidence_level": "E0",
-      "size_note": "P1; C noise reduction neural DSP; model weights+preprocessor complete pack unknown; no measured mobile speed.",
+      "size_note": "Wave 2: official Xiph source commit and model_version SHA256 pinned, but original compressed transport archive is >50MB (CI bounded read); not an eligible model-pack measurement. No unpacked compact weights, inference, E1 or commercial rights verified.",
       "app_candidates": [
         "Notes-Ecosistema",
         "FrameLab"
@@ -1498,10 +1498,17 @@
       "inference_tested": false,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "created_at": "2026-12-03",
       "origin": "User proposal 2026-12-03: eight sub-10MB AI categories; unverified model family",
-      "kind": "unverified_user_proposal"
+      "kind": "unverified_user_proposal",
+      "source_repo": "xiph/rnnoise",
+      "source_commit": "70f1d256acd4b34a572f999a05c87bf00b67730d",
+      "rnnoise_official_archive_url": "https://media.xiph.org/rnnoise/models/rnnoise_data-0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37.tar.gz",
+      "rnnoise_official_archive_expected_sha256": "0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37",
+      "source_rights_note": "Xiph source COPYING BSD-family notice; original model weights archive redistribution status not independently approved for monetized apps. HOLD.",
+      "upstream_test_path": "scripts/rnnoise_source_discovery.py",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47117357168"
     },
     {
       "id": "TAI-039",
