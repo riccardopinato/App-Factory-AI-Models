@@ -46,3 +46,7 @@ Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 
 **Fast Track IA 4.8, prima verifica:** [TAI-036 E3 su due immagini originali (sei positivi, una coppia negativa reale)](docs/FASTTRACK48_WAVE1_RESULTS.md); 37 voci, 21 E0 / 1 E1 / 5 E2 / 10 E3, E4/E5 zero. [PR e CI](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47112387734). OCR detector TAI-027 raggiunge E3 solo su una immagine publisher/bianco; audio e TinyStories rimangono in HOLD.
 
 **PP-OCRv4 detector TAI-027:** [prova DB su immagine demo originale, 32 contorni candidati vs 0 blank](models/TAI-027.md); SHA256 pack completo, source e sample fissati, CI [PASS](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47113203270). Senza annotazioni ground truth dei contorni, accuratezza o OCR integrato, diritti e Android.
+
+## Fast Track IA 5.0 — Functional Parallel Certification
+
+52 modelli mantenuti nel registro unico, assegnati automaticamente a sei famiglie (vision, audio, text, OCR, generative, sensor). [Mappa delle corsie, criteri e stato](docs/FASTTRACK50_FUNCTIONAL_PARALLEL_CERTIFICATION.md) · [Matrice machine-readable dei 52 candidati](reports/FASTTRACK50_FUNCTIONAL_LANES.json). Job CI indipendenti, audit centralizzato e nessuna promozione senza evidenze.
