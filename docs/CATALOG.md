@@ -4,9 +4,9 @@
 
 **Totale: 37 voci.** E0: 21 · E1: 1 · E2: 6 · E3+: 9.
 
-| ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
+| ID | Modello o famiglia | Categoria | Evidenza | Stato | App hold |
 |---|---|---|---|---|---|
-| TAI-001 | [fastText LID-176 compressed](https://fasttext.cc/docs/en/language-identification.html) | text-language | E3 | candidate | Notes-Ecosistema, World Days, Cooking Anime |
+| TAI-001 | [fastText LID-176 compressed](https://fasttext.cc/docs/en/language-identification.html) | text-language | E3 | hold | Notes-Ecosistema, World Days, Cooking Anime |
 | TAI-002 | [Silero VAD ONNX](https://github.com/snakers4/silero-vad) | audio-vad | E3 | candidate | Notes-Ecosistema, Anna's Diary |
 | TAI-003 | [MobileNetV3 Small INT8](https://ai.google.dev/edge/litert) | vision-classification | E0 | candidate | Android Omni Cleaner, FrameLab |
 | TAI-004 | [Model2Vec potion-base-2M](https://huggingface.co/minishlab/potion-base-2M) | text-embedding | E3 | candidate | Notes-Ecosistema |
