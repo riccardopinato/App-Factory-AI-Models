@@ -29,6 +29,7 @@ jobs:
       run_fasttrack48_paddle_det_real: ${{ steps.diff.outputs.run_fasttrack48_paddle_det_real }}
       run_wave2_selfie_segmentation: ${{ steps.diff.outputs.run_wave2_selfie_segmentation }}
       run_wave2_movenet_discovery: ${{ steps.diff.outputs.run_wave2_movenet_discovery }}
+      run_wave2_rnnoise_source: ${{ steps.diff.outputs.run_wave2_rnnoise_source }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -395,3 +396,14 @@ jobs:
       - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0
       - name: Attempt official hosted checkpoint, measure SHA256 and invoke blank tensor
         run: python3 -m scripts.movenet_source_probe
+
+  wave2-rnnoise-source:
+    name: TAI-038 original RNNoise archive SHA256 and model files
+    needs: impact
+    if: needs.impact.outputs.run_wave2_rnnoise_source == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch and authenticate publisher archive against official model_version
+        run: python3 -m scripts.rnnoise_source_discovery
