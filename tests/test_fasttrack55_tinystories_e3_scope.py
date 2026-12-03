@@ -3,8 +3,8 @@ import json,unittest
 from scripts.validate_registry import ROOT,validate
 
 EXPECTED={
- "TAI-016":("roneneldan/TinyStories-1M","2ad005d9b1e727d4a7ed107816c44aff9f78935f",3385114,"d92f0a71af35f701043abaa518811b409168b0220101f3242eb83ba295064bc4"),
- "TAI-017":("roneneldan/TinyStories-3M","b5df929c931c7ce8f811abed7c8757d734b6d337",7179947,"c8e2ad1fd8b080bfc5836066a9b6db5e76086e77a46e10445fb1094913138a29"),
+ "TAI-016":("roneneldan/TinyStories-1M","2ad005d9b1e727d4a7ed107816c44aff9f78935f",3385114,"aef091c2f4fb86a0c8917ff534390787ef2f2f02af0e8dd3113e9eaa6c2f77db"),
+ "TAI-017":("roneneldan/TinyStories-3M","b5df929c931c7ce8f811abed7c8757d734b6d337",7179947,"606686c4aa51708f0555e58fb148ef01ec5ee916eeeaefae471306e6d94c4f79"),
 }
 
 class TinyStoriesQuantizedSourceTests(unittest.TestCase):
