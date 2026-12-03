@@ -1285,8 +1285,8 @@
       "source_artifact_url": "https://storage.googleapis.com/mediapipe-models/image_embedder/mobilenet_v3_small/float32/1/mobilenet_v3_small.tflite",
       "license": "unknown",
       "license_status": "review_required",
-      "evidence_level": "E2",
-      "size_note": "Publisher-hosted official file verified 4117670 bytes, SHA-256 pinned; Linux synthetic graph invoked. NO functional quality, rights clearance or Android evidence.",
+      "evidence_level": "E3",
+      "size_note": "Exact official 4,117,670-byte Google MediaPipe MobileNetV3-Small float32 1024-D image embedder SHA-256 verified; fixed two-original-photo + six transformed-image cosine similarities E3 on Linux CPU MediaPipe Tasks v0.10.21. Not broad retrieval, Android or rights clearance.",
       "app_candidates": [
         "Art Drift",
         "FrameLab"
@@ -1312,10 +1312,17 @@
       ],
       "source_total_bytes": 4117670,
       "source_bytes_verified": true,
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47087336396",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47087336396",
-      "upstream_test_path": "scripts/official_tflite_probe.py",
-      "test_scope": "Linux CPU TFLite 2.14.0 synthetic tensor probe only: [1,224,224,3] float32 image input -> 1024D output; no image similarity quality tested"
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47112387734",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47112387734",
+      "upstream_test_path": "scripts/mobilenetv3_real_image_probe.py",
+      "test_scope": "Real original Google publisher portrait (SHA256 a6f11efaa834706db23f275b6115058fa87fc7f14362681e6abe14e82749de3e) and woman_hands (SHA256 70cbeb38e198c9862202e0979c21a99b40ca980d3e7b250176c85b1636a40f12), six transformed positives (resize/brightness/crop), one distinct-real-photo negative pair, generated white negative. Cosine positive 0.833697–0.998784 vs distinct real photos 0.070793; strict margin +0.02. Original SHA256 model+fixtures with MediaPipe Tasks ImageEmbedder CPU 0.10.21.",
+      "certification_scope": "E3 only: on two official, SHA256-pinned real Google images, three deterministic transformed variants of each produce cosine similarity higher than independent different photo by >0.02, yielding 6/6 positive ranking checks; blank negative checked. Linux MediaPipe Tasks ImageEmbedder v0.10.21.",
+      "certification_limits": "Fixed tiny sample (two unrelated photographs; just one independent real-photo negative pair), no general top-K retrieval/nearest-neighbor performance, artwork similarity, semantic identity, complex crops, open-set threshold calibration, real phone, latency/battery, native Android/iOS, model/photo redistribution rights or consumer-app integration. Float32 image embedder is not the INT8 classifier family TAI-003.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47112387734",
+        "source_pr_head_sha": "7bce790e6cdf18ca9fe7cddd15c1201ce0c2b44b",
+        "method": "SHA256-pinned exact Google MediaPipe model and two original official real photos; direct 1024-dimensional MediaPipe Tasks CPU image embeddings for six transformations, unrelated real negative image and white blank control. Source HEAD exact job PASS; first admission subject to final PR CI."
+      }
     },
     {
       "id": "TAI-037",
