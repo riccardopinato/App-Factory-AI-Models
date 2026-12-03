@@ -16,12 +16,17 @@ SOURCES={
  "banknote":"https://archive.ics.uci.edu/static/public/267/banknote+authentication.zip",
  "wine":"https://archive.ics.uci.edu/static/public/186/wine+quality.zip",
 }
+SOURCE_SHA256={"banknote":"1e2acd9a2085fadf3d8145c12d3d22af853320d52294a6590c2eaf75fdc05227",
+ "wine":"3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4"}
+
 def download(label):
  url=SOURCES[label]
  with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"AppFactory-FastTrack56/1.0"}),timeout=90) as r:
   data=r.read(3_000_001)
  if not data or len(data)>3_000_000:raise ValueError("publisher dataset absent or exceeds cap")
- return data,hashlib.sha256(data).hexdigest()
+ digest=hashlib.sha256(data).hexdigest()
+ if digest!=SOURCE_SHA256[label]:raise ValueError("official publisher dataset source SHA changed")
+ return data,digest
 
 def members(data):
  z=zipfile.ZipFile(io.BytesIO(data))
