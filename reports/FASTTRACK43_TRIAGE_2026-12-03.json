@@ -17,9 +17,9 @@
     },
     {
       "id": "TAI-002",
-      "current_evidence_level": "E1",
-      "intake_status": "PINNED_GITHUB_SOURCE_CANDIDATE",
-      "reason": "Already selected for this research batch or previously tested",
+      "current_evidence_level": "E2",
+      "intake_status": "SHA256_AND_LINUX_INFERENCE_VERIFIED",
+      "reason": "2.2 MB ONNX, Git commit pinned, upstream source/sample and speech-vs-silence inference CI PASS; mobile and representative task quality pending",
       "certified_for_apps": false
     },
     {
@@ -31,9 +31,9 @@
     },
     {
       "id": "TAI-004",
-      "current_evidence_level": "E0",
-      "intake_status": "CHECKPOINT_INTEGRITY_PILOT",
-      "reason": "Already selected for this research batch or previously tested",
+      "current_evidence_level": "E2",
+      "intake_status": "FULL_PACK_SHA256_AND_LINUX_INFERENCE_VERIFIED",
+      "reason": "8.46 MB 7-file model pack, full pinned revision and static embeddings CI PASS; Italian semantics and mobile not verified",
       "certified_for_apps": false
     },
     {

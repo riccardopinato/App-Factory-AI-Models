@@ -78,7 +78,7 @@ jobs:
         run: python3 -m scripts.fetch_source_pack --model-id TAI-002 --output-dir build/silero
       - name: Execute actual voice versus silence inference using upstream test audio
         run: |
-          python3 scripts/silero_vad_probe.py --model build/silero/assets/silero_vad.onnx --observe-unpinned
+          python3 scripts/silero_vad_probe.py --model build/silero/assets/silero_vad.onnx --expected-sha256 f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31
 
   fasttrack43-model2vec:
     runs-on: ubuntu-latest
@@ -91,4 +91,4 @@ jobs:
       - name: Install static embeddings runtime for test only
         run: python3 -m pip install --user model2vec==0.8.2 huggingface_hub==0.36.0
       - name: Fetch pinned complete model pack, measure and execute semantic similarity
-        run: python3 -m scripts.model2vec_probe --observe-unpinned
+        run: python3 -m scripts.model2vec_probe --expected-pack-sha256 117a39060380268a7d75713f6ba07b0c4a3b423359c26a5902d89de873ca25de

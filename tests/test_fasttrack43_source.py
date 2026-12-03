@@ -21,7 +21,7 @@ class IntakeTests(unittest.TestCase):
         model = next(m for m in db["models"] if m["id"] == "TAI-002")
         self.assertEqual(model["source_commit"], COMMIT)
         self.assertEqual(model["source_total_bytes"], 2204103)
-        self.assertEqual(model["evidence_level"], "E1")
+        self.assertIn(model["evidence_level"], {"E2", "E3", "E4", "E5"})
 
     def test_git_blob_correct_on_synthetic(self):
         import hashlib

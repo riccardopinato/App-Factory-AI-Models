@@ -40,6 +40,7 @@ def validate(data):
             errors.append(f"{mid}: verified pack requires SHA-256")
         if lvl in {"E1", "E2", "E3", "E4", "E5"}:
             publisher_pinned = item.get("source_type") == "publisher_sha256"
+            hf_revision_pinned = item.get("source_type") == "hf_revision_sha"
             if publisher_pinned:
                 if not str(item.get("source_artifact_url", "")).startswith("https://"):
                     errors.append(f"{mid}: invalid publisher URL")
@@ -52,13 +53,15 @@ def validate(data):
                 errors.append(f"{mid}: E1+ requires source assets")
             else:
                 for a in assets:
-                    if publisher_pinned:
+                    if publisher_pinned or hf_revision_pinned:
                         if not re.fullmatch(r"[a-f0-9]{64}", str(a.get("sha256", ""))):
                             errors.append(f"{mid}: publisher source asset missing SHA-256")
                     elif not re.fullmatch(r"[a-f0-9]{40}", str(a.get("git_blob_sha", ""))):
                         errors.append(f"{mid}: Git source asset missing blob SHA")
                     if type(a.get("bytes")) is not int or a["bytes"] < 1:
                         errors.append(f"{mid}: invalid source asset length")
+        if item.get("source_type") == "hf_revision_sha" and not re.fullmatch(r"[a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+", str(item.get("source_repo", ""))):
+            errors.append(f"{mid}: invalid pinned Hugging Face repository")
         if item.get("source_bytes_verified"):
             assets = item.get("source_assets") or []
             if not assets or not all(re.fullmatch(r"[a-f0-9]{64}", str(a.get("sha256", ""))) for a in assets):
