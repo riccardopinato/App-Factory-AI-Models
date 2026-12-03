@@ -23,6 +23,7 @@ JOBS = {
     "fasttrack43-yamnet-official": {"TAI-034"},
     "fasttrack43-blazeface-official": {"TAI-035"},
     "fasttrack43-mobilenetv3-embedder-official": {"TAI-036"},
+    "fasttrack43-mobilenetv2-quant": {"TAI-008"},
 }
 CODE_DEPENDENCIES = {
     "pinned-source-check": {"scripts/fetch_source_pack.py"},
@@ -35,6 +36,7 @@ CODE_DEPENDENCIES = {
     "fasttrack43-yamnet-official": {"scripts/official_tflite_probe.py"},
     "fasttrack43-blazeface-official": {"scripts/official_tflite_probe.py"},
     "fasttrack43-mobilenetv3-embedder-official": {"scripts/official_tflite_probe.py"},
+    "fasttrack43-mobilenetv2-quant": {"scripts/mobilenetv2_quant_probe.py"},
 }
 GLOBAL_SOURCE_DEPENDENCIES = {"scripts/pack_store.py", "scripts/fetch_source_pack.py"}
 CRITICAL_MODEL_FIELDS = {

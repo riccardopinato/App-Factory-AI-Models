@@ -4,7 +4,7 @@ Catalogo permanente per modelli ultraleggeri: **meno di 10.000.000 byte** per pe
 
 ## Catalogo al 3 dicembre 2026
 
-**36 voci preservate**: 24 E0, 1 E1 HOLD (TFLM Person Detection su runtime Linux standard), **9 E2** (sorgente/pacchetti e test circoscritti), **2 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
+**36 voci preservate**: 23 E0, 2 E1 (uno HOLD) (TFLM Person Detection su runtime Linux standard), **9 E2** (sorgente/pacchetti e test circoscritti), **2 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
 
 - [Catalogo navigabile](docs/CATALOG.md) e [registro canonico con SHA-256](registry/MODELS.json).
 - [Fast Track IA 4.3 — verifica incrementale e nuovi modelli Google](docs/FASTTRACK43_INCREMENTAL.md).
@@ -21,3 +21,5 @@ YAMNet ufficiale da 4,13 MB (I/O float32), BlazeFace FP16 da 230 KB e MobileNetV
 Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 MB a un APK *debug* senza pesi. Serve un adapter CPU-only più piccolo, il delta ARM64 release, diritti su tutti i componenti e test fisici prima di riutilizzare i modelli in app.
 
 **Factory baseline**: App-Factory-Core `44bdca48b0c27ee4692780ff666102dac2221b2b`.
+
+**MobileNetV2 INT8 (TAI-008)**: variante originale Google Coral da 3,605,643 byte con etichette; test con immagine reale e licensing ancora in verifica. [Lotto](docs/FASTTRACK43_MOBILENETV2.md).

@@ -255,11 +255,11 @@
       "id": "TAI-008",
       "name": "MobileNetV2 INT8",
       "category": "vision-classification",
-      "source_url": "https://ai.google.dev/edge/litert",
-      "license": "unknown",
-      "license_status": "unreviewed",
-      "evidence_level": "E0",
-      "size_note": "select exact checkpoint and label vocabulary",
+      "source_url": "https://github.com/google-coral/edgetpu",
+      "license": "Apache-2.0 (repository); model redistribution terms require separate review",
+      "license_status": "source_repo_apache_2_model_weights_review_required",
+      "evidence_level": "E1",
+      "size_note": "Exact Google Coral Git blobs: quantized MobileNetV2 3,577,952 B + required 1001-class labels 27,691 B = 3,605,643 B. SHA-256 and actual class test pending",
       "app_candidates": [
         "Art Drift",
         "FrameLab"
@@ -271,7 +271,30 @@
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "origin": "user-proposed initial TinyAI selection",
-      "created_at": "2026-12-03"
+      "created_at": "2026-12-03",
+      "source_repo": "google-coral/edgetpu",
+      "source_commit": "5020de9386ff370dcc1f63291a2d0f98eeb98adb",
+      "source_assets": [
+        {
+          "path": "test_data/mobilenet_v2_1.0_224_quant.tflite",
+          "bytes": 3577952,
+          "git_blob_sha": "5ef23e35d8242c62a7799887dce9ecdc9b4bd254"
+        },
+        {
+          "path": "test_data/imagenet_labels.txt",
+          "bytes": 27691,
+          "git_blob_sha": "a99870825a4988b9cc346bdbaa4efa39df3e8e47"
+        }
+      ],
+      "source_total_bytes": 3605643,
+      "source_rights_note": "Apache-2.0 repository LICENSE is present; model training weights/Imagenet label redistribution and third-party rights require review before product APK.",
+      "test_fixture_refs": [
+        {
+          "path": "test_data/cat.bmp",
+          "bytes": 523914,
+          "git_blob_sha": "dd884c03a0d4bf9195cb8b56e7fb341e5935ad8ce"
+        }
+      ]
     },
     {
       "id": "TAI-009",
