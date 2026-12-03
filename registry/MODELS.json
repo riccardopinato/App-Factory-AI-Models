@@ -1104,8 +1104,23 @@
         "sliding_window_size": 5,
         "tensor_arena_size_bytes": 26080,
         "upstream_audio_process": "mono 16000Hz, micro_speech preprocessor 40 spectrogram features, 30ms windows/10ms stride, streaming model consumes 3 features per invocation (from upstream microWakeWord README)",
-        "e3_gate_status": "HOLD_REAL_WAVEFORM_AND_EXACT_FRONTEND_NOT_EXECUTED",
+        "e3_gate_status": "HOLD_REAL_WAVEFORM_PROBED_BUT_ORIGINAL_FRONTEND_AND_KEYWORD_POSITIVES_NOT_EXECUTED",
         "note": "These are source manifest/config audit facts, not recorded real audio inference or wake detection quality."
+      },
+      "audio_diagnostic_batch04": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47130047457",
+        "method": "Original publisher SHA256-locked wake .tflite; real 16kHz mono yes/no/silence WAVs from exact TensorFlow Lite Micro source 4952ab5...; SciPy STFT log-band proxy, not original micro_speech Signal Library frontend; interpreter invoked repeatedly.",
+        "tested_original_wav_types": [
+          "yes",
+          "no",
+          "silence"
+        ],
+        "observations_per_wav": 32,
+        "exact_frontend": false,
+        "real_positive_wake_phrase": false,
+        "stream_state_equivalence_verified": false,
+        "result": "E2_HOLD_NOT_AUDIO_DETECTION_CERTIFIED",
+        "android_tested": false
       }
     },
     {
@@ -1168,8 +1183,23 @@
         "sliding_window_size": 5,
         "tensor_arena_size_bytes": 16772,
         "upstream_audio_process": "mono 16000Hz, micro_speech preprocessor 40 spectrogram features, 30ms windows/10ms stride, streaming model consumes 3 features per invocation (from upstream microWakeWord README)",
-        "e3_gate_status": "HOLD_REAL_WAVEFORM_AND_EXACT_FRONTEND_NOT_EXECUTED",
+        "e3_gate_status": "HOLD_REAL_WAVEFORM_PROBED_BUT_ORIGINAL_FRONTEND_AND_KEYWORD_POSITIVES_NOT_EXECUTED",
         "note": "These are source manifest/config audit facts, not recorded real audio inference or wake detection quality."
+      },
+      "audio_diagnostic_batch04": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47130047457",
+        "method": "Original publisher SHA256-locked wake .tflite; real 16kHz mono yes/no/silence WAVs from exact TensorFlow Lite Micro source 4952ab5...; SciPy STFT log-band proxy, not original micro_speech Signal Library frontend; interpreter invoked repeatedly.",
+        "tested_original_wav_types": [
+          "yes",
+          "no",
+          "silence"
+        ],
+        "observations_per_wav": 32,
+        "exact_frontend": false,
+        "real_positive_wake_phrase": false,
+        "stream_state_equivalence_verified": false,
+        "result": "E2_HOLD_NOT_AUDIO_DETECTION_CERTIFIED",
+        "android_tested": false
       }
     },
     {
@@ -1232,8 +1262,23 @@
         "sliding_window_size": 5,
         "tensor_arena_size_bytes": 22860,
         "upstream_audio_process": "mono 16000Hz, micro_speech preprocessor 40 spectrogram features, 30ms windows/10ms stride, streaming model consumes 3 features per invocation (from upstream microWakeWord README)",
-        "e3_gate_status": "HOLD_REAL_WAVEFORM_AND_EXACT_FRONTEND_NOT_EXECUTED",
+        "e3_gate_status": "HOLD_REAL_WAVEFORM_PROBED_BUT_ORIGINAL_FRONTEND_AND_KEYWORD_POSITIVES_NOT_EXECUTED",
         "note": "These are source manifest/config audit facts, not recorded real audio inference or wake detection quality."
+      },
+      "audio_diagnostic_batch04": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47130047457",
+        "method": "Original publisher SHA256-locked wake .tflite; real 16kHz mono yes/no/silence WAVs from exact TensorFlow Lite Micro source 4952ab5...; SciPy STFT log-band proxy, not original micro_speech Signal Library frontend; interpreter invoked repeatedly.",
+        "tested_original_wav_types": [
+          "yes",
+          "no",
+          "silence"
+        ],
+        "observations_per_wav": 32,
+        "exact_frontend": false,
+        "real_positive_wake_phrase": false,
+        "stream_state_equivalence_verified": false,
+        "result": "E2_HOLD_NOT_AUDIO_DETECTION_CERTIFIED",
+        "android_tested": false
       }
     },
     {
@@ -1296,8 +1341,23 @@
         "sliding_window_size": 5,
         "tensor_arena_size_bytes": 23628,
         "upstream_audio_process": "mono 16000Hz, micro_speech preprocessor 40 spectrogram features, 30ms windows/10ms stride, streaming model consumes 3 features per invocation (from upstream microWakeWord README)",
-        "e3_gate_status": "HOLD_REAL_WAVEFORM_AND_EXACT_FRONTEND_NOT_EXECUTED",
+        "e3_gate_status": "HOLD_REAL_WAVEFORM_PROBED_BUT_ORIGINAL_FRONTEND_AND_KEYWORD_POSITIVES_NOT_EXECUTED",
         "note": "These are source manifest/config audit facts, not recorded real audio inference or wake detection quality."
+      },
+      "audio_diagnostic_batch04": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47130047457",
+        "method": "Original publisher SHA256-locked wake .tflite; real 16kHz mono yes/no/silence WAVs from exact TensorFlow Lite Micro source 4952ab5...; SciPy STFT log-band proxy, not original micro_speech Signal Library frontend; interpreter invoked repeatedly.",
+        "tested_original_wav_types": [
+          "yes",
+          "no",
+          "silence"
+        ],
+        "observations_per_wav": 32,
+        "exact_frontend": false,
+        "real_positive_wake_phrase": false,
+        "stream_state_equivalence_verified": false,
+        "result": "E2_HOLD_NOT_AUDIO_DETECTION_CERTIFIED",
+        "android_tested": false
       }
     },
     {
