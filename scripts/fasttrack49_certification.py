@@ -42,6 +42,24 @@ def next_quality_test(row):
     return "independent_representative_positive_negative_quality_benchmark"
 
 
+WAKE_IDS = ("TAI-029", "TAI-030", "TAI-031", "TAI-032")
+
+
+def wake_functional_verified(row):
+    """No E3 from a proxy spectrogram, source lookup, or first frame alone."""
+    data = row.get("frontend_exact_test") or {}
+    proof = row.get("certification_evidence") or {}
+    return bool(
+        data.get("frontend") == "pymicro-features==2.0.2"
+        and data.get("state_retained") is True
+        and data.get("positive_total") == 3
+        and data.get("positive_pass", 0) >= 2
+        and data.get("negative_total") == 3
+        and data.get("negative_pass") == 3
+        and proof.get("run_url") == data.get("run_url")
+    )
+
+
 def record(row):
     grade = row["evidence_level"]
     size = row.get("pack_verified_bytes")
@@ -72,7 +90,9 @@ def record(row):
         "source_pinned": source_pinned, "pack_under_limit_verified": has_pack,
         "pack_bytes": size if has_pack else None, "linux_inference_observed": inference,
         "android_device_tested": device, "commercial_rights_approved": approved,
-        "consumer_integrated": consumer, "gaps": gaps,
+        "consumer_integrated": consumer,
+        "wake_original_frontend_e3_verified": wake_functional_verified(row) if row["id"] in WAKE_IDS else None,
+        "gaps": gaps,
     }
 
 
@@ -112,6 +132,8 @@ def check_lane(report, lane):
             raise AssertionError(row["id"] + ": source pin missing")
         if grade in ("E3", "E4", "E5") and not (row["pack_under_limit_verified"] and row["linux_inference_observed"]):
             raise AssertionError(row["id"] + ": cannot claim E3 with missing pack/inference")
+        if row["id"] in WAKE_IDS and grade in ("E3", "E4", "E5") and not row["wake_original_frontend_e3_verified"]:
+            raise AssertionError(row["id"] + ": wakeword E3 requires original frontend/state and pinned positive/negative semantic evidence")
         if grade in ("E4", "E5") and not row["android_device_tested"]:
             raise AssertionError(row["id"] + ": cannot claim E4 without real device evidence")
         if grade == "E5" and not row["consumer_integrated"]:

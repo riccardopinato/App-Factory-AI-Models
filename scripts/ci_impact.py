@@ -48,6 +48,10 @@ JOBS = {
     "fasttrack49-wake-vad": {"TAI-030"},
     "fasttrack49-wake-jarvis": {"TAI-031"},
     "fasttrack49-wake-mycroft": {"TAI-032"},
+    "fasttrack49-exact-nabu": {"TAI-029"},
+    "fasttrack49-exact-vad": {"TAI-030"},
+    "fasttrack49-exact-jarvis": {"TAI-031"},
+    "fasttrack49-exact-mycroft": {"TAI-032"},
 }
 CODE_DEPENDENCIES = {
     "pinned-source-check": {"scripts/fetch_source_pack.py"},
@@ -85,6 +89,10 @@ CODE_DEPENDENCIES = {
     "fasttrack49-wake-vad": {"scripts/fasttrack49_wake_real_audio_diagnostic.py"},
     "fasttrack49-wake-jarvis": {"scripts/fasttrack49_wake_real_audio_diagnostic.py"},
     "fasttrack49-wake-mycroft": {"scripts/fasttrack49_wake_real_audio_diagnostic.py"},
+    "fasttrack49-exact-nabu": {"scripts/fasttrack49_wake_original_frontend.py"},
+    "fasttrack49-exact-vad": {"scripts/fasttrack49_wake_original_frontend.py"},
+    "fasttrack49-exact-jarvis": {"scripts/fasttrack49_wake_original_frontend.py"},
+    "fasttrack49-exact-mycroft": {"scripts/fasttrack49_wake_original_frontend.py"},
 }
 GLOBAL_SOURCE_DEPENDENCIES = {"scripts/pack_store.py", "scripts/fetch_source_pack.py"}
 CRITICAL_MODEL_FIELDS = {

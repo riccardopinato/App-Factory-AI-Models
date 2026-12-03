@@ -8,8 +8,8 @@
 |---|---:|---|
 | E0 | 32 | Proposte, famiglie senza checkpoint/pesi verificati, e casi HOLD |
 | E1 | 0 | Sorgente individuata, inferenza non attestata |
-| E2 | 4 | Sorgente/grafo verificati parzialmente, campioni reali insufficienti |
-| E3 | 16 | Inferenza funzionale circoscritta su Linux CPU, NON qualità generale |
+| E2 | 1 | Sorgente/grafo verificati parzialmente, campioni reali insufficienti |
+| E3 | 19 | Inferenza funzionale circoscritta su Linux CPU, NON qualità generale |
 | E4 | 0 | Nessuna prova ARM64 su dispositivo fisico registrata |
 | E5 | 0 | Nessuna integrazione consumer certificata |
 | **Totale** | **52** | **0** record con diritti commerciali approvati per esatto pacchetto |
@@ -76,6 +76,10 @@ Ulteriori tre modelli E3 — Hand Landmarker, BlazeFace e Selfie Segmenter — s
 ## Batch 04 — sei modelli E1/E2 e due promozioni native documentate
 
 [Fast Track 4.9 batch 04 — TFLM native e microWakeWord](FASTTRACK49_E1E2_NATIVE_AUDIO_BATCH04.md): Micro Speech TAI-013 e Person Detection TAI-033 promossi a E3 per i soli test C++ originali Linux con corrispondenza byte-per-byte degli array compilati. Quattro microWakeWord restano E2 e richiedono ancora frontend audio esatto e voci positive. Nuova distribuzione 32 E0 / 0 E1 / 4 E2 / 16 E3.
+
+## Batch 05 — C microfrontend reale e tre E3 wakeword
+
+[Fast Track IA 4.9 — risultati batch 05](FASTTRACK49_WAKE_C_FRONTEND_BATCH05.md): C microfrontend originale, streaming, checkpoint e WAV versionati; Okay Nabu, Hey Jarvis e Hey Mycroft promossi ad **E3 limitato**, con **3/3, 2/3, 3/3** positivi riconosciuti e **3/3 negativi** non attivati ciascuno. VAD **resta E2 HOLD**: falso positivo sul silenzio e mancata attivazione su un parlato reale. Totale attuale: **32 E0 / 0 E1 / 1 E2 / 19 E3**, zero E4/E5.
 
 ## Condizioni per chiudere Fast Track 4.9
 
