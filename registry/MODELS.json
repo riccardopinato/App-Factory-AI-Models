@@ -2469,22 +2469,60 @@
       "category": "vision-style-transfer",
       "source_url": "https://www.tensorflow.org/tutorials/generative/style_transfer",
       "license": "unknown",
-      "license_status": "unreviewed",
-      "evidence_level": "E0",
-      "size_note": "P2; per-style concrete checkpoint required; model family alone does not demonstrate 1.5-4MB or realtime.",
+      "license_status": "technical_linux_only_publisher_weights_redistribution_not_reviewed",
+      "evidence_level": "E3",
+      "size_note": "E3 narrow Linux CPU two original Google TensorFlow Magenta arbitrary style TFLite models. 2-stage 3,113,236B (2,828,838B prediction + 284,398B transfer), pack SHA256 is manifest of pinned component SHA256/bytes, NOT a ZIP/binary concatenation hash; FP32 I/O with internal INT8 kernels, real 2x2 source/style photographs. Not style attractiveness, FPS, ARM64 or commercial rights.",
       "app_candidates": [
         "FrameLab",
         "Art Drift"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 3113236,
+      "pack_sha256": "3967c07defe09a3b1608f0634ea2a5761511e8c8f5a2ada9414ba9f64a03e175",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "User proposal 2026-12-03: eight sub-10MB AI categories; unverified model family",
-      "kind": "unverified_user_proposal"
+      "kind": "unverified_user_proposal",
+      "source_repo": "tensorflow/examples",
+      "source_commit": "7bb89121bc0375c048e8c186d0a0805595c67c3c",
+      "source_artifact_url": "https://storage.googleapis.com/download.tensorflow.org/models/tflite/task_library/style_transfer/ios/",
+      "model_asset_kind": "publisher_original_two_stage_quantized_weight_tflite_float32_IO",
+      "source_assets": [
+        {
+          "path": "magenta_arbitrary-image-stylization-v1-256_int8_prediction_1.tflite",
+          "bytes": 2828838,
+          "sha256": "af6ad4b2e7aeba0675f32636082ab915ced5375229a3f8aff7e714c6213f5ed2"
+        },
+        {
+          "path": "magenta_arbitrary-image-stylization-v1-256_int8_transfer_1.tflite",
+          "bytes": 284398,
+          "sha256": "7a1550643cf034a4d813c0aa276976cd15da4141b4f1ec3631db1d0d9c8e2cd1"
+        }
+      ],
+      "source_total_bytes": 3113236,
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47221301650",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47221301650",
+      "upstream_test_path": "scripts/fasttrack53_052_style_endtoend.py",
+      "test_scope": "Original publisher exact-byte SHA-256 verified two TFLite graphs and 2 independently SHA-pinned Pexels/Google portraits. MediaPipe Google portrait and Pexels person photos used as 2 content × 2 style cases. First model produces style embedding, second renders 384x384 RGB pixels; all 4 outputs nonconstant and transformed with pairwise style-output MAE ~0.455; model tensor count includes internal int8 tensors, but external input/output are float32.",
+      "certification_scope": "E3 strictly Linux CPU genuine original Google Magenta two-stage quantized-weight TFLite arbitrary image style transfer: 3,113,236 total weight bytes, two unique SHA-pinned photographs x two style references, actual predictor/transfer chain yields 4 finite 384x384 noncollapsed and content/style-dependent image outputs.",
+      "certification_limits": "Only 2 original photographs × 2 style inputs, no independent human aesthetic judgments, stylization fidelity/SSIM validation, performance/energy measurements or Android. FLOAT32 I/O despite internal INT8 quantized weights, not a fully I/O INT8 model. No standalone style model in 1.5MB, cannot claim arbitrary styled generation quality, runtime and full APK size, photo/model redistribution license or product readiness. Manifest SHA-256 is generated over filenames, component lengths and component SHA-256, not raw combined asset bytes.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47221301650",
+        "source_pr_head_sha": "b763a0f99e871737aebea3b95365f7ec047b5669",
+        "method": "Publisher source script commit pinned, two original Google Magenta TFLite weights SHA verified, 2 SHA-pinned human photographs; TFLite CPU original 2-stage predictor and transfer with four real-image combinations. Finite, nonconstant and style-dependent pixel output validated.",
+        "source_manifest_sha256": "3967c07defe09a3b1608f0634ea2a5761511e8c8f5a2ada9414ba9f64a03e175",
+        "source_total_bytes": 3113236,
+        "output_conditions": 4,
+        "style_variation_mae": {
+          "portrait": 0.454644,
+          "person": 0.455851
+        },
+        "external_io_type": "float32",
+        "android_tested": false
+      }
     }
   ]
 }
