@@ -349,7 +349,7 @@ jobs:
         run: python3 -m scripts.paddle_ctc_decode_probe
 
   fasttrack48-paddle-det-real:
-    name: TAI-027 real official OCR sample and DB map screening (discovery E2)
+    name: TAI-027 pinned real image DB segmentation and blank control
     needs: impact
     if: needs.impact.outputs.run_fasttrack48_paddle_det_real == 'true'
     runs-on: ubuntu-latest
@@ -361,5 +361,5 @@ jobs:
           python-version: '3.11'
       - name: Install original Paddle3 CPU and OpenCV contour decoder
         run: python3 -m pip install --user 'numpy<2' paddlepaddle==3.0.0 Pillow==10.4.0 opencv-python-headless==4.10.0.84
-      - name: Run publisher original OCR image vs blank, source SHA discovery only
-        run: python3 -m scripts.paddle_db_detector_real_probe --observe-unpinned-image
+      - name: Run SHA256-pinned official OCR image vs blank and assert 20 text-like contours
+        run: python3 -m scripts.paddle_db_detector_real_probe --expected-fixture-sha256 4425af33dd163cf73bdff502bd35ee527e9bdd5725501db1da78bfdae9f538f4
