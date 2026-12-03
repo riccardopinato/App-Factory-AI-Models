@@ -57,6 +57,7 @@ def main():
     if not args.expected_sha256 and not args.observe_unpinned:
         parser.error("provide a trusted SHA-256 or --observe-unpinned (not certification)")
     payload, digest = download_model(args.expected_sha256)
+    print(json.dumps({"stage":"source_observed", "model_sha256":digest, "model_bytes":len(payload)}), flush=True)
     with tempfile.TemporaryDirectory(prefix="fasttext-lid-") as tmp:
         model_path = Path(tmp) / "lid.176.ftz"
         model_path.write_bytes(payload)
