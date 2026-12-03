@@ -10,7 +10,7 @@ from pathlib import Path
 from scripts.pack_store import read_manifest, verify_files
 from scripts.validate_registry import ROOT
 
-NAMES = {"TAI-029": "okay_nabu", "TAI-030": "vad"}
+NAMES = {"TAI-029": "okay_nabu", "TAI-030": "vad", "TAI-031": "hey_jarvis", "TAI-032": "hey_mycroft"}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

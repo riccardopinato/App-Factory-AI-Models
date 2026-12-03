@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 30 voci.** E0: 24 · E1: 0 · E2: 4 · E3+: 2.
+**Totale: 33 voci.** E0: 24 · E1: 1 · E2: 6 · E3+: 2.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -36,6 +36,9 @@
 | TAI-028 | [PP-OCRv4 mobile text recognizer](https://github.com/PaddlePaddle/PaddleOCR) | ocr-recognition | E0 | candidate | PDF Pocket Tools, Notes-Ecosistema |
 | TAI-029 | [microWakeWord V2 — Okay Nabu](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E2 | candidate | Notes-Ecosistema, Voice utility |
 | TAI-030 | [microWakeWord V2 — VAD](https://github.com/esphome/micro-wake-word-models) | audio-vad | E2 | candidate | Notes-Ecosistema, Anna's Diary |
+| TAI-031 | [microWakeWord V2 — Hey Jarvis](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E2 | candidate | Notes-Ecosistema, Voice utility |
+| TAI-032 | [microWakeWord V2 — Hey Mycroft](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E2 | candidate | Notes-Ecosistema, Voice utility |
+| TAI-033 | [TFLM Person Detection 96×96 INT8](https://github.com/tensorflow/tflite-micro) | vision-person-classification | E1 | hold | Android Omni Cleaner, FrameLab, Art Drift |
 
 Le dimensioni e le licenze effettive sono registrate nel file [MODELS.json](../registry/MODELS.json). Le famiglie senza artefatto verificato non sono conteggiate come modelli pronti.
 
