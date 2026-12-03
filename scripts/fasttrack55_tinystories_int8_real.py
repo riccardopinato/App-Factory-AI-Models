@@ -71,7 +71,16 @@ def main():
    raw=z.read(info["asset"])
    if hashlib.sha256(raw).hexdigest()!=info["sha256"]:raise ValueError("int4 model pack corruption")
    compact_weights[name]=decode_tensor(info,raw)
- quant=AutoModelForCausalLM.from_config(config)
+ # Reopen tokenizer and architecture exclusively from the compact archive.
+ with tempfile.TemporaryDirectory(prefix="tinyai-offline-pack-") as directory:
+  with zipfile.ZipFile(io.BytesIO(pack)) as z:
+   for name in ("config.json","tokenizer.json","tokenizer_config.json"):
+    (Path(directory)/name).write_bytes(z.read(name))
+  offline_tok=AutoTokenizer.from_pretrained(directory,use_fast=True,local_files_only=True)
+  offline_config=AutoConfig.from_pretrained(directory,local_files_only=True)
+  if any(tok(x)["input_ids"]!=offline_tok(x)["input_ids"] for x in PROMPTS):
+   raise AssertionError("checkpoint pack tokenizer not reproducible offline")
+ quant=AutoModelForCausalLM.from_config(offline_config)
  missing2,unexpected2=quant.load_state_dict(compact_weights,strict=False)
  if unexpected2 or any(not x.endswith("lm_head.weight") for x in missing2):
   raise AssertionError("reloaded int8 pack incompletely reconstructs original architecture")
@@ -98,7 +107,7 @@ def main():
          "full_compact_checkpoint_tokenizer_config_bytes":len(pack),
          "compact_checkpoint_sha256":hashlib.sha256(pack).hexdigest(),
          "tensor_count":len(metadata),"quantization":"symmetric_per_tensor_int8_with_fp16_small_tensors","real_original_model_inference":True,
-         "real_quantized_model_inference":True,"prompts":cases,
+         "real_quantized_model_inference":True,"offline_tokenizer_and_config_reloaded":True,"prompts":cases,
          "small_pack_pass":artifact_ok,"limited_in_domain_quality_pass":quality,
          "technical_E3_candidate":artifact_ok and quality,
          "android_tested":False,"commercial_rights_approved":False,
