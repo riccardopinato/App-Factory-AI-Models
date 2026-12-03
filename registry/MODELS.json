@@ -572,11 +572,34 @@
       "upstream_test_path": "scripts/hand_landmarker_probe.py",
       "test_scope": "Positive official image Google woman_hands.jpg 67,719B SHA256 70cbeb38e198c9862202e0979c21a99b40ca980d3e7b250176c85b1636a40f12 -> 2 hands, [21,21] landmarks; white 256x256 negative -> 0 hands. Linux Python MediaPipe Tasks 0.10.21. Android and rights pending.",
       "certification_scope": "Linux MediaPipe Python Tasks 0.10.21 CPU: exact SHA256-pinned 7,819,105 B Hand Landmarker v1 task; 256×256 all-white RGB returns zero hands and official Google woman_hands.jpg 640×960 returns two hands, each with 21 normalized landmarks and handedness entries.",
-      "certification_limits": "Technical E3 only for one official positive hand photograph and one synthetic blank negative; not a real-world accuracy corpus, does not certify left/right handedness accuracy or coordinate error, Android/iOS device use, 16KB page, or commercial pretrained weight / Unsplash image rights. No consumer integration.",
+      "certification_limits": "Technical E3 only for one official positive hand photograph and one synthetic blank negative; not a real-world accuracy corpus, does not certify left/right handedness accuracy or coordinate error, Android/iOS device use, 16KB page, or commercial pretrained weight / Unsplash image rights. No consumer integration. Fast Track IA 4.9 batch02: two SHA256-verified independent official photos plus synthetic white negative; observed results stored in quality_benchmark_batch02 (https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47125102091). Three-scene output supports reproducibility only, NOT mAP/IoU/full robustness or Android.",
       "certification_evidence": {
         "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47091100428",
         "source_pr_head_sha": "eb7f2337258dd14dca4bde1ce019b78e15635424",
         "method": "Actual source-pinned MediaPipe Tasks CPU positive+negative inference with original Google example; exact sample SHA256 observed"
+      },
+      "quality_benchmark_batch02": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47125102091",
+        "method": "Source-locked MediaPipe Tasks Linux CPU v0.10.21; original Google portrait.jpg, woman_hands.jpg and generated white blank; model and source image SHA256 checked; three independent source-specific inference jobs.",
+        "real_source_photos": 2,
+        "synthetic_negative_images": 1,
+        "measurements": {
+          "portrait": {
+            "hands": 0
+          },
+          "hands": {
+            "hands": 2,
+            "landmarks_per_hand": [
+              21,
+              21
+            ]
+          },
+          "blank": {
+            "hands": 0
+          }
+        },
+        "metric_limits": "Descriptive per-scene output only. No human annotated bounding boxes, face localization metrics, hand landmark ground truth, mask IoU, demographic/generalization statistics, device benchmark or commercial release evidence.",
+        "android_tested": false
       }
     },
     {
@@ -1369,11 +1392,32 @@
       "upstream_test_path": "scripts/blazeface_real_image_probe.py",
       "test_scope": "Original Google portrait.jpg 176,561B, 1024x820 RGB SHA256 a6f11efaa834706db23f275b6115058fa87fc7f14362681e6abe14e82749de3e, plus 256x256 synthetic blank white negative. Linux MediaPipe Tasks FaceDetector CPU v0.10.21 using original source model. 1 real portrait face vs 0 blank.",
       "certification_scope": "E3 only: pinned official Google MediaPipe portrait.jpg detects exactly 1 face; generated blank image detects 0 via MediaPipe Tasks CPU FaceDetector v0.10.21. Both model and fixture checked SHA256 at runtime.",
-      "certification_limits": "Single positive portrait and synthetic blank do not prove broad face detection robustness, multi-person recall, demographics, identity recognition, full mobile camera pipeline, Android/iOS performance, pretrained model/photo rights, or commercial release. Generic TAI-005 remains separate family E0.",
+      "certification_limits": "Single positive portrait and synthetic blank do not prove broad face detection robustness, multi-person recall, demographics, identity recognition, full mobile camera pipeline, Android/iOS performance, pretrained model/photo rights, or commercial release. Generic TAI-005 remains separate family E0. Fast Track IA 4.9 batch02: two SHA256-verified independent official photos plus synthetic white negative; observed results stored in quality_benchmark_batch02 (https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47125102091). Three-scene output supports reproducibility only, NOT mAP/IoU/full robustness or Android.",
       "certification_evidence": {
         "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47108286585",
         "source_pr_head_sha": "e702881ad127d5110174ee02db8a3b8936ecb33e",
         "method": "Source-locked Google BlazeFace 229,746B and SHA256-pinned Google portrait.jpg, actual Linux MediaPipe Tasks CPU face detection versus blank white negative; exact-head GitHub Actions PASS."
+      },
+      "quality_benchmark_batch02": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47125102091",
+        "method": "Source-locked MediaPipe Tasks Linux CPU v0.10.21; original Google portrait.jpg, woman_hands.jpg and generated white blank; model and source image SHA256 checked; three independent source-specific inference jobs.",
+        "real_source_photos": 2,
+        "synthetic_negative_images": 1,
+        "measurements": {
+          "portrait": {
+            "faces": 1,
+            "confidence": 0.92189
+          },
+          "hands": {
+            "faces": 1,
+            "confidence": 0.77505
+          },
+          "blank": {
+            "faces": 0
+          }
+        },
+        "metric_limits": "Descriptive per-scene output only. No human annotated bounding boxes, face localization metrics, hand landmark ground truth, mask IoU, demographic/generalization statistics, device benchmark or commercial release evidence.",
+        "android_tested": false
       }
     },
     {
@@ -1641,11 +1685,30 @@
       "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47116643573",
       "test_scope": "Official Google MediaPipe image_segmenter float16 model and original Google portrait.jpg versus generated white blank; CPU Tasks v0.10.21; pixel foreground >0.5 portrait 0.507332555 vs blank 0.",
       "certification_scope": "E3 limited to SHA-256 verified official 249537-byte selfie segmentation and official portrait fixture, foreground area 50.7333%, generated all-white 0%; Linux CPU MediaPipe Tasks v0.10.21.",
-      "certification_limits": "One official portrait versus generated white control only; no pixel ground truth, mask IoU, multiple people, edge fidelity, video latency, battery, mobile/Flutter implementation, consent and commercial redistribution approval.",
+      "certification_limits": "One official portrait versus generated white control only; no pixel ground truth, mask IoU, multiple people, edge fidelity, video latency, battery, mobile/Flutter implementation, consent and commercial redistribution approval. Fast Track IA 4.9 batch02: two SHA256-verified independent official photos plus synthetic white negative; observed results stored in quality_benchmark_batch02 (https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47125102091). Three-scene output supports reproducibility only, NOT mAP/IoU/full robustness or Android.",
       "certification_evidence": {
         "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47116643573",
         "source_pr_head_sha": "baa3f74c0f815086f190e2605135ce4dc888c3a2",
         "method": "SHA256 pinned model and original Google portrait; executed ImageSegmenter Tasks CPU to 1024x820 confidence masks; portrait vs blank negative strict check."
+      },
+      "quality_benchmark_batch02": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47125102091",
+        "method": "Source-locked MediaPipe Tasks Linux CPU v0.10.21; original Google portrait.jpg, woman_hands.jpg and generated white blank; model and source image SHA256 checked; three independent source-specific inference jobs.",
+        "real_source_photos": 2,
+        "synthetic_negative_images": 1,
+        "measurements": {
+          "portrait": {
+            "foreground_ratio_over_half": 0.507333
+          },
+          "hands": {
+            "foreground_ratio_over_half": 0.522119
+          },
+          "blank": {
+            "foreground_ratio_over_half": 0
+          }
+        },
+        "metric_limits": "Descriptive per-scene output only. No human annotated bounding boxes, face localization metrics, hand landmark ground truth, mask IoU, demographic/generalization statistics, device benchmark or commercial release evidence.",
+        "android_tested": false
       }
     },
     {

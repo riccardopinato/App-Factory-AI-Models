@@ -65,6 +65,10 @@ Per ricalcolare dopo una modifica reale del registro (senza aggiungere ID):
 
 La valutazione di FSRCNN/ESPCN su **due fotografie originali e tre ritagli ciascuna** è disponibile in [Batch 01 — qualità super-resolution](FASTTRACK49_SUPERRES_BATCH01_RESULTS.md). Include miglioramenti e peggioramenti: non attribuire qualità universale sulla base di un precedente campione singolo. Questi risultati non producono alcuna promozione E4/E5.
 
+## Secondo lotto E3 real-scene in parallelo
+
+Ulteriori tre modelli E3 — Hand Landmarker, BlazeFace e Selfie Segmenter — sono stati collaudati su due foto originali più un controllo negativo ciascuno, in tre corsie CI indipendenti. [Risultati visuali batch 02](FASTTRACK49_PARALLEL_VISION_BATCH02_RESULTS.md), con limiti espliciti. Nessun E4/E5 dichiarato.
+
 ## Condizioni per chiudere Fast Track 4.9
 
 Non fissare obiettivi numerici fittizi di promozione. Ogni candidato deve ricevere o prove verificabili e grado coerente, oppure HOLD con motivazione. Le 14 prove E3 non possono essere trasformate in E4 tramite CI Linux. Lo stato finale va distinto tra **certificazione funzionale circoscritta**, **benchmark indipendente**, **dispositivo reale**, **diritti commerciali** e **integrazione consumer**.

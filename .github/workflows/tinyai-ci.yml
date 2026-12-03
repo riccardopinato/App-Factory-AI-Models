@@ -35,6 +35,9 @@ jobs:
       run_wave3_espcn_real: ${{ steps.diff.outputs.run_wave3_espcn_real }}
       run_fasttrack49_fsrcnn_quality: ${{ steps.diff.outputs.run_fasttrack49_fsrcnn_quality }}
       run_fasttrack49_espcn_quality: ${{ steps.diff.outputs.run_fasttrack49_espcn_quality }}
+      run_fasttrack49_hand_multiscene: ${{ steps.diff.outputs.run_fasttrack49_hand_multiscene }}
+      run_fasttrack49_face_multiscene: ${{ steps.diff.outputs.run_fasttrack49_face_multiscene }}
+      run_fasttrack49_selfie_multiscene: ${{ steps.diff.outputs.run_fasttrack49_selfie_multiscene }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -504,3 +507,48 @@ jobs:
       - run: python3 -m pip install --user 'numpy<2' opencv-contrib-python-headless==4.10.0.84
       - name: Fetch two original photos and published weights, measure 6 fixed crops
         run: python3 -m scripts.fasttrack49_superres_quality --model-id TAI-046
+
+  fasttrack49-hand-multiscene:
+    name: Fast Track 4.9 TAI-015 original model on two photos and white control
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_hand_multiscene == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'mediapipe==0.10.21' 'Pillow==10.4.0'
+      - name: Pinned original source and image semantic positive/negative controls
+        run: python3 -m scripts.fasttrack49_mediapipe_multiscene --model-id TAI-015
+
+  fasttrack49-face-multiscene:
+    name: Fast Track 4.9 TAI-035 original model on two photos and white control
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_face_multiscene == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'mediapipe==0.10.21' 'Pillow==10.4.0'
+      - name: Pinned original source and image semantic positive/negative controls
+        run: python3 -m scripts.fasttrack49_mediapipe_multiscene --model-id TAI-035
+
+  fasttrack49-selfie-multiscene:
+    name: Fast Track 4.9 TAI-043 original model on two photos and white control
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_selfie_multiscene == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'mediapipe==0.10.21' 'Pillow==10.4.0'
+      - name: Pinned original source and image semantic positive/negative controls
+        run: python3 -m scripts.fasttrack49_mediapipe_multiscene --model-id TAI-043
