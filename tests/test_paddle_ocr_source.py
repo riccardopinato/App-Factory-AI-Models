@@ -25,6 +25,10 @@ class PaddleOCRSourceGuards(unittest.TestCase):
         r={m["id"]:m for m in db["models"]}
         self.assertEqual(r["TAI-037"]["evidence_level"],"E3")
         self.assertEqual(r["TAI-037"]["parent_id"],"TAI-028")
-        self.assertEqual(r["TAI-027"]["evidence_level"],"E2")
+        self.assertEqual(r["TAI-027"]["evidence_level"],"E3")
+        self.assertEqual(r["TAI-027"]["pack_verified_bytes"],4_923_617)
+        self.assertTrue(r["TAI-027"]["certification_scope"])
+        self.assertTrue(r["TAI-027"]["certification_limits"])
+        self.assertFalse(r["TAI-027"]["device_tested"])
         self.assertEqual(len(r),37)
         self.assertEqual(r["TAI-009"]["catalog_status"],"hold")
