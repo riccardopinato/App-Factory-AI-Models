@@ -30,5 +30,6 @@ class PaddleOCRSourceGuards(unittest.TestCase):
         self.assertTrue(r["TAI-027"]["certification_scope"])
         self.assertTrue(r["TAI-027"]["certification_limits"])
         self.assertFalse(r["TAI-027"]["device_tested"])
-        self.assertEqual(len(r),37)
+        self.assertGreaterEqual(len(r), 37)
+        self.assertTrue(all(f"TAI-{i:03d}" in r for i in range(1, 38)))
         self.assertEqual(r["TAI-009"]["catalog_status"],"hold")
