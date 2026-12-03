@@ -4,7 +4,7 @@ Catalogo permanente per modelli ultraleggeri: **meno di 10.000.000 byte** per pe
 
 ## Catalogo al 3 dicembre 2026
 
-**52 voci correnti**: 25 E0, 0 E1, 1 E2 HOLD, **26 E3** limitati a verifiche Linux CPU. **E4/E5: zero**. Il precedente conteggio a 37 voci appartiene alla fase storica Fast Track 4.8, non allo stato attuale.
+**52 voci correnti**: 21 E0, 0 E1, 1 E2 HOLD, **30 E3** limitati a verifiche Linux CPU. **E4/E5: zero**. Il precedente conteggio a 37 voci appartiene alla fase storica Fast Track 4.8, non allo stato attuale.
 
 - [Catalogo navigabile](docs/CATALOG.md) e [registro canonico con SHA-256](registry/MODELS.json).
 - [Fast Track IA 4.3 — verifica incrementale e nuovi modelli Google](docs/FASTTRACK43_INCREMENTAL.md).
@@ -60,3 +60,5 @@ Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 
 **TAI-052 Magenta arbitrary Style Transfer INT8-weight (E3 narrowly scoped Linux):** 2 original TFLite files, 3,113,236B, float32 interface despite int8 internal tensors, four real source×style output images. No mobile/commercial or aesthetic claim. [Original CI](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47221301650).
 
 **TinyStories 1M e 3M, INT8 E3 Linux scope stretto:** pacchetti completi pesi+tokenizer+config 3.385.114 B e 7.179.947 B, SHA256 pinned, generazione reale da tre prompt con top1 originale preservato 3/3 per entrambi, [CI originale](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47227891726). Non sono GGUF, non includono il runtime e non sono approvati per distribuzione commerciale/Android.
+
+**FastTrack 5.6 (4 real E3 Linux donors, one PR):** TAI-012 XGBoost UCI banknote 76,953 B; TAI-018 XGBoost UCI red/white wine 79,617 B; TAI-021 original Google GO/STOP audio TFLite INT8+frontend 33,931 B, 500 real heldout WAV from unseen speakers, F1 0.941; TAI-023 UCI HAR 6-class activity INT8+preprocessing 46,375 B, 2,947 holdout from unseen subjects, macro F1 0.931. TAI-020 autoencoder HOLD due anomaly recall 0.833 < 0.85. [Original model CI](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308). None is a ready Battery Guard/TrailPath, licensed commercial or Android E4 model.
