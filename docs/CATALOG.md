@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 52 voci.** E0: 27 · E1: 0 · E2: 1 · E3+: 24.
+**Totale: 52 voci.** E0: 25 · E1: 0 · E2: 1 · E3+: 26.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -21,8 +21,8 @@
 | TAI-013 | [TFLM Micro Speech yes/no (two-stage)](https://github.com/tensorflow/tflite-micro/tree/4952ab5ce4a291ec56a8e427b45756590601d4d0/tensorflow/lite/micro/examples/micro_speech) | audio-keyword | E3 | candidate | Notes-Ecosistema, TinyAI Lab |
 | TAI-014 | [YOLOv8n INT8](https://docs.ultralytics.com/models/yolov8/) | vision-object-detection | E0 | hold | Android Omni Cleaner, FrameLab |
 | TAI-015 | [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) | vision-hand-landmarks | E3 | candidate | FrameLab, gesture utilities |
-| TAI-016 | [TinyStories 1M quantized](https://huggingface.co/roneneldan) | text-generation-experimental | E0 | hold | Laboratory |
-| TAI-017 | [TinyStories 3M quantized](https://huggingface.co/roneneldan) | text-generation-experimental | E0 | hold | Laboratory |
+| TAI-016 | [TinyStories 1M quantized](https://huggingface.co/roneneldan) | text-generation-experimental | E3 | candidate | Laboratory |
+| TAI-017 | [TinyStories 3M quantized](https://huggingface.co/roneneldan) | text-generation-experimental | E3 | candidate | Laboratory |
 | TAI-018 | [XGBoost task-specific micro predictor](https://xgboost.readthedocs.io/) | tabular-anomaly | E0 | hold | Battery Guard, TrailPath |
 | TAI-019 | [LightGBM task-specific micro predictor](https://lightgbm.readthedocs.io/) | tabular-anomaly | E0 | hold | Battery Guard, CashMate AI |
 | TAI-020 | [TinyML autoencoder quantized INT8](https://ai.google.dev/edge/litert/microcontrollers/overview) | sensor-anomaly | E0 | hold | Battery Guard, TrailPath |
