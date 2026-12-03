@@ -13,7 +13,10 @@ class Batch03Tests(unittest.TestCase):
         for mid in ("TAI-031","TAI-032","TAI-033"):
             self.assertLess(names[mid]["source_total_bytes"],10_000_000)
         for mid in ("TAI-031","TAI-032"):
-            self.assertEqual(names[mid]["evidence_level"],"E2")
+            self.assertEqual(names[mid]["evidence_level"],"E3")
+            self.assertTrue(names[mid]["frontend_exact_test"]["state_retained"])
+            self.assertGreaterEqual(names[mid]["frontend_exact_test"]["positive_pass"], 2)
+            self.assertEqual(names[mid]["frontend_exact_test"]["negative_pass"], 3)
         native=names["TAI-033"]
         self.assertEqual(native["evidence_level"],"E3")
         self.assertEqual(native["catalog_status"],"candidate")
