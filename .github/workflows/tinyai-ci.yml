@@ -92,3 +92,24 @@ jobs:
         run: python3 -m pip install --user model2vec==0.8.2 huggingface_hub==0.36.0
       - name: Fetch pinned complete model pack, measure and execute semantic similarity
         run: python3 -m scripts.model2vec_probe --expected-pack-sha256 117a39060380268a7d75713f6ba07b0c4a3b423359c26a5902d89de873ca25de
+
+  fasttrack43-microwakeword-v2:
+    name: microWakeWord V2 ${{ matrix.model_id }} pinned-source graph
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        model_id: ['TAI-029', 'TAI-030']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install CPU-only TFLite smoke runtime
+        run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0
+      - name: Verify binary and model manifest directly from immutable official source
+        run: python3 -m scripts.fetch_source_pack --model-id ${{ matrix.model_id }} --output-dir build/microwake
+      - name: Run real TFLite graph with synthetic zero features
+        run: python3 -m scripts.microwakeword_probe --model-id ${{ matrix.model_id }} --source-dir build/microwake --observe-unpinned

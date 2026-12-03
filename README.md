@@ -4,7 +4,7 @@ Repository centrale per **modelli IA locali ultraleggeri**: source/model pack < 
 
 ## Catalogo al 3 dicembre 2026
 
-**28 voci, nessuna cancellata**: 24 famiglie/varianti in E0, **2 E2** (fastText LID-176, TensorFlow Micro Speech) e **2 E3 circoscritti a Linux CPU** (Silero VAD ONNX e Model2Vec potion-base-2M). E3 non significa pronto per Android, Flutter, iOS o Play Store.
+**30 voci, nessuna cancellata**: 24 famiglie/varianti in E0, 2 nuovi candidati E1 microWakeWord, **2 E2** (fastText LID-176, TensorFlow Micro Speech) e **2 E3 circoscritti a Linux CPU** (Silero VAD ONNX e Model2Vec potion-base-2M). E3 non significa pronto per Android, Flutter, iOS o Play Store.
 
 - [Catalogo personale navigabile](docs/CATALOG.md)
 - [Registro canonico, dimensioni e SHA-256](registry/MODELS.json)

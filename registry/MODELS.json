@@ -740,6 +740,84 @@
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
       "kind": "family_or_variant_candidate"
+    },
+    {
+      "id": "TAI-029",
+      "name": "microWakeWord V2 — Okay Nabu",
+      "category": "audio-keyword",
+      "source_url": "https://github.com/esphome/micro-wake-word-models",
+      "license": "Apache-2.0",
+      "license_status": "source_and_model_weights_apache_2_verified",
+      "evidence_level": "E1",
+      "size_note": "Pinned Git source assets 60650 bytes model + JSON; downloaded SHA256 and real runtime test pending",
+      "app_candidates": [
+        "Notes-Ecosistema",
+        "Voice utility"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "Fast Track IA 4.3: precise variant from TAI-006 microWakeWord family",
+      "parent_id": "TAI-006",
+      "source_repo": "esphome/micro-wake-word-models",
+      "source_commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225",
+      "source_assets": [
+        {
+          "path": "models/v2/okay_nabu.tflite",
+          "bytes": 60264,
+          "git_blob_sha": "7485d8d81991c0c0aa914a47adaea2b7afbff89b"
+        },
+        {
+          "path": "models/v2/okay_nabu.json",
+          "bytes": 386,
+          "git_blob_sha": "2c2209d115278c7f86eb4e8a8de6925386fdc29a"
+        }
+      ],
+      "source_total_bytes": 60650,
+      "source_rights_note": "Apache-2.0 coverage for weights and manifests explicitly stated in README+NOTICE; avoid implying endorsement of wake word name."
+    },
+    {
+      "id": "TAI-030",
+      "name": "microWakeWord V2 — VAD",
+      "category": "audio-vad",
+      "source_url": "https://github.com/esphome/micro-wake-word-models",
+      "license": "Apache-2.0",
+      "license_status": "source_and_model_weights_apache_2_verified",
+      "evidence_level": "E1",
+      "size_note": "Pinned Git source assets 34701 bytes model + JSON; downloaded SHA256 and real runtime test pending",
+      "app_candidates": [
+        "Notes-Ecosistema",
+        "Anna's Diary"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "Fast Track IA 4.3: precise variant from TAI-006 microWakeWord family",
+      "parent_id": "TAI-006",
+      "source_repo": "esphome/micro-wake-word-models",
+      "source_commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225",
+      "source_assets": [
+        {
+          "path": "models/v2/vad.tflite",
+          "bytes": 34328,
+          "git_blob_sha": "29e72117456bd9127c8613e9c4332b716a17d48c"
+        },
+        {
+          "path": "models/v2/vad.json",
+          "bytes": 373,
+          "git_blob_sha": "80b5a05136f9b5a17fc1f59805fc845caccdd1e7"
+        }
+      ],
+      "source_total_bytes": 34701,
+      "source_rights_note": "Apache-2.0 coverage for weights and manifests explicitly stated in README+NOTICE; avoid implying endorsement of wake word name."
     }
   ]
 }

@@ -22,3 +22,5 @@
 
 - [x] Fast Track IA 4.3 2026-12-03 — 28/28 IDs assessed, two independent model-source inference lanes on exact immutable versions, complete pack manifests+hashes; TAI-002 and TAI-004 E3 **Linux-only scoped**, exact CI https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679. No Android/iOS/Italian semantic or E4/E5 claims.
 - [ ] P1 Mobile — select CPU-only native adapter and measure optimized ARM64 release APK delta; old Flutter LiteRT debug adapter measured +43.56MB and is HOLD (issue #4).
+
+- [ ] Fast Track IA 4.3 batch 2 — Two separate ESPHome microWakeWord V2 model versions (TAI-029 and TAI-030) source-pinned to Git commit 40ff33f57f8fc6ad71a75ef085abbf742495b225. CI smoke and SHA256 pending before advancing E1.
