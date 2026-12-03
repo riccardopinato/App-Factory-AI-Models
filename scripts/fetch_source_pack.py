@@ -63,6 +63,8 @@ def build_from_catalog(model_id, output_dir):
             with urllib.request.urlopen(url, timeout=30) as stream:
                 downloaded = stream.read(asset["bytes"] + 1)
             sha256 = verify_git_blob(downloaded, asset["git_blob_sha"], asset["bytes"])
+            if asset.get("sha256") and asset["sha256"] != sha256:
+                raise SourceMismatch("upstream asset SHA-256 does not match registered evidence")
             local_rel = "assets/" + Path(asset["path"]).name
             dest = stage / local_rel
             if dest.exists():

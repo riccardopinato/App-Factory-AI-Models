@@ -4,7 +4,7 @@ Repository centrale per **modelli IA locali ultraleggeri**, mantenuto separato d
 
 ## Stato attuale
 
-- 12 famiglie candidate in E0 + un modello TensorFlow Lite Micro Speech con sorgente GitHub pinned in E1.
+- 12 famiglie candidate in E0 + un modello TensorFlow Lite Micro Speech con sorgente GitHub pinned in E2 (upstream tests individuati, non eseguiti).
 - Nessun modello ancora certificato E3, testato su dispositivo (E4) o integrato nelle app (E5).
 - Il codice implementa un **verificatore/installatore locale per pacchetti**; non un motore di inferenza.
 - Un controllo CI scarica soltanto i due piccoli asset TensorFlow ufficiali da un commit immutabile e ne verifica SHA Git e SHA-256. Non pubblica i binari.

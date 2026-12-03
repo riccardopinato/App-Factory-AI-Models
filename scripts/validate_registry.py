@@ -50,6 +50,18 @@ def validate(data):
                         errors.append(f"{mid}: source asset missing Git blob SHA")
                     if type(a.get("bytes")) is not int or a["bytes"] < 1:
                         errors.append(f"{mid}: invalid source asset length")
+        if item.get("source_bytes_verified"):
+            assets = item.get("source_assets") or []
+            if not assets or not all(re.fullmatch(r"[a-f0-9]{64}", str(a.get("sha256", ""))) for a in assets):
+                errors.append(f"{mid}: source-verified asset requires SHA-256 for each file")
+            if sum(a.get("bytes", 0) for a in assets) != item.get("source_total_bytes"):
+                errors.append(f"{mid}: verified source size mismatch")
+            if sum(a.get("bytes", 0) for a in assets) >= MAX_BYTES:
+                errors.append(f"{mid}: source asset total exceeds threshold")
+            if not str(item.get("source_ci_run", "")).startswith("https://github.com/"):
+                errors.append(f"{mid}: missing source CI evidence")
+        if lvl in {"E2", "E3", "E4", "E5"} and not item.get("upstream_test_path"):
+            errors.append(f"{mid}: E2+ requires identified upstream test")
         if lvl in {"E3", "E4", "E5"}:
             if not item.get("inference_tested") or sz is None or not item.get("test_evidence_url"):
                 errors.append(f"{mid}: E3+ requires verified pack and real inference evidence")

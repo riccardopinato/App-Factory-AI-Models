@@ -236,8 +236,8 @@
       "source_url": "https://github.com/tensorflow/tflite-micro/tree/4952ab5ce4a291ec56a8e427b45756590601d4d0/tensorflow/lite/micro/examples/micro_speech",
       "license": "Apache-2.0 (repository)",
       "license_status": "review_required",
-      "evidence_level": "E1",
-      "size_note": "source file sizes and Git blob identities verified; distribution/quality/runtime not yet certified",
+      "evidence_level": "E2",
+      "size_note": "27,572 bytes actually fetched and SHA-256 verified by CI; upstream C++ inference tests present, NOT executed here; redistribution under review",
       "app_candidates": [
         "Notes-Ecosistema",
         "TinyAI Lab"
@@ -253,16 +253,21 @@
         {
           "path": "tensorflow/lite/micro/examples/micro_speech/models/micro_speech_quantized.tflite",
           "bytes": 18800,
-          "git_blob_sha": "4d10b2ee2378c4f85ce5c58b2bd11ce18b3d09be"
+          "git_blob_sha": "4d10b2ee2378c4f85ce5c58b2bd11ce18b3d09be",
+          "sha256": "09e5e2a9dfb2d8ed78802bf18ce297bff54281a66ca18e0c23d69ca14f822a83"
         },
         {
           "path": "tensorflow/lite/micro/examples/micro_speech/models/audio_preprocessor_int8.tflite",
           "bytes": 8772,
-          "git_blob_sha": "790087b76697027f7026a75a92449e189d0beb99"
+          "git_blob_sha": "790087b76697027f7026a75a92449e189d0beb99",
+          "sha256": "278949d197166fb8b580c0bdc94e902fb709fec0569dcf5766816b28285440e5"
         }
       ],
       "source_total_bytes": 27572,
-      "source_rights_note": "Apache-2.0 repository; Speech Commands training data CC BY; check attribution and model distribution obligations before bundling."
+      "source_rights_note": "Apache-2.0 repository; Speech Commands training data CC BY; check attribution and model distribution obligations before bundling.",
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47076556342",
+      "upstream_test_path": "tensorflow/lite/micro/examples/micro_speech/micro_speech_test.cc"
     }
   ]
 }
