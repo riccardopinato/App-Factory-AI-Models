@@ -1714,7 +1714,7 @@
       "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47119629239",
       "test_scope": "SHA256 pinned original TensorFlow frozen graph from immutable upstream Git commit, actual OpenCV dnn_superres x3 on center-cropped real Google MediaPipe portrait; compare 128x128 downsample to 384x384 original and bicubic baseline, OpenCV4.10 CPU.",
       "certification_scope": "E3 Linux CPU fixed real-photo super-resolution: original 40093-B FSRCNN x3 publisher checkpoint, SHA256 efd38655a815908c6c8954db6052f128e76a735f1de657894c477d0dc0b64481; original portrait fixture SHA256 a6f11e...; output 384x384 from 128x128; observed PSNR 26.99747 dB vs bicubic 26.33267 and SSIM 0.848059 vs bicubic 0.845595; strictly positive gain on the fixed image.",
-      "certification_limits": "Single Google portrait center crop /3 synthetic downsample, not a held-out diverse benchmark, subjective beauty/artifact guarantee, native TFLite INT8 quantized checkpoint, Android/iOS device E4, runtime/APK-size measurement, pretrained weight/data redistribution clearance or consumer E5. Original graph is TensorFlow .pb, not INT8 TFLite.",
+      "certification_limits": "Single Google portrait center crop /3 synthetic downsample, not a held-out diverse benchmark, subjective beauty/artifact guarantee, native TFLite INT8 quantized checkpoint, Android/iOS device E4, runtime/APK-size measurement, pretrained weight/data redistribution clearance or consumer E5. Original graph is TensorFlow .pb, not INT8 TFLite. Fast Track IA 4.9 follow-up on two distinct source photos / six correlated crops: learned model vs bicubic average PSNR difference -0.24088 dB (3/6 wins), SSIM difference -0.008348 (1/6 wins). Regressions present; NOT a default auto-enhance recommendation. No phone or real-world broad image corpus.",
       "certification_evidence": {
         "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47119629239",
         "source_pr_head_sha": "4a5baad6c9697e845f2bb19a59b04c088272732d",
@@ -1725,7 +1725,20 @@
           "url": "https://storage.googleapis.com/mediapipe-assets/portrait.jpg",
           "sha256": "a6f11efaa834706db23f275b6115058fa87fc7f14362681e6abe14e82749de3e"
         }
-      ]
+      ],
+      "quality_benchmark_batch01": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47122711199",
+        "source_pr_head_sha": "58321d530ec225fe617a6e1322e19b44b7a9c473",
+        "method": "SHA256-pinned official original Google portrait and woman_hands photos, three 384x384 correlated crops each, x3 downsample to 128x128 and learned model vs bicubic, actual OpenCV CPU. All losses and wins kept.",
+        "independent_original_photos": 2,
+        "crop_cases": 6,
+        "mean_gain_psnr_db": -0.24088,
+        "mean_gain_ssim": -0.008348,
+        "psnr_wins": 3,
+        "ssim_wins": 1,
+        "android_tested": false,
+        "commercial_rights_approved": false
+      }
     },
     {
       "id": "TAI-046",
@@ -1771,7 +1784,7 @@
       "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47119629239",
       "test_scope": "SHA256 pinned original TensorFlow frozen graph from immutable upstream Git commit, actual OpenCV dnn_superres x3 on center-cropped real Google MediaPipe portrait; compare 128x128 downsample to 384x384 original and bicubic baseline, OpenCV4.10 CPU.",
       "certification_scope": "E3 Linux CPU fixed real-photo super-resolution: original 92226-B ESPCN x3 publisher checkpoint, SHA256 0e667db7a431d14c32568ed79bf21701a64df8b1d162e48ca1f8800affe2c2b3; original portrait fixture SHA256 a6f11e...; output 384x384 from 128x128; observed PSNR 26.98151 dB vs bicubic 26.33267 and SSIM 0.851778 vs bicubic 0.845595; strictly positive gain on the fixed image.",
-      "certification_limits": "Single Google portrait center crop /3 synthetic downsample, not a held-out diverse benchmark, subjective beauty/artifact guarantee, native TFLite INT8 quantized checkpoint, Android/iOS device E4, runtime/APK-size measurement, pretrained weight/data redistribution clearance or consumer E5. Original graph is TensorFlow .pb, not INT8 TFLite.",
+      "certification_limits": "Single Google portrait center crop /3 synthetic downsample, not a held-out diverse benchmark, subjective beauty/artifact guarantee, native TFLite INT8 quantized checkpoint, Android/iOS device E4, runtime/APK-size measurement, pretrained weight/data redistribution clearance or consumer E5. Original graph is TensorFlow .pb, not INT8 TFLite. Fast Track IA 4.9 follow-up on two distinct source photos / six correlated crops: learned model vs bicubic average PSNR difference 0.74257 dB (4/6 wins), SSIM difference -0.003464 (2/6 wins). Regressions present; NOT a default auto-enhance recommendation. No phone or real-world broad image corpus.",
       "certification_evidence": {
         "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47119629239",
         "source_pr_head_sha": "4a5baad6c9697e845f2bb19a59b04c088272732d",
@@ -1782,7 +1795,20 @@
           "url": "https://storage.googleapis.com/mediapipe-assets/portrait.jpg",
           "sha256": "a6f11efaa834706db23f275b6115058fa87fc7f14362681e6abe14e82749de3e"
         }
-      ]
+      ],
+      "quality_benchmark_batch01": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47122711199",
+        "source_pr_head_sha": "58321d530ec225fe617a6e1322e19b44b7a9c473",
+        "method": "SHA256-pinned official original Google portrait and woman_hands photos, three 384x384 correlated crops each, x3 downsample to 128x128 and learned model vs bicubic, actual OpenCV CPU. All losses and wins kept.",
+        "independent_original_photos": 2,
+        "crop_cases": 6,
+        "mean_gain_psnr_db": 0.74257,
+        "mean_gain_ssim": -0.003464,
+        "psnr_wins": 4,
+        "ssim_wins": 2,
+        "android_tested": false,
+        "commercial_rights_approved": false
+      }
     },
     {
       "id": "TAI-047",

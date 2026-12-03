@@ -61,6 +61,10 @@ python3 -m unittest discover -s tests -v
 Per ricalcolare dopo una modifica reale del registro (senza aggiungere ID):
 `python3 -m scripts.fasttrack49_certification --write`, poi verificare e revisionare il diff prima della PR. L'output non dichiara da sé alcuna certificazione.
 
+## Primo lotto E3 eseguito
+
+La valutazione di FSRCNN/ESPCN su **due fotografie originali e tre ritagli ciascuna** è disponibile in [Batch 01 — qualità super-resolution](FASTTRACK49_SUPERRES_BATCH01_RESULTS.md). Include miglioramenti e peggioramenti: non attribuire qualità universale sulla base di un precedente campione singolo. Questi risultati non producono alcuna promozione E4/E5.
+
 ## Condizioni per chiudere Fast Track 4.9
 
 Non fissare obiettivi numerici fittizi di promozione. Ogni candidato deve ricevere o prove verificabili e grado coerente, oppure HOLD con motivazione. Le 14 prove E3 non possono essere trasformate in E4 tramite CI Linux. Lo stato finale va distinto tra **certificazione funzionale circoscritta**, **benchmark indipendente**, **dispositivo reale**, **diritti commerciali** e **integrazione consumer**.

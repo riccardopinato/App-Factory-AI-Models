@@ -33,6 +33,8 @@ jobs:
       run_wave3_real_pose: ${{ steps.diff.outputs.run_wave3_real_pose }}
       run_wave3_fsrcnn_real: ${{ steps.diff.outputs.run_wave3_fsrcnn_real }}
       run_wave3_espcn_real: ${{ steps.diff.outputs.run_wave3_espcn_real }}
+      run_fasttrack49_fsrcnn_quality: ${{ steps.diff.outputs.run_fasttrack49_fsrcnn_quality }}
+      run_fasttrack49_espcn_quality: ${{ steps.diff.outputs.run_fasttrack49_espcn_quality }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -472,3 +474,33 @@ jobs:
         run: |
           python3 scripts/validate_registry.py
           python3 -m scripts.fasttrack49_certification --check --lane ${{ matrix.lane }}
+
+  fasttrack49-fsrcnn-quality:
+    name: Fast Track 4.9 TAI-045 FSRCNN six real-image quality cases
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_fsrcnn_quality == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' opencv-contrib-python-headless==4.10.0.84
+      - name: Fetch two original photos and published weights, measure 6 fixed crops
+        run: python3 -m scripts.fasttrack49_superres_quality --model-id TAI-045
+
+  fasttrack49-espcn-quality:
+    name: Fast Track 4.9 TAI-046 ESPCN six real-image quality cases
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_espcn_quality == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' opencv-contrib-python-headless==4.10.0.84
+      - name: Fetch two original photos and published weights, measure 6 fixed crops
+        run: python3 -m scripts.fasttrack49_superres_quality --model-id TAI-046
