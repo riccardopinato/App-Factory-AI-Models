@@ -40,6 +40,7 @@ jobs:
           path: |
             build/fasttrack55/${{ matrix.model }}.json
             build/fasttrack55/${{ matrix.model }}/report.json
+            build/fasttrack55/${{ matrix.model }}/tinystories-int8.npz
           if-no-files-found: warn
           retention-days: 30
   batch-validation:
