@@ -1,0 +1,25 @@
+name: TinyAI FastTrack 5.1 E0 LightGBM genuine training
+on:
+  pull_request:
+    paths: ['scripts/fasttrack51_e0_lightgbm.py', '.github/workflows/fasttrack51-e0-lightgbm.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lightgbm-five-seeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' pandas==2.2.3 scikit-learn==1.5.2 lightgbm==4.6.0
+      - run: python3 -m scripts.fasttrack51_e0_lightgbm
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack51-e0-lightgbm-pinned-experiment
+          path: build/fasttrack51-lightgbm/
+          if-no-files-found: warn
+          retention-days: 30
