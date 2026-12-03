@@ -12,13 +12,13 @@ Questa è la **prima esecuzione reale** della roadmap: il catalogo resta append-
 - **Risultato 6/6:** cosine dei positivi tra **0,833697 e 0,998784**, cosine fra i due originali **0,070793**, margine minimo superiore a 0,02. Una sola coppia negativa realmente indipendente: **non** è un dataset di qualità generale, né misura Art Drift.
 - **CI eseguita:** https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47112387734 su sorgente `7bce790e6cdf18ca9fe7cddd15c1201ce0c2b44b`; ulteriori rerun incrementali passati sulle modifiche subsequenti. **Scope E3 limitato alle fixture**; diritti su pesi/immagini non chiariti e nessun dispositivo E4.
 
-## C · OCR: TAI-027, prova reale publisher in verifica finale
+## C · OCR: TAI-027, E2 → E3 limitato su demo originale
 
 - Modello ufficiale PP-OCRv4 mobile detector Paddle3 da **4.923.617 byte** (unpacked); TAR originale SHA256 `d212d7a9684e33696f3c817ff1dd8ff23a942c5d4449e6f19c8f3e8259a266ab`.
 - Primo test di scoperta su `general_ocr_002.png` pubblicata da PaddleX/PaddleOCR: 128.713 byte, immagine **896×528**, SHA256 `4425af33dd163cf73bdff502bd35ee527e9bdd5725501db1da78bfdae9f538f4`.
 - **CPU Paddle3 originale, matrice DB e contorni:** 32 regioni candidate sull'esempio del produttore e **0** sull'immagine bianca. **Discovery CI PASS** https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47112850372.
-- Rerun con hash dell'immagine vincolato, soglie di regioni positive e calcolo dell'hash del **pack completo decompressso** predisposto in `scripts/paddle_db_detector_real_probe.py`.
-- **Non è stata misurata la precisione con ground truth** dei box, non c'è riconoscimento del testo, né OCR end-to-end con TAI-037 (pack cumulativo >10 MB), né Android. L'ammissione E3 resta condizionata alla CI finale con source/pack pin.
+- **Rerun pinned CI PASS** https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47113203270, source job HEAD `96edf683d7cf0c8a87b0ecee6b76ed4ac83fa439`. Hash immagine originale fissato, assert 20 o più regioni del positivo e nessuna sul bianco. Hash SHA256 del **pack completo decompressso** `a035328269f61cefddbf2c7cea3adee046a6133b612d08d8ae75b4f20f27023d` (4.923.617 byte) registrato in modo separato dal TAR sorgente.
+- **Non è stata misurata la precisione con ground truth** dei box, non c'è riconoscimento del testo, né OCR end-to-end con TAI-037 (pack cumulativo >10 MB), né Android. La prova giustifica **E3 limitato al confronto demo/blank**, non a precisione/recall, rilevamento universale o trascrizione. La promozione resta soggetta ai controlli CI conclusivi del branch.
 
 ## B · Audio: quattro microWakeWord, E2 invariato
 
@@ -43,3 +43,7 @@ Tutti i manifest sono letti all'esatto commit ESPHome `40ff33f57f8fc6ad71a75ef08
 - Nessun peso di terze parti committato. Source/fixture URLs esplicitamente ammessi e SHA verificati per i test.
 - I testi di licenza del codice non sostituiscono il diritto alla ridistribuzione dei pesi/immagini: `commercial_rights` **non approvati**.
 - **E4/E5 restano a zero**. Niente promessa di accuratezza generale da fixture limitate.
+
+## Sintesi quantitativa Wave 1
+
+**37 ID invariati, 21 E0 / 1 E1 / 5 E2 / 10 E3**. Due nuove prove E3 limitate (TAI-036 e TAI-027), quattro microWakeWord E2 mantengono HOLD per frontend/voce vera, TAI-016 e TAI-017 E0/HOLD per checkpoint quantizzato non identificato. E4/E5 **zero**; nessuna integrazione Android o redistribuzione.
