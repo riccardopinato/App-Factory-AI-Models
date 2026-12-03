@@ -19,8 +19,9 @@ def run():
             raise ValueError("unexpected archive redirect")
         payload=f.read(9_999_999+1)
     digest=hashlib.sha256(payload).hexdigest()
+    print(json.dumps({"archive_http_bytes":len(payload),"observed_sha256":digest,"expected_sha256":MODEL_ARCHIVE_SHA,"magic_hex":payload[:8].hex()}),flush=True)
     if digest!=MODEL_ARCHIVE_SHA:
-        raise ValueError("publisher model_version SHA-256 mismatch")
+        raise ValueError("publisher model_version SHA-256 mismatch: reject untrusted archive")
     with tarfile.open(fileobj=io.BytesIO(payload),mode="r:gz") as archive:
         members=[m for m in archive.getmembers() if m.isfile()]
         if any(m.size > 9_999_999 or not m.name.startswith("src/") for m in members):
