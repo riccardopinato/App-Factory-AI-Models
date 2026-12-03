@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 52 voci.** E0: 32 · E1: 0 · E2: 4 · E3+: 16.
+**Totale: 52 voci.** E0: 32 · E1: 0 · E2: 1 · E3+: 19.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -34,10 +34,10 @@
 | TAI-026 | [fastText compressed spam classifier](https://fasttext.cc/docs/en/supervised-tutorial.html) | text-classification | E0 | hold | Notes-Ecosistema |
 | TAI-027 | [PP-OCRv4 mobile text detector](https://github.com/PaddlePaddle/PaddleOCR) | ocr-detection | E3 | candidate | PDF Pocket Tools |
 | TAI-028 | [PP-OCRv4 mobile text recognizer](https://github.com/PaddlePaddle/PaddleOCR) | ocr-recognition | E0 | hold | PDF Pocket Tools, Notes-Ecosistema |
-| TAI-029 | [microWakeWord V2 — Okay Nabu](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E2 | candidate | Notes-Ecosistema, Voice utility |
+| TAI-029 | [microWakeWord V2 — Okay Nabu](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E3 | candidate | Notes-Ecosistema, Voice utility |
 | TAI-030 | [microWakeWord V2 — VAD](https://github.com/esphome/micro-wake-word-models) | audio-vad | E2 | candidate | Notes-Ecosistema, Anna's Diary |
-| TAI-031 | [microWakeWord V2 — Hey Jarvis](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E2 | candidate | Notes-Ecosistema, Voice utility |
-| TAI-032 | [microWakeWord V2 — Hey Mycroft](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E2 | candidate | Notes-Ecosistema, Voice utility |
+| TAI-031 | [microWakeWord V2 — Hey Jarvis](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E3 | candidate | Notes-Ecosistema, Voice utility |
+| TAI-032 | [microWakeWord V2 — Hey Mycroft](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E3 | candidate | Notes-Ecosistema, Voice utility |
 | TAI-033 | [TFLM Person Detection 96×96 INT8](https://github.com/tensorflow/tflite-micro) | vision-person-classification | E3 | candidate | Android Omni Cleaner, FrameLab, Art Drift |
 | TAI-034 | [MediaPipe YAMNet 521 sound classes (float32 I/O)](https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/latest/yamnet.tflite) | audio-classification | E3 | candidate | Notes-Ecosistema, Android Omni Cleaner |
 | TAI-035 | [MediaPipe BlazeFace short-range float16 face detector](https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite) | vision-face | E3 | candidate | FrameLab, Android Omni Cleaner |
