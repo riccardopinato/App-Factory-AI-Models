@@ -18,3 +18,7 @@
 - **Actual CPU inference**, RGB 224×224 quantized input, **1001 classes**. Top-3 class IDs **[286, 282, 283]**. Expected class 286 is top-1 and complies with upstream `classification_test_cases.csv`.
 
 This is a relevant test with a real, labeled image—not synthetic tensor invocation. It does NOT prove general performance across 1000 categories, native Android compatibility, or commercial model/Imagenet license clearance. A second CI run will pin both asset checksums and verify identical source results before scoped donor admission.
+
+## Scoped E3 exact-source donor admission
+
+GitHub Actions pinned run https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47088363556 on PR source head `cf260d79988273868a42d5181a18c7f2ea57f6a2`: real cat.bmp inference with source-locked MobileNetV2 INT8 model+labels passed. **CERTIFIED DONOR E3 only for this exact Linux CPU 1-image regression**, not for general image recognition, Android or redistribution. No additional inference run is necessary for grade-only change under the incremental policy; catalog audit and certification-scope test must still pass.

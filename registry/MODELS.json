@@ -258,7 +258,7 @@
       "source_url": "https://github.com/google-coral/edgetpu",
       "license": "Apache-2.0 (repository); model redistribution terms require separate review",
       "license_status": "source_repo_apache_2_model_weights_review_required",
-      "evidence_level": "E2",
+      "evidence_level": "E3",
       "size_note": "3,577,952B quantized model + 27,691B Imagenet labels = 3,605,643B complete, actual SHA256 and real pinned cat.bmp inference verified; model output top3 [286,282,283].",
       "app_candidates": [
         "Art Drift",
@@ -299,10 +299,17 @@
       ],
       "pack_digest_format": "sha256(join asset local path UTF8 + NUL + decimal size UTF8 + NUL + raw per-asset SHA256 in source manifest order)",
       "source_bytes_verified": true,
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47088157123",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47088157123",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47088363556",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47088363556",
       "upstream_test_path": "scripts/mobilenetv2_quant_probe.py",
-      "test_scope": "Google Coral pinned cat.bmp test: MobileNetV2 INT8 224x224 RGB, 1001 Imagenet classes, expected class 286 appears top3 [286,282,283] with Linux CPU TFLite 2.14.0; general accuracy/mobile not validated"
+      "test_scope": "Google Coral pinned cat.bmp test: MobileNetV2 INT8 224x224 RGB, 1001 Imagenet classes, expected class 286 appears top3 [286,282,283] with Linux CPU TFLite 2.14.0; general accuracy/mobile not validated",
+      "certification_scope": "Verified exact 3,605,643B MobileNetV2 INT8 model+labels, Linux CPU tflite-runtime 2.14.0, Google Coral original cat.bmp input resized to 224x224 RGB, 1001-class output with documented class 286 top-1 in [286,282,283]",
+      "certification_limits": "E3 only for a single pinned, correctly labeled Google Coral cat image regression and valid TFLite inference/pack integrity; NOT general classification accuracy, NOT Android/iOS device or offline consumer integration, NOT Play Store readiness. Commercial redistribution of third-party model weights/dataset labels remains review_required.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47088363556",
+        "source_pr_head_sha": "cf260d79988273868a42d5181a18c7f2ea57f6a2",
+        "method": "Source Git 5020de9386ff370dcc1f63291a2d0f98eeb98adb, exact-model SHA256 locked, original labeled cat.bmp functional test PASS Linux CPU"
+      }
     },
     {
       "id": "TAI-009",

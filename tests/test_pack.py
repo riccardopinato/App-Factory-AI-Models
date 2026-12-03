@@ -37,7 +37,7 @@ class TinyAITest(unittest.TestCase):
         self.assertEqual(validate(catalog), [])
         self.assertGreaterEqual(len(catalog["models"]), 28)
         certified = [m for m in catalog["models"] if m["evidence_level"] in ("E3", "E4", "E5")]
-        self.assertEqual({m["id"] for m in certified}, {"TAI-002", "TAI-004"})
+        self.assertEqual({m["id"] for m in certified}, {"TAI-002", "TAI-004", "TAI-008"})
         self.assertTrue(all(m["certification_scope"] and m["certification_limits"] for m in certified))
         self.assertTrue(all(m["device_tested"] is False for m in certified))
         self.assertTrue(all(m["consumer_integrated"] is False for m in certified))
