@@ -29,7 +29,25 @@ WAV_SHA={
 }
 # After source discovery, use exact pinned upstream synthetic dataset commit
 # rather than mutable 'main'. This gate prevents false claims of provenance.
-EXPECTED_DATASET_REVISIONS={}
+EXPECTED_DATASET_REVISIONS={
+ "TAI-029":"ccec0206849aa67808fe644b288ad7317f26cf84",
+ "TAI-031":"5783361de5358a19a79395babd7639e83612a136",
+ "TAI-032":"026ecd10bb1d7b471b82b56ddf43083a24bf4765",
+}
+EXPECTED_POSITIVE_SHA={
+ "TAI-029":{
+  "train/edge-tts-grid/en-GB-MaisieNeural_+0%_+10Hz_0.wav":"8ce59b3395e31e17740ddfcf6e4a8f738ad32a9d599bb2dc0f3074295ffec5cf",
+  "train/edge-tts-grid/en-KE-AsiliaNeural_+0%_+10Hz_0.wav":"fe4fae1433cbbc4aa35646c287dda9bb7586371ffa532a4094479f12174be158",
+  "train/edge-tts-grid/en-US-AvaNeural_-25%_-10Hz_0.wav":"9fe529ff3fa15dd19068c31778f7fe91bf9a01b3d9ee28647f2979f4fb306877"},
+ "TAI-031":{
+  "train/edge-tts-grid/en-AU-NatashaNeural_+0%_+0Hz_0.wav":"56234163d7c84db02e7a26653e5c5aace4f116a0a239860d6a5af92d201526db",
+  "train/edge-tts-grid/en-PH-JamesNeural_+25%_-10Hz_0.wav":"3c34972845d06fbf6252dab678b4a379f6d1beabb5e0a15731e502a8bc116c58",
+  "train/edge-tts-grid/en-ZA-LukeNeural_-25%_-10Hz_2.wav":"994e283614c813a95f882cbfb99f7d5b4b2a802db03d6aa90e13db2f42868200"},
+ "TAI-032":{
+  "train/edge-tts-2026-09-18/en-AU-NatashaNeural_m12pct_m10Hz_excl.wav":"82c328e13bf823a3f69248af24ee3cd946575137d76cbcdc0c25908935dddddc",
+  "train/edge-tts-2026-09-18/en-ZA-LeahNeural_p0pct_m20Hz_plain.wav":"40492168d8c76d5fd3a4fe615eaae78fbb960100e107e2eda53427016361ee18",
+  "train/edge-tts-multivoice/feb4f912e31e.wav":"1ff1544c070e0189ced1784520eb5faf5786221693ab7dab96754c3e2dd48f69"},
+}
 
 
 def fetch(url,cap,sha=None):
@@ -114,14 +132,14 @@ def infer(model,features,cutoff,window):
             "triggered":bool(smooth and max(smooth)>=cutoff)}
 
 
-def synthetic_positives(key,n,expected_revision):
+def synthetic_positives(model_id,key,n,expected_revision):
     from huggingface_hub import HfApi,hf_hub_download
     dataset=f"TigreGotico/synthetic-wakeword-{key}"
     api=HfApi()
-    info=api.dataset_info(dataset)
-    if expected_revision and info.sha!=expected_revision:
-        raise ValueError("dataset revision changed since pinned source approval")
+    info=api.dataset_info(dataset,revision=expected_revision) if expected_revision else api.dataset_info(dataset)
     revision=expected_revision or info.sha
+    if info.sha!=revision:
+        raise ValueError("source revision resolution differs from locked commit")
     all_paths=api.list_repo_files(dataset,repo_type="dataset",revision=revision)
     eligible=sorted(p for p in all_paths if p.startswith("train/edge-tts-grid/") and p.lower().endswith(".wav"))
     if len(eligible)<n:
@@ -130,12 +148,17 @@ def synthetic_positives(key,n,expected_revision):
     if len(eligible)<n:
         raise ValueError(f"{dataset}: no eligible labelled 16-bit PCM WAV positive samples")
     # Spread the picks over the file list to avoid adjacent same-speaker examples.
-    picks=[eligible[i*(len(eligible)-1)//max(n-1,1)] for i in range(n)]
+    pins=EXPECTED_POSITIVE_SHA.get(model_id)
+    picks=sorted(pins) if pins else [eligible[i*(len(eligible)-1)//max(n-1,1)] for i in range(n)]
+    if pins and (len(pins)!=n or any(p not in all_paths for p in picks)):
+        raise ValueError("locked positive fixture set missing in source revision")
     results=[]
     for path in picks:
         file=Path(hf_hub_download(dataset,path,repo_type="dataset",revision=revision))
         data=file.read_bytes()
         if not data or len(data)>1_500_000: raise ValueError("positive WAV exceeds bounded size")
+        if pins and hashlib.sha256(data).hexdigest()!=pins[path]:
+            raise ValueError("pinned positive audio SHA256 changed")
         results.append((path,data,hashlib.sha256(data).hexdigest()))
     return dataset,revision,results
 
@@ -144,6 +167,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--model-id",required=True,choices=sorted(NAMES))
     parser.add_argument("--discovery",action="store_true",help="measure without E3 claim and discover source revisions")
+    parser.add_argument("--require-e3",action="store_true",help="fail if exact frontend cannot separate positive/negative fixtures")
     args=parser.parse_args()
     ident,key=NAMES[args.model_id]
     db=json.loads((ROOT/"registry/MODELS.json").read_text())
@@ -171,7 +195,7 @@ def main():
         dataset="tensorflow/tflite-micro source real speech"
         revision=TFLM_COMMIT
     else:
-        dataset,revision,positives=synthetic_positives(key,3,
+        dataset,revision,positives=synthetic_positives(args.model_id,key,3,
                  EXPECTED_DATASET_REVISIONS.get(args.model_id))
         neg=negatives
     checked=[]
@@ -197,6 +221,8 @@ def main():
          "source_positives":"synthetic TTS voice, not natural real speakers" if key else "TFLM actual spoken yes/no",
          "records":checked,"android_tested":False,"general_quality_certified":False},sort_keys=True),flush=True)
     print("FASTTRACK49_C_FRONTEND_STREAMING_RESULT",flush=True)
+    if args.require_e3 and not passed:
+        raise SystemExit("FAIL_CLOSED_WAVEFORM_OR_WAKEWORD_GATE: E3 not supported")
 
 
 if __name__=="__main__":
