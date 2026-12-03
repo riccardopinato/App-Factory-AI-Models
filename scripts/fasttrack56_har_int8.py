@@ -10,7 +10,8 @@ from pathlib import Path
 import numpy as np
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import f1_score,accuracy_score,confusion_matrix,precision_score,recall_score
-URL="https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip"\nSOURCE_SHA256="c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031"
+URL="https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip"
+SOURCE_SHA256="c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031"
 ACTIVITY=["WALKING","WALKING_UPSTAIRS","WALKING_DOWNSTAIRS","SITTING","STANDING","LAYING"]
 
 def download():
