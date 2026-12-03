@@ -6,7 +6,7 @@
   "source": "registry/MODELS.json",
   "hard_pack_limit_exclusive_bytes": 10000000,
   "goal": "parallel source locked verification with exactly one owner per ID and source-true grades",
-  "status": "planning_only_no_model_tests_started",
+  "status": "wave1_recorded_two_scoped_E3_six_gated_candidates",
   "max_parallel_lanes": 4,
   "lanes": {
     "A": "vision",
@@ -44,7 +44,9 @@
       "target": "reuse_E3",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": "8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83"
+      "source_sha256_if_previously_verified": "8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83",
+      "current_evidence": "E3",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-002",
@@ -58,7 +60,9 @@
       "target": "reuse_E3",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31"
+      "source_sha256_if_previously_verified": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+      "current_evidence": "E3",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-003",
@@ -72,7 +76,9 @@
       "target": "E1_if_source_verified",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-004",
@@ -86,7 +92,9 @@
       "target": "reuse_E3",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": "117a39060380268a7d75713f6ba07b0c4a3b423359c26a5902d89de873ca25de"
+      "source_sha256_if_previously_verified": "117a39060380268a7d75713f6ba07b0c4a3b423359c26a5902d89de873ca25de",
+      "current_evidence": "E3",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-005",
@@ -100,7 +108,9 @@
       "target": "reuse_child_only",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-006",
@@ -114,7 +124,9 @@
       "target": "reuse_child_only",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-007",
@@ -128,7 +140,9 @@
       "target": "E1_if_source_verified",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-008",
@@ -142,7 +156,9 @@
       "target": "E3_scope_extension_only",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": "427a62609ed326cf88c224afb6ae72fbd32edf834686240f581f07e7a6f996cf"
+      "source_sha256_if_previously_verified": "427a62609ed326cf88c224afb6ae72fbd32edf834686240f581f07e7a6f996cf",
+      "current_evidence": "E3",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-009",
@@ -156,7 +172,9 @@
       "target": "HOLD_over_10MB",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-010",
@@ -170,7 +188,9 @@
       "target": "HOLD_legal",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-011",
@@ -184,7 +204,9 @@
       "target": "E0_family_status",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-012",
@@ -198,7 +220,9 @@
       "target": "E0_family_status",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-013",
@@ -212,7 +236,9 @@
       "target": "E3_if_verified",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E2",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-014",
@@ -226,7 +252,9 @@
       "target": "HOLD_legal",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-015",
@@ -240,7 +268,9 @@
       "target": "E3_scope_extension_only",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+      "source_sha256_if_previously_verified": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "current_evidence": "E3",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-016",
@@ -252,9 +282,11 @@
       "wave": 1,
       "task": "Select exact TinyStories 1M checkpoint plus tokenizer, full pack and license",
       "target": "E1_if_source_verified",
-      "execution_state": "planned_not_executed",
+      "execution_state": "oversized_original_observed_E0_quant_checkpoint_hold",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-017",
@@ -266,9 +298,11 @@
       "wave": 1,
       "task": "Select exact TinyStories 3M checkpoint plus tokenizer, full pack and license",
       "target": "E1_if_source_verified",
-      "execution_state": "planned_not_executed",
+      "execution_state": "oversized_original_observed_E0_quant_checkpoint_hold",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-018",
@@ -282,7 +316,9 @@
       "target": "HOLD_until_trained",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-019",
@@ -296,7 +332,9 @@
       "target": "HOLD_until_trained",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-020",
@@ -310,7 +348,9 @@
       "target": "HOLD_until_trained",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-021",
@@ -324,7 +364,9 @@
       "target": "HOLD_until_trained",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-022",
@@ -338,7 +380,9 @@
       "target": "HOLD_safety",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-023",
@@ -352,7 +396,9 @@
       "target": "HOLD_until_trained",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-024",
@@ -366,7 +412,9 @@
       "target": "HOLD_missing_model",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-025",
@@ -380,7 +428,9 @@
       "target": "HOLD_until_trained",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-026",
@@ -394,7 +444,9 @@
       "target": "HOLD_until_trained",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-027",
@@ -406,9 +458,12 @@
       "wave": 1,
       "task": "Real text detection: decoded box localization and labeled negative documents",
       "target": "E3_if_verified",
-      "execution_state": "planned_not_executed",
+      "execution_state": "verified_E3_scoped_real_input",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E3",
+      "current_catalog_status": "candidate",
+      "evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47113203270"
     },
     {
       "id": "TAI-028",
@@ -422,7 +477,9 @@
       "target": "E1_if_eligible",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": null
+      "source_sha256_if_previously_verified": null,
+      "current_evidence": "E0",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-029",
@@ -434,9 +491,11 @@
       "wave": 1,
       "task": "Real audio keyword Okay Nabu positive/negative with model-specific frontend",
       "target": "E3_if_verified",
-      "execution_state": "planned_not_executed",
+      "execution_state": "source_frontend_audited_E2_real_audio_hold",
       "model_changed": false,
-      "source_sha256_if_previously_verified": "eabd6198a7a44d4ee89d6455bbf1ae9e9af30247aa6e698e4aac42962a813292"
+      "source_sha256_if_previously_verified": "eabd6198a7a44d4ee89d6455bbf1ae9e9af30247aa6e698e4aac42962a813292",
+      "current_evidence": "E2",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-030",
@@ -448,9 +507,11 @@
       "wave": 1,
       "task": "Real audio VAD speech/non-speech with model-specific frontend",
       "target": "E3_if_verified",
-      "execution_state": "planned_not_executed",
+      "execution_state": "source_frontend_audited_E2_real_audio_hold",
       "model_changed": false,
-      "source_sha256_if_previously_verified": "55d30538e908f64b6846fc41a329c20ca45b1c147f4fd568039e1da98120d828"
+      "source_sha256_if_previously_verified": "55d30538e908f64b6846fc41a329c20ca45b1c147f4fd568039e1da98120d828",
+      "current_evidence": "E2",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-031",
@@ -462,9 +523,11 @@
       "wave": 1,
       "task": "Real Hey Jarvis recordings and negative speech/noise tests",
       "target": "E3_if_verified",
-      "execution_state": "planned_not_executed",
+      "execution_state": "source_frontend_audited_E2_real_audio_hold",
       "model_changed": false,
-      "source_sha256_if_previously_verified": "918abf155e7ff2dfa1ea59795cf036ae0c0c358639088b5cb1131e720b5c4b19"
+      "source_sha256_if_previously_verified": "918abf155e7ff2dfa1ea59795cf036ae0c0c358639088b5cb1131e720b5c4b19",
+      "current_evidence": "E2",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-032",
@@ -476,9 +539,11 @@
       "wave": 1,
       "task": "Real Hey Mycroft recordings and negative speech/noise tests",
       "target": "E3_if_verified",
-      "execution_state": "planned_not_executed",
+      "execution_state": "source_frontend_audited_E2_real_audio_hold",
       "model_changed": false,
-      "source_sha256_if_previously_verified": "81e84d841650091879860e911890c5101672fef669e3135ee747ad700327f9e0"
+      "source_sha256_if_previously_verified": "81e84d841650091879860e911890c5101672fef669e3135ee747ad700327f9e0",
+      "current_evidence": "E2",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-033",
@@ -492,7 +557,9 @@
       "target": "E2_or_E3_if_verified",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d"
+      "source_sha256_if_previously_verified": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
+      "current_evidence": "E1",
+      "current_catalog_status": "hold"
     },
     {
       "id": "TAI-034",
@@ -506,7 +573,9 @@
       "target": "reuse_E3",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf"
+      "source_sha256_if_previously_verified": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+      "current_evidence": "E3",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-035",
@@ -520,7 +589,9 @@
       "target": "reuse_E3",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f"
+      "source_sha256_if_previously_verified": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f",
+      "current_evidence": "E3",
+      "current_catalog_status": "candidate"
     },
     {
       "id": "TAI-036",
@@ -532,9 +603,12 @@
       "wave": 1,
       "task": "Real-image pairwise embedding retrieval with positives/negatives and official preprocessing",
       "target": "E3_if_verified",
-      "execution_state": "planned_not_executed",
+      "execution_state": "verified_E3_scoped_real_input",
       "model_changed": false,
-      "source_sha256_if_previously_verified": "bbbb4c51a55a53905af1daec995ca1aae355046f8839bb8c9f5ce9271394bc40"
+      "source_sha256_if_previously_verified": "bbbb4c51a55a53905af1daec995ca1aae355046f8839bb8c9f5ce9271394bc40",
+      "current_evidence": "E3",
+      "current_catalog_status": "candidate",
+      "evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47112387734"
     },
     {
       "id": "TAI-037",
@@ -548,7 +622,9 @@
       "target": "E3_scope_extension_only",
       "execution_state": "planned_not_executed",
       "model_changed": false,
-      "source_sha256_if_previously_verified": "eb448f05cf56a73247d2ac57b45b64d7fa6af56599aba4ff22aedd56709f7ec9"
+      "source_sha256_if_previously_verified": "eb448f05cf56a73247d2ac57b45b64d7fa6af56599aba4ff22aedd56709f7ec9",
+      "current_evidence": "E3",
+      "current_catalog_status": "candidate"
     }
   ],
   "required_inference_evidence": [
@@ -559,5 +635,36 @@
     "narrow certification scope and explicit limits"
   ],
   "write_contract": "parallel on disjoint model scripts/reports; one writer commits registry and generated views into a single cumulative PR; no concurrent registry writes",
-  "rights_and_device": "commercial redistribution rights and Android physical inference gates remain independent and not satisfied by this planning file"
+  "rights_and_device": "commercial redistribution rights and Android physical inference gates remain independent and not satisfied by this planning file",
+  "wave1_executed_at": "2026-12-03",
+  "current_counts": {
+    "E0": 21,
+    "E1": 1,
+    "E2": 5,
+    "E3": 10,
+    "E4": 0,
+    "E5": 0
+  },
+  "wave1_summary": {
+    "source_lock_proved_and_promoted": [
+      "TAI-027",
+      "TAI-036"
+    ],
+    "audio_source_config_reviewed_E2_unchanged": [
+      "TAI-029",
+      "TAI-030",
+      "TAI-031",
+      "TAI-032"
+    ],
+    "tinystories_original_oversize_E0_hold": [
+      "TAI-016",
+      "TAI-017"
+    ],
+    "e3_run_urls": {
+      "TAI-027": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47113203270",
+      "TAI-036": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47112387734"
+    },
+    "full_wave1_report": "docs/FASTTRACK48_WAVE1_RESULTS.md",
+    "source_audit": "reports/FASTTRACK48_WAVE1_SOURCE_AUDIT.json"
+  }
 }
