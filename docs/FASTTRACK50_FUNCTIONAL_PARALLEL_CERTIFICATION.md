@@ -1,0 +1,39 @@
+# Fast Track IA 5.0 — Functional Parallel Certification
+
+**Stato:** implementazione del *routing funzionale* e certificazione parallela, non auto-certificazione dei checkpoint. **Factory baseline fissata:** `b2ccbf651e27dcd27055e1bde00853df1e972a10`. **Catalogo sorgente:** 52 ID congelati ereditati da 4.9; non cambiano nomi, pesi, stadi o licenze. Valido fino a modifica esplicita del lock.
+
+## Sei famiglie e stato verificato
+
+| Famiglia | Totale | E0 | E1 | E2 | E3 | E4/E5 | Prossimi esperimenti |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Vision (immagini/visione) | 17 | 8 | 0 | 0 | 9 | 0 | Correzione checkpoint E0 e benchmark etichettati per rilevamento, pose, maschere, SR |
+| Audio e voce | 17 | 10 | 0 | **1** | 6 | 0 | **TAI-030 VAD HOLD**: voce/rumore/silenzio con frontend originale; gli altri E3 su corpus indipendenti |
+| Testo e NLP | 5 | 3 | 0 | 0 | 2 | 0 | Accuratezza lingue su frasi brevi e confronto semantico italiano |
+| OCR/documenti | 4 | 2 | 0 | 0 | 2 | 0 | Dataset documenti annotati, scoring riconoscitore e detector |
+| Generazione di testo | 3 | 3 | 0 | 0 | 0 | 0 | Prima identificare checkpoint e tokenizer completi sotto 10 MB |
+| Sensori/dati tabellari | 6 | 6 | 0 | 0 | 0 | 0 | Dataset per manutenzione/anomalie, training data leakage, target/app specifici |
+| **Totale** | **52** | **32** | **0** | **1** | **19** | **0** | |
+
+`registry/MODELS.json` resta l'unica source of truth degli stadi. Il nuovo [registro derivato delle corsie](../reports/FASTTRACK50_FUNCTIONAL_LANES.json) viene rigenerato da `scripts/fasttrack50_functional_lanes.py` e verifica l'assegnazione **esatta una volta** di tutti i 52 ID. Le corsie non sono rami Git permanenti: sono unità di lavoro, PR indipendenti per le modifiche reali e job CI separati (niente sei copie divergenti di un catalogo).
+
+## Pipeline pratica
+
+1. **Classificazione deterministica**: la categoria del registro determina esattamente una delle sei famiglie. Categoria nuova/sconosciuta = errore bloccante; nessuna categoria assegnata tramite supposizioni o similarity.
+2. **Grado E0**: source, checkpoint esatto, runtime/test realmente disponibili e total pack inferiore al limite, inclusi tokenizer e dati necessari. Non eseguire un candidato senza asset autentici.
+3. **E1/E2**: riprodurre le inferenze originali, sia positive sia negative, sull'hardware/runtime appropriato, mantenendo visibili i fallimenti. Il VAD TAI-030 **non passa**; non diventa E3 semplicemente cambiando ramo.
+4. **E3**: test su corpora holdout, asset versionati e scoring specifico del dominio; nessuna automatica attribuzione di accuratezza generale.
+5. **E4**: Android ARM64 su dispositivo fisico, misure RAM/latency/energia, dimensioni esatte inclusi i runtime e 16 KB ELF dove applicabile.
+6. **E5 / release**: integrazione consumer tracciata e diritti commerciali approvati per il pacchetto esatto; gate centrale non aggirabile.
+
+**CI:** la job sempre attiva `audit` valida registro, cohort, matrice 4.9, matrice funzionale 5.0, immutabilità dei 52 ID, sintassi/test e assenza di checkpoint nel repo. In parallelo vengono eseguiti i sei job della matrice `fasttrack50-functional-lanes`, indipendenti, `max-parallel: 6`, `fail-fast: false`; ogni job valuta un'unica famiglia. `scripts/ci_impact.py` continua a decidere i job di inferenza incrementali per singolo modello, **non** si riavviano 19 E3 per ogni cambio documentale.
+
+**Comandi:**
+
+```bash
+python3 -m scripts.fasttrack50_functional_lanes --check
+python3 -m scripts.fasttrack50_functional_lanes --lane audio
+python3 -m scripts.fasttrack50_functional_lanes --write
+python3 -m unittest discover -s tests -v
+```
+
+**Nota sulle prestazioni:** sei job indipendenti riducono la contesa logica e isolano i fallimenti, ma non significano accelerazione 6×: per le inferenze dominano download, compilazione, dataset, cache, limiti GitHub Actions e test fisici. Questa prima PR realizza **routing, audit e CI**, non inventa sei nuove campagne di benchmark o certificazioni E4.
