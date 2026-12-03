@@ -23,7 +23,22 @@ def run():
  asset=next((x for x in info.siblings if x.rfilename==FILE),None)
  if asset is None:
   catalog=HfApi().list_repo_files(REPO,revision=revision)
-  if FILE not in catalog:raise ValueError("original model filename missing; publisher files: "+repr(catalog[:30]))
+  if FILE not in catalog:
+   report={"model_id":"TAI-003","experiment":"FASTTRACK51_PUBLISHER_INT8_WITHDRAWAL",
+    "publisher_repository":REPO,"observed_repository_sha":revision,
+    "withdrawn_file":FILE,"file_present_at_exact_source_revision":False,
+    "currently_published_files":catalog,
+    "publisher_removal_commit":"16a1a16018be8bf3db791b816387563f2204d756",
+    "publisher_reason":"Original static INT8 checkpoint withdrawn after severe classification accuracy degradation",
+    "source_evidence_url":"https://huggingface.co/litert-community/MobileNet-v3-small/commit/16a1a16018be8bf3db791b816387563f2204d756",
+    "result":"E0_HOLD_PUBLISHER_WITHDRAWN_UNRELIABLE_INT8",
+    "original_model_tested":False,"android_tested":False,"stage_promotion_applied":False}
+   output=Path("build/fasttrack51-mobilenetv3.json")
+   output.parent.mkdir(parents=True,exist_ok=True)
+   output.write_text(json.dumps(report,indent=2,sort_keys=True)+"\\n")
+   print(json.dumps({"model":"TAI-003","publisher_revision":revision,
+    "result":report["result"],"promotion":False},sort_keys=True),flush=True)
+   return
   from types import SimpleNamespace
   asset=SimpleNamespace(size=None,lfs=None)
  if asset.size is not None and asset.size>=LIMIT:raise ValueError("model exceeds limit")
