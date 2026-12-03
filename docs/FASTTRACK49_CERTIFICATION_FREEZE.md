@@ -7,9 +7,9 @@
 | Grado | Voci | Significato effettivo |
 |---|---:|---|
 | E0 | 32 | Proposte, famiglie senza checkpoint/pesi verificati, e casi HOLD |
-| E1 | 1 | Sorgente individuata, inferenza non attestata |
-| E2 | 5 | Sorgente/grafo verificati parzialmente, campioni reali insufficienti |
-| E3 | 14 | Inferenza funzionale circoscritta su Linux CPU, NON qualità generale |
+| E1 | 0 | Sorgente individuata, inferenza non attestata |
+| E2 | 4 | Sorgente/grafo verificati parzialmente, campioni reali insufficienti |
+| E3 | 16 | Inferenza funzionale circoscritta su Linux CPU, NON qualità generale |
 | E4 | 0 | Nessuna prova ARM64 su dispositivo fisico registrata |
 | E5 | 0 | Nessuna integrazione consumer certificata |
 | **Totale** | **52** | **0** record con diritti commerciali approvati per esatto pacchetto |
@@ -72,6 +72,10 @@ Ulteriori tre modelli E3 — Hand Landmarker, BlazeFace e Selfie Segmenter — s
 ## Batch 03 — robustezza testo in due corsie parallele
 
 [Fast Track 4.9 — Text robustness batch 03](FASTTRACK49_TEXT_BATCH03_RESULTS.md): fastText 21/24 frasi brevi corrette, con 3 saluti monoverbali non riconosciuti; Model2Vec 3/3 confronti semantici inglesi e 2/3 italiani. Tutti gli errori documentati; nessun innalzamento E4/E5.
+
+## Batch 04 — sei modelli E1/E2 e due promozioni native documentate
+
+[Fast Track 4.9 batch 04 — TFLM native e microWakeWord](FASTTRACK49_E1E2_NATIVE_AUDIO_BATCH04.md): Micro Speech TAI-013 e Person Detection TAI-033 promossi a E3 per i soli test C++ originali Linux con corrispondenza byte-per-byte degli array compilati. Quattro microWakeWord restano E2 e richiedono ancora frontend audio esatto e voci positive. Nuova distribuzione 32 E0 / 0 E1 / 4 E2 / 16 E3.
 
 ## Condizioni per chiudere Fast Track 4.9
 
