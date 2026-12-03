@@ -43,7 +43,7 @@
 | TAI-035 | [MediaPipe BlazeFace short-range float16 face detector](https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite) | vision-face | E3 | candidate | FrameLab, Android Omni Cleaner |
 | TAI-036 | [MediaPipe MobileNetV3-Small float32 image embedder](https://storage.googleapis.com/mediapipe-models/image_embedder/mobilenet_v3_small/float32/1/mobilenet_v3_small.tflite) | vision-embedding | E3 | candidate | Art Drift, FrameLab |
 | TAI-037 | [PP-OCRv4 English-only mobile recognizer](https://github.com/PaddlePaddle/PaddleOCR) | ocr-recognition | E3 | candidate | PDF Pocket Tools, Notes-Ecosistema |
-| TAI-038 | [RNNoise](https://github.com/xiph/rnnoise) | audio-denoising | E0 | candidate | Notes-Ecosistema, FrameLab |
+| TAI-038 | [RNNoise](https://github.com/xiph/rnnoise) | audio-denoising | E0 | hold | Notes-Ecosistema, FrameLab |
 | TAI-039 | [DTLN quantized speech enhancement](https://github.com/breizhn/DTLN) | audio-denoising | E0 | candidate | Notes-Ecosistema, FrameLab |
 | TAI-040 | [DeepFilterNet lite candidate](https://github.com/Rikorose/DeepFilterNet) | audio-denoising | E0 | candidate | Notes-Ecosistema, FrameLab |
 | TAI-041 | [eSpeak NG offline speech synthesis engine](https://github.com/espeak-ng/espeak-ng) | speech-tts-non-neural | E0 | candidate | Notes-Ecosistema, World Days |
