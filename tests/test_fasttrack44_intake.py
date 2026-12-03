@@ -12,10 +12,28 @@ class FastTrack44TriageTests(unittest.TestCase):
         self.assertEqual({m["id"] for m in db["models"] if "intake_status" in m},
                          {t["id"] for t in triage["records"]})
         self.assertTrue(all(not t["certified"] for t in triage["records"]))
+        # Historical triage report is immutable; later waves may advance only
+        # explicitly audited IDs without retroactively rewriting the old 23.
+        wave48_progress = {
+            "TAI-016": "EXACT_QUANTIZED_CHECKPOINT_MISSING_ORIGINAL_PYTORCH_OVER_CAP",
+            "TAI-017": "EXACT_QUANTIZED_CHECKPOINT_MISSING_ORIGINAL_PYTORCH_OVER_CAP",
+            "TAI-027": "EXACT_SOURCE_PACK_E3_SINGLE_REAL_DEMO_DB_DETECTION_ONLY",
+        }
         for row in triage["records"]:
             obj=model_by_id[row["id"]]
-            self.assertEqual(obj["intake_status"],row["status"])
-            self.assertEqual(obj["intake_reason"],row["reason"])
+            if row["id"] in wave48_progress:
+                self.assertEqual(obj["intake_status"],wave48_progress[row["id"]])
+                if row["id"] == "TAI-027":
+                    self.assertEqual(obj["evidence_level"],"E3")
+                    self.assertEqual(obj["pack_verified_bytes"],4_923_617)
+                    self.assertIn("certification_evidence",obj)
+                else:
+                    self.assertEqual(obj["evidence_level"],"E0")
+                    self.assertEqual(obj["catalog_status"],"hold")
+                    self.assertFalse(obj["original_publisher_reference_wave48"]["quantized_checkpoint_found"])
+            else:
+                self.assertEqual(obj["intake_status"],row["status"])
+                self.assertEqual(obj["intake_reason"],row["reason"])
             self.assertTrue(all(ref in model_by_id for ref in row["prior_verified_sources"]))
         self.assertEqual(model_by_id["TAI-006"]["related_model_ids"],["TAI-029","TAI-030","TAI-031","TAI-032"])
         self.assertEqual(model_by_id["TAI-015"]["model_asset_kind"],"mediapipe_task_bundle_zip")

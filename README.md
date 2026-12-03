@@ -4,7 +4,7 @@ Catalogo permanente per modelli ultraleggeri: **meno di 10.000.000 byte** per pe
 
 ## Catalogo al 3 dicembre 2026
 
-**37 voci preservate**: 21 E0, 1 E1 HOLD (TFLM Person Detection su runtime Linux standard), **7 E2** (sorgente/pacchetti e test circoscritti), **8 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
+**37 voci preservate**: 21 E0, 1 E1 HOLD (TFLM Person Detection su runtime Linux standard), **5 E2** (sorgente/pacchetti e test circoscritti), **10 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
 
 - [Catalogo navigabile](docs/CATALOG.md) e [registro canonico con SHA-256](registry/MODELS.json).
 - [Fast Track IA 4.3 — verifica incrementale e nuovi modelli Google](docs/FASTTRACK43_INCREMENTAL.md).
@@ -18,7 +18,7 @@ Catalogo permanente per modelli ultraleggeri: **meno di 10.000.000 byte** per pe
 
 I controlli GitHub Actions analizzano quali modelli, script condivisi o workflow sono cambiati. **Modelli già verificati e invariati non vengono ripetuti automaticamente.** L'audit del catalogo si esegue sempre; è possibile una regressione completa manuale. Pesi di terzi mai committati nel repository.
 
-YAMNet ufficiale da 4,13 MB (I/O float32) e BlazeFace FP16 da 230 KB sono ora **E3 soltanto sui loro due test Linux CPU con input reali e negativi fissati da SHA-256** (miagolio vs silenzio, ritratto con 1 volto vs immagine bianca). MobileNetV3-Small image embedder da 4,12 MB (I/O float32) resta **E2** con inferenza sintetica TFLite Linux. **Non** equivalgono a varianti INT8 né a benchmark di accuratezza generale. Licenze dei singoli pesi, test Android/iOS, dati diversi dalle fixture e distribuzione commerciale restano non certificati.
+YAMNet ufficiale da 4,13 MB (I/O float32) e BlazeFace FP16 da 230 KB sono ora **E3 soltanto sui loro due test Linux CPU con input reali e negativi fissati da SHA-256** (miagolio vs silenzio, ritratto con 1 volto vs immagine bianca). MobileNetV3-Small image embedder da 4,12 MB (I/O float32) è **E3 limitato** su due fotografie originali Google, sei trasformazioni e un confronto negativo fra fotografie distinte, con [CI eseguita](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47112387734). **Non** equivalgono a varianti INT8 né a benchmark di accuratezza generale. Licenze dei singoli pesi, test Android/iOS, dati diversi dalle fixture e distribuzione commerciale restano non certificati.
 
 Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 MB a un APK *debug* senza pesi. Serve un adapter CPU-only più piccolo, il delta ARM64 release, diritti su tutti i componenti e test fisici prima di riutilizzare i modelli in app.
 
@@ -40,4 +40,8 @@ Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 
 
 **OCR inglese CTC:** [12 immagini generate riconosciute dopo normalizzazione](docs/PADDLE_CTC_FUNCTIONAL.md), test Linux CPU; fase di promozione E3 limitata in corso, nessuna prova su documenti fotografati.
 
-**Fast Track IA 4.7:** [TAI-034 e TAI-035 E3 Linux CPU limitati, input reali/source fixture SHA-256](docs/FASTTRACK47_REAL_FUNCTIONAL.md). 37 voci, 21 E0 / 1 E1 / 7 E2 / 8 E3; E4/E5 zero. Licenze e Android in HOLD.
+**Fast Track IA 4.7:** [TAI-034 e TAI-035 E3 Linux CPU limitati, input reali/source fixture SHA-256](docs/FASTTRACK47_REAL_FUNCTIONAL.md). Baseline storica 37 voci, 21 E0 / 1 E1 / 7 E2 / 8 E3 prima della Wave 1; E4/E5 zero. Licenze e Android in HOLD.
+
+**Fast Track IA 4.8, prima verifica:** [TAI-036 E3 su due immagini originali (sei positivi, una coppia negativa reale)](docs/FASTTRACK48_WAVE1_RESULTS.md); 37 voci, 21 E0 / 1 E1 / 5 E2 / 10 E3, E4/E5 zero. [PR e CI](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47112387734). OCR detector TAI-027 raggiunge E3 solo su una immagine publisher/bianco; audio e TinyStories rimangono in HOLD.
+
+**PP-OCRv4 detector TAI-027:** [prova DB su immagine demo originale, 32 contorni candidati vs 0 blank](models/TAI-027.md); SHA256 pack completo, source e sample fissati, CI [PASS](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47113203270). Senza annotazioni ground truth dei contorni, accuratezza o OCR integrato, diritti e Android.
