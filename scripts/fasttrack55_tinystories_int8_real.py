@@ -33,6 +33,12 @@ def decode_tensor(info,buf):
  q=np.frombuffer(buf,dtype=np.int8).astype(np.float32)
  return torch.from_numpy((q[:info["elements"]]*info["scale"]).reshape(shape).copy())
 
+def add_deterministic_zip_entry(z,name,data):
+ entry=zipfile.ZipInfo(name,date_time=(1980,1,1,0,0,0))
+ entry.compress_type=zipfile.ZIP_DEFLATED
+ entry.external_attr=0o600<<16
+ z.writestr(entry,data,compresslevel=5)
+
 def main():
  parser=argparse.ArgumentParser()
  parser.add_argument('--model',choices=tuple(MODELS),required=True)
@@ -59,11 +65,11 @@ def main():
   for i,(name,tensor) in enumerate(sorted(weights.items())):
    info,buffer=encode_tensor(tensor)
    metadata[name]={"asset":f"t{i:04d}","sha256":hashlib.sha256(buffer).hexdigest(),**info}
-   z.writestr(f"t{i:04d}",buffer)
-  z.writestr("manifest.json",json.dumps(metadata,sort_keys=True))
-  z.writestr("config.json",Path(files["config.json"]).read_bytes())
-  z.writestr("tokenizer.json",Path(files["tokenizer.json"]).read_bytes())
-  z.writestr("tokenizer_config.json",Path(files["tokenizer_config.json"]).read_bytes())
+   add_deterministic_zip_entry(z,f"t{i:04d}",buffer)
+  add_deterministic_zip_entry(z,"manifest.json",json.dumps(metadata,sort_keys=True))
+  add_deterministic_zip_entry(z,"config.json",Path(files["config.json"]).read_bytes())
+  add_deterministic_zip_entry(z,"tokenizer.json",Path(files["tokenizer.json"]).read_bytes())
+  add_deterministic_zip_entry(z,"tokenizer_config.json",Path(files["tokenizer_config.json"]).read_bytes())
  pack=archive.read_bytes()
  compact_weights={}
  with zipfile.ZipFile(io.BytesIO(pack)) as z:
