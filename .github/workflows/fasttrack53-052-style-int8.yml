@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/fasttrack53_052_style_int8.py'
+      - 'scripts/fasttrack53_052_style_endtoend.py'
       - '.github/workflows/fasttrack53-052-style-int8.yml'
   workflow_dispatch:
 permissions:
@@ -16,13 +17,17 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.11'
-      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 pillow==10.4.0
       - name: Run publisher original source gates with fail-closed checks
-        run: python3 -m scripts.fasttrack53_052_style_int8
+        run: |
+          python3 -m scripts.fasttrack53_052_style_int8
+          python3 -m scripts.fasttrack53_052_style_endtoend
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: fasttrack53-052-style-int8-evidence
-          path: build/fasttrack53-052.json
+          path: |
+            build/fasttrack53-052.json
+            build/fasttrack53-052-endtoend.json
           if-no-files-found: warn
           retention-days: 30
