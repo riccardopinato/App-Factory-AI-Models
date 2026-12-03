@@ -10,7 +10,8 @@ import numpy as np
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.metrics import f1_score,precision_score,recall_score,confusion_matrix,accuracy_score
 from scipy.io import wavfile
-URL="https://storage.googleapis.com/download.tensorflow.org/data/mini_speech_commands.zip"\nSOURCE_SHA256="49650f2341b26d886b46b3f4fb8fed59e30300b17550f1ee4a768b3106cf93a0"
+URL="https://storage.googleapis.com/download.tensorflow.org/data/mini_speech_commands.zip"
+SOURCE_SHA256="49650f2341b26d886b46b3f4fb8fed59e30300b17550f1ee4a768b3106cf93a0"
 
 def fft_features(signal):
  from scipy.signal import stft
