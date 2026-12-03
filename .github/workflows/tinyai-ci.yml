@@ -26,6 +26,7 @@ jobs:
       run_fasttrack44_paddle_ocr: ${{ steps.diff.outputs.run_fasttrack44_paddle_ocr }}
       run_fasttrack45_paddle_inference: ${{ steps.diff.outputs.run_fasttrack45_paddle_inference }}
       run_fasttrack46_paddle_ctc: ${{ steps.diff.outputs.run_fasttrack46_paddle_ctc }}
+      run_fasttrack48_paddle_det_real: ${{ steps.diff.outputs.run_fasttrack48_paddle_det_real }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -346,3 +347,19 @@ jobs:
       - run: python3 -m pip install --user 'numpy<2' paddlepaddle==3.0.0 Pillow==10.4.0
       - name: Decode original model CTC class scores against 12 generated English samples
         run: python3 -m scripts.paddle_ctc_decode_probe
+
+  fasttrack48-paddle-det-real:
+    name: TAI-027 real official OCR sample and DB map screening (discovery E2)
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack48_paddle_det_real == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install original Paddle3 CPU and OpenCV contour decoder
+        run: python3 -m pip install --user 'numpy<2' paddlepaddle==3.0.0 Pillow==10.4.0 opencv-python-headless==4.10.0.84
+      - name: Run publisher original OCR image vs blank, source SHA discovery only
+        run: python3 -m scripts.paddle_db_detector_real_probe --observe-unpinned-image
