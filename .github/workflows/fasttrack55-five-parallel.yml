@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/fasttrack55_five_parallel.py'
       - 'scripts/fasttrack55_tinystories_int4_real.py'
+      - 'scripts/fasttrack55_tinystories_int8_real.py'
       - '.github/workflows/fasttrack55-five-parallel.yml'
       - 'docs/FASTTRACK55_FIVE_PARALLEL_ONE_PR.md'
   workflow_dispatch:
@@ -26,19 +27,19 @@ jobs:
           python-version: '3.11'
       - name: Fetch publisher metadata and apply independent model-specific E3 fail-closed admission
         run: python3 -m scripts.fasttrack55_five_parallel --model "${{ matrix.model }}"
-      - name: Real TinyStories-1M INT4 weight+tokenizer pack and CPU inference
-        if: matrix.model == 'TAI-016'
+      - name: Real TinyStories original INT8 pack + tokenizer and CPU generative inference
+        if: matrix.model == 'TAI-016' || matrix.model == 'TAI-017'
         run: |
           python3 -m pip install --user --index-url https://download.pytorch.org/whl/cpu 'torch==2.5.1+cpu'
           python3 -m pip install --user 'numpy<2' 'transformers==4.44.2' 'huggingface_hub==0.26.5' 'safetensors==0.4.5'
-          python3 -m scripts.fasttrack55_tinystories_int4_real
+          python3 -m scripts.fasttrack55_tinystories_int8_real --model "${{ matrix.model }}"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # pinned v4.6.2
         with:
           name: fasttrack55-${{ matrix.model }}-source-evidence
           path: |
             build/fasttrack55/${{ matrix.model }}.json
-            build/fasttrack55-tinystories-int4/report.json
+            build/fasttrack55/${{ matrix.model }}/report.json
           if-no-files-found: warn
           retention-days: 30
   batch-validation:
