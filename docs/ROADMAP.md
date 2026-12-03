@@ -1,5 +1,7 @@
 # TinyAI roadmap — 2026-12-03
 
+> **Roadmap operativa attuale:** [Fast Track IA 4.8 — certificazione massiva parallela in quattro corsie](FASTTRACK48_PARALLEL_CERTIFICATION_ROADMAP.md), con [coda JSON 37/37 ID](../reports/FASTTRACK48_PARALLEL_QUEUE.json). Questo documento conserva lo storico delle fasi precedenti, anche quando i vecchi checklist non sono stati aggiornati dopo evidenze successive. Lo stato canonico dei modelli resta `registry/MODELS.json`; il piano 4.8 non modifica i livelli E0–E5.
+
 - [x] P0 / Phase 1 — Initialize GitHub repo, source-controlled catalog, provenance policy and test infrastructure.
 - [x] P0 / Phase 2 (catalog) — Record 12 proposed families plus TFLM Micro Speech pinned-source E2 pilot, including license and missing-weight caveats.
 - [x] P0 / Phase 2 (first source fetcher) — Implement explicit allowlisted-by-schema, immutable-source download with Git SHA-1, byte count and SHA-256 checks; CI verifies official Micro Speech source assets. **This is not model inference or commercial distribution rights.**
