@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 37 voci.** E0: 21 · E1: 1 · E2: 6 · E3+: 9.
+**Totale: 37 voci.** E0: 21 · E1: 1 · E2: 5 · E3+: 10.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -32,7 +32,7 @@
 | TAI-024 | [Ultra-pruned NMT / neural dictionary](https://github.com/google/sentencepiece) | text-translation | E0 | hold | World Days, Cooking Anime |
 | TAI-025 | [fastText compressed sentiment classifier](https://fasttext.cc/docs/en/supervised-tutorial.html) | text-classification | E0 | hold | Notes-Ecosistema |
 | TAI-026 | [fastText compressed spam classifier](https://fasttext.cc/docs/en/supervised-tutorial.html) | text-classification | E0 | hold | Notes-Ecosistema |
-| TAI-027 | [PP-OCRv4 mobile text detector](https://github.com/PaddlePaddle/PaddleOCR) | ocr-detection | E2 | candidate | PDF Pocket Tools |
+| TAI-027 | [PP-OCRv4 mobile text detector](https://github.com/PaddlePaddle/PaddleOCR) | ocr-detection | E3 | candidate | PDF Pocket Tools |
 | TAI-028 | [PP-OCRv4 mobile text recognizer](https://github.com/PaddlePaddle/PaddleOCR) | ocr-recognition | E0 | hold | PDF Pocket Tools, Notes-Ecosistema |
 | TAI-029 | [microWakeWord V2 — Okay Nabu](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E2 | candidate | Notes-Ecosistema, Voice utility |
 | TAI-030 | [microWakeWord V2 — VAD](https://github.com/esphome/micro-wake-word-models) | audio-vad | E2 | candidate | Notes-Ecosistema, Anna's Diary |
