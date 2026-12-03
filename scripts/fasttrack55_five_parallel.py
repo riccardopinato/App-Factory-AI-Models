@@ -23,7 +23,7 @@ SOURCES = {
  "TAI-051": ("github", "facebookresearch/encodec", "0e2d0aed29362c8e8f52494baf3e6f99056b214f"),
 }
 CANDIDATES = tuple(SOURCES)
-MODEL_PATTERN = re.compile(r"(\\.onnx|\\.gguf|\\.tflite|\\.pt|\\.pth|\\.safetensors|\\.ckpt|\\.bin|\\.params|\\.tar|\\.tar.gz|\\.nb)$", re.I)
+MODEL_PATTERN = re.compile(r"(\.onnx|\.gguf|\.tflite|\.pt|\.pth|\.safetensors|\.ckpt|\.bin|\.params|\.tar|\.tar.gz|\.nb)$", re.I)
 
 def git_inventory(remote, sha):
  with tempfile.TemporaryDirectory(prefix="fasttrack55-") as work:
