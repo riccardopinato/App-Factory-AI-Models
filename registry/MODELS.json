@@ -1488,7 +1488,7 @@
       "license": "unknown",
       "license_status": "unreviewed",
       "evidence_level": "E0",
-      "size_note": "P1; C noise reduction neural DSP; model weights+preprocessor complete pack unknown; no measured mobile speed.",
+      "size_note": "Wave 2: official Xiph source commit and model_version SHA256 pinned, but original compressed transport archive is >50MB (CI bounded read); not an eligible model-pack measurement. No unpacked compact weights, inference, E1 or commercial rights verified.",
       "app_candidates": [
         "Notes-Ecosistema",
         "FrameLab"
@@ -1498,10 +1498,17 @@
       "inference_tested": false,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "created_at": "2026-12-03",
       "origin": "User proposal 2026-12-03: eight sub-10MB AI categories; unverified model family",
-      "kind": "unverified_user_proposal"
+      "kind": "unverified_user_proposal",
+      "source_repo": "xiph/rnnoise",
+      "source_commit": "70f1d256acd4b34a572f999a05c87bf00b67730d",
+      "rnnoise_official_archive_url": "https://media.xiph.org/rnnoise/models/rnnoise_data-0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37.tar.gz",
+      "rnnoise_official_archive_expected_sha256": "0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37",
+      "source_rights_note": "Xiph source COPYING BSD-family notice; original model weights archive redistribution status not independently approved for monetized apps. HOLD.",
+      "upstream_test_path": "scripts/rnnoise_source_discovery.py",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47117357168"
     },
     {
       "id": "TAI-039",
@@ -1600,23 +1607,46 @@
       "name": "MediaPipe Selfie Segmentation",
       "category": "vision-segmentation",
       "source_url": "https://github.com/google-ai-edge/mediapipe",
-      "license": "unknown",
-      "license_status": "unreviewed",
-      "evidence_level": "E0",
-      "size_note": "P1; pin official specific selfie segmentation checkpoint and required preprocessing/asset hashes; no tested packaging.",
+      "license": "Apache-2.0 model card; commercial release review pending",
+      "license_status": "review_required",
+      "evidence_level": "E3",
+      "size_note": "Publisher-sha256-pinned official 249537 B selfie segmenter and original Google portrait; real Linux CPU image segmentation E3 fixed positive/blank pair; no broad accuracy or device claims.",
       "app_candidates": [
         "FrameLab",
         "Android Omni Cleaner"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 249537,
+      "pack_sha256": "191ac9529ae506ee0beefa6b2c945a172dab9d07d1e802a290a4e4038226658b",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "User proposal 2026-12-03: eight sub-10MB AI categories; unverified model family",
-      "kind": "unverified_user_proposal"
+      "kind": "unverified_user_proposal",
+      "source_artifact_url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
+      "source_type": "publisher_sha256",
+      "source_sha256": "191ac9529ae506ee0beefa6b2c945a172dab9d07d1e802a290a4e4038226658b",
+      "source_assets": [
+        {
+          "path": "selfie_segmenter.tflite",
+          "bytes": 249537,
+          "sha256": "191ac9529ae506ee0beefa6b2c945a172dab9d07d1e802a290a4e4038226658b"
+        }
+      ],
+      "source_total_bytes": 249537,
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47116643573",
+      "upstream_test_path": "scripts/selfie_segmentation_real_probe.py",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47116643573",
+      "test_scope": "Official Google MediaPipe image_segmenter float16 model and original Google portrait.jpg versus generated white blank; CPU Tasks v0.10.21; pixel foreground >0.5 portrait 0.507332555 vs blank 0.",
+      "certification_scope": "E3 limited to SHA-256 verified official 249537-byte selfie segmentation and official portrait fixture, foreground area 50.7333%, generated all-white 0%; Linux CPU MediaPipe Tasks v0.10.21.",
+      "certification_limits": "One official portrait versus generated white control only; no pixel ground truth, mask IoU, multiple people, edge fidelity, video latency, battery, mobile/Flutter implementation, consent and commercial redistribution approval.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47116643573",
+        "source_pr_head_sha": "baa3f74c0f815086f190e2605135ce4dc888c3a2",
+        "method": "SHA256 pinned model and original Google portrait; executed ImageSegmenter Tasks CPU to 1024x820 confidence masks; portrait vs blank negative strict check."
+      }
     },
     {
       "id": "TAI-044",
@@ -1692,22 +1722,38 @@
       "category": "vision-pose-estimation",
       "source_url": "https://www.tensorflow.org/hub/tutorials/movenet",
       "license": "unknown",
-      "license_status": "unreviewed",
-      "evidence_level": "E0",
-      "size_note": "P1; ~2.9MB variant claimed by docs; exact pack/hash, 17-joint real inference and rights review pending.",
+      "license_status": "review_required",
+      "evidence_level": "E2",
+      "size_note": "Original official 2894840 B INT8 MoveNet Lightning SHA256 measured on source, blank zero-tensor graph invocation Linux PASS only (E2). No real-pose detection accuracy tested; rights/mobile pending.",
       "app_candidates": [
         "FrameLab",
         "Trailpath"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 2894840,
+      "pack_sha256": "cd7cc22fa946e5d146a7b98d496853e1923e22828d3972d579973f27f91bb105",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "User proposal 2026-12-03: eight sub-10MB AI categories; unverified model family",
-      "kind": "unverified_user_proposal"
+      "kind": "unverified_user_proposal",
+      "source_artifact_url": "https://tfhub.dev/google/lite-model/movenet/singlepose/lightning/tflite/int8/4?lite-format=tflite",
+      "source_type": "publisher_sha256",
+      "source_sha256": "cd7cc22fa946e5d146a7b98d496853e1923e22828d3972d579973f27f91bb105",
+      "source_assets": [
+        {
+          "path": "movenet_singlepose_lightning_int8_v4.tflite",
+          "bytes": 2894840,
+          "sha256": "cd7cc22fa946e5d146a7b98d496853e1923e22828d3972d579973f27f91bb105"
+        }
+      ],
+      "source_total_bytes": 2894840,
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47116643573",
+      "upstream_test_path": "scripts/movenet_source_probe.py",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47116643573",
+      "test_scope": "Exact official TF Hub MoveNet singlepose lightning tflite/int8/4 2894840 B SHA256 pinned, 192x192 uint8 black input zero tensor; executes and yields [1,1,17,3] float32 on Linux tflite-runtime 2.14.0; no real person image."
     },
     {
       "id": "TAI-048",
