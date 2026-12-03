@@ -37,6 +37,9 @@ JOBS = {
     "wave3-espcn-real": {"TAI-046"},
     "fasttrack49-fsrcnn-quality": {"TAI-045"},
     "fasttrack49-espcn-quality": {"TAI-046"},
+    "fasttrack49-hand-multiscene": {"TAI-015"},
+    "fasttrack49-face-multiscene": {"TAI-035"},
+    "fasttrack49-selfie-multiscene": {"TAI-043"},
 }
 CODE_DEPENDENCIES = {
     "pinned-source-check": {"scripts/fetch_source_pack.py"},
@@ -63,6 +66,9 @@ CODE_DEPENDENCIES = {
     "wave3-espcn-real": {"scripts/superres_real_image_probe.py"},
     "fasttrack49-fsrcnn-quality": {"scripts/fasttrack49_superres_quality.py"},
     "fasttrack49-espcn-quality": {"scripts/fasttrack49_superres_quality.py"},
+    "fasttrack49-hand-multiscene": {"scripts/fasttrack49_mediapipe_multiscene.py"},
+    "fasttrack49-face-multiscene": {"scripts/fasttrack49_mediapipe_multiscene.py"},
+    "fasttrack49-selfie-multiscene": {"scripts/fasttrack49_mediapipe_multiscene.py"},
 }
 GLOBAL_SOURCE_DEPENDENCIES = {"scripts/pack_store.py", "scripts/fetch_source_pack.py"}
 CRITICAL_MODEL_FIELDS = {
