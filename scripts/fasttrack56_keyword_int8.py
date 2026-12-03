@@ -28,8 +28,8 @@ def main():
  import tensorflow as tf
  tf.keras.utils.set_random_seed(42);tf.config.threading.set_intra_op_parallelism_threads(2)
  with urllib.request.urlopen(urllib.request.Request(URL,headers={"User-Agent":"AppFactory-FastTrack56/1.0"}),timeout=120) as r:
-  data=r.read(140_000_001)
- if not data or len(data)>140_000_000:raise ValueError("Google original mini speech commands zip exceeds download cap")
+  data=r.read(420_000_001)
+ if not data or len(data)>420_000_000:raise ValueError("Google original mini speech commands zip exceeds download cap")
  source_sha=hashlib.sha256(data).hexdigest()
  features=[];labels=[];groups=[];filehashes=[]
  with zipfile.ZipFile(io.BytesIO(data)) as archive:
