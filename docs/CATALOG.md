@@ -31,7 +31,7 @@
 | TAI-023 | [TinyML motion/gesture classifier](https://ai.google.dev/edge/litert/microcontrollers/overview) | sensor-motion | E0 | hold | TrailPath, gesture utilities |
 | TAI-024 | [Ultra-pruned NMT / neural dictionary](https://github.com/google/sentencepiece) | text-translation | E0 | hold | World Days, Cooking Anime |
 | TAI-025 | [fastText compressed sentiment classifier](https://fasttext.cc/docs/en/supervised-tutorial.html) | text-classification | E0 | hold | Notes-Ecosistema |
-| TAI-026 | [fastText compressed spam classifier](https://fasttext.cc/docs/en/supervised-tutorial.html) | text-classification | E3 | hold | Notes-Ecosistema |
+| TAI-026 | [fastText compressed spam classifier](https://fasttext.cc/docs/en/supervised-tutorial.html) | text-classification | E3 | candidate | Notes-Ecosistema |
 | TAI-027 | [PP-OCRv4 mobile text detector](https://github.com/PaddlePaddle/PaddleOCR) | ocr-detection | E3 | candidate | PDF Pocket Tools |
 | TAI-028 | [PP-OCRv4 mobile text recognizer](https://github.com/PaddlePaddle/PaddleOCR) | ocr-recognition | E0 | hold | PDF Pocket Tools, Notes-Ecosistema |
 | TAI-029 | [microWakeWord V2 — Okay Nabu](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E3 | candidate | Notes-Ecosistema, Voice utility |
