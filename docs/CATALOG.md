@@ -2,11 +2,11 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 37 voci.** E0: 21 · E1: 3 · E2: 9 · E3+: 4.
+**Totale: 37 voci.** E0: 21 · E1: 3 · E2: 8 · E3+: 5.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
-| TAI-001 | [fastText LID-176 compressed](https://fasttext.cc/docs/en/language-identification.html) | text-language | E2 | candidate | Notes-Ecosistema, World Days, Cooking Anime |
+| TAI-001 | [fastText LID-176 compressed](https://fasttext.cc/docs/en/language-identification.html) | text-language | E3 | candidate | Notes-Ecosistema, World Days, Cooking Anime |
 | TAI-002 | [Silero VAD ONNX](https://github.com/snakers4/silero-vad) | audio-vad | E3 | candidate | Notes-Ecosistema, Anna's Diary |
 | TAI-003 | [MobileNetV3 Small INT8](https://ai.google.dev/edge/litert) | vision-classification | E0 | candidate | Android Omni Cleaner, FrameLab |
 | TAI-004 | [Model2Vec potion-base-2M](https://huggingface.co/minishlab/potion-base-2M) | text-embedding | E3 | candidate | Notes-Ecosistema |
