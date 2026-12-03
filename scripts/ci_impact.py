@@ -89,8 +89,11 @@ def calculate(paths, before, after, before_workflow, after_workflow,
     a = split_jobs(before_workflow)
     b = split_jobs(after_workflow)
     source_ids = record_changes(before, after)
-    all_jobs = force or bool(paths & GLOBAL_SOURCE_DEPENDENCIES) or (
-        existing_impact_script and "scripts/ci_impact.py" in paths)
+    # The impact router itself is covered by the always-on unit suite.
+    # Updating only model-to-job mappings is NOT permission to replay already
+    # certified unrelated inference tasks. Shared runtime/pack changes still
+    # cause conservative full model rechecks.
+    all_jobs = force or bool(paths & GLOBAL_SOURCE_DEPENDENCIES)
     impact = {}
     for job, ids in JOBS.items():
         # A workflow job changed: retest only that model job, never every model.
