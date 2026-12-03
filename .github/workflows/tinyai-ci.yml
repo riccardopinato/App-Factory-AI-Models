@@ -40,6 +40,12 @@ jobs:
       run_fasttrack49_selfie_multiscene: ${{ steps.diff.outputs.run_fasttrack49_selfie_multiscene }}
       run_fasttrack49_lid_robustness: ${{ steps.diff.outputs.run_fasttrack49_lid_robustness }}
       run_fasttrack49_model2vec_multilingual: ${{ steps.diff.outputs.run_fasttrack49_model2vec_multilingual }}
+      run_fasttrack49_native_speech: ${{ steps.diff.outputs.run_fasttrack49_native_speech }}
+      run_fasttrack49_native_person: ${{ steps.diff.outputs.run_fasttrack49_native_person }}
+      run_fasttrack49_wake_nabu: ${{ steps.diff.outputs.run_fasttrack49_wake_nabu }}
+      run_fasttrack49_wake_vad: ${{ steps.diff.outputs.run_fasttrack49_wake_vad }}
+      run_fasttrack49_wake_jarvis: ${{ steps.diff.outputs.run_fasttrack49_wake_jarvis }}
+      run_fasttrack49_wake_mycroft: ${{ steps.diff.outputs.run_fasttrack49_wake_mycroft }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -584,3 +590,91 @@ jobs:
       - run: python3 -m pip install --user model2vec==0.8.2 huggingface_hub==0.36.0
       - name: Compute actual paraphrase vs unrelated cosines and expose all regressions
         run: python3 -m scripts.fasttrack49_model2vec_multilingual
+
+  fasttrack49-native-speech:
+    name: Fast Track 4.9 TAI-013 original TFLM C++ MicroInterpreter real fixture
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_native_speech == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Build publisher pinned TFLM MicroInterpreter and execute source real test fixtures
+        run: python3 -m scripts.fasttrack49_tflm_native_upstream --model-id TAI-013
+
+  fasttrack49-native-person:
+    name: Fast Track 4.9 TAI-033 original TFLM C++ MicroInterpreter real fixture
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_native_person == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Build publisher pinned TFLM MicroInterpreter and execute source real test fixtures
+        run: python3 -m scripts.fasttrack49_tflm_native_upstream --model-id TAI-033
+
+  fasttrack49-wake-nabu:
+    name: Fast Track 4.9 TAI-029 original source WAV vs approximate frontend HOLD
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_wake_nabu == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 scipy==1.14.1
+      - name: Download SHA-locked source model and actual upstream yes/no/silence PCM, report diagnostic without certification
+        run: python3 -m scripts.fasttrack49_wake_real_audio_diagnostic --model-id TAI-029
+
+  fasttrack49-wake-vad:
+    name: Fast Track 4.9 TAI-030 original source WAV vs approximate frontend HOLD
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_wake_vad == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 scipy==1.14.1
+      - name: Download SHA-locked source model and actual upstream yes/no/silence PCM, report diagnostic without certification
+        run: python3 -m scripts.fasttrack49_wake_real_audio_diagnostic --model-id TAI-030
+
+  fasttrack49-wake-jarvis:
+    name: Fast Track 4.9 TAI-031 original source WAV vs approximate frontend HOLD
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_wake_jarvis == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 scipy==1.14.1
+      - name: Download SHA-locked source model and actual upstream yes/no/silence PCM, report diagnostic without certification
+        run: python3 -m scripts.fasttrack49_wake_real_audio_diagnostic --model-id TAI-031
+
+  fasttrack49-wake-mycroft:
+    name: Fast Track 4.9 TAI-032 original source WAV vs approximate frontend HOLD
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_wake_mycroft == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 scipy==1.14.1
+      - name: Download SHA-locked source model and actual upstream yes/no/silence PCM, report diagnostic without certification
+        run: python3 -m scripts.fasttrack49_wake_real_audio_diagnostic --model-id TAI-032
