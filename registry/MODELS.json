@@ -50,21 +50,45 @@
       "category": "audio-vad",
       "source_url": "https://github.com/snakers4/silero-vad",
       "license": "MIT",
-      "license_status": "review_required",
-      "evidence_level": "E0",
-      "size_note": "exact ONNX version and complete runtime size pending",
+      "license_status": "model_mit_source_verified_downstream_dependencies_review",
+      "evidence_level": "E3",
+      "size_note": "Pinned source file fetched, 2,204,103 bytes, source Git blob and SHA-256 verified; true ONNX inference observed (peak speech .99999, silence .03904); Android pending",
       "app_candidates": [
         "Notes-Ecosistema",
         "Anna's Diary"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 2204103,
+      "pack_sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "origin": "user-proposed initial TinyAI selection",
-      "created_at": "2026-12-03"
+      "created_at": "2026-12-03",
+      "source_repo": "snakers4/silero-vad",
+      "source_commit": "446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4",
+      "source_assets": [
+        {
+          "path": "src/silero_vad/data/silero_vad.onnx",
+          "bytes": 2204103,
+          "git_blob_sha": "f3aa68d990e039c19832edc9c04f79e473bf71b3",
+          "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31"
+        }
+      ],
+      "source_total_bytes": 2204103,
+      "source_rights_note": "Official repository MIT verified at pinned source; runtime license and audio fixture rights require separate downstream review.",
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679",
+      "upstream_test_path": "tests/test_basic.py; scripts/silero_vad_probe.py",
+      "test_scope": "One pinned upstream 16kHz mono WAV, one-second synthetic silence, Linux Python onnxruntime CPU; no Android runtime or broad benchmark",
+      "certification_scope": "CPU Linux ONNXRuntime 1.20.1: load checked 2,204,103 B Silero .onnx, run exact upstream 16kHz mono WAV and synthetic 1s silence; binary classification peak gate",
+      "certification_limits": "E3 ONLY for fixed Linux inference regression. No Android/iOS device, no mobile runtime optimization, no realistic performance corpus, no Italian quality certification, no app consumer release. Dependencies/source notices must travel with any distribution.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679",
+        "source_pr_head_sha": "a6b32520a0aa7495fef7607f4d6509398b2b9a7f",
+        "method": "scoped exact-source inference CI; no consumer/device test"
+      }
     },
     {
       "id": "TAI-003",
@@ -94,20 +118,74 @@
       "category": "text-embedding",
       "source_url": "https://huggingface.co/minishlab/potion-base-2M",
       "license": "MIT",
-      "license_status": "review_required",
-      "evidence_level": "E0",
-      "size_note": "weights + tokenizer total to confirm; evaluate Italian",
+      "license_status": "model_mit_source_verified_downstream_dependencies_review",
+      "evidence_level": "E3",
+      "size_note": "Full 7-file pack 8,464,655 bytes, source revision pinned, all SHA-256 and live embedding inference verified; Italian and Android not evaluated",
       "app_candidates": [
         "Notes-Ecosistema"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 8464655,
+      "pack_sha256": "117a39060380268a7d75713f6ba07b0c4a3b423359c26a5902d89de873ca25de",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "origin": "user-proposed initial TinyAI selection",
-      "created_at": "2026-12-03"
+      "created_at": "2026-12-03",
+      "source_type": "hf_revision_sha",
+      "source_repo": "minishlab/potion-base-2M",
+      "source_commit": "0f8d201755d6bbc9b974d33755226cad733acc35",
+      "source_assets": [
+        {
+          "path": "model.safetensors",
+          "bytes": 7559256,
+          "sha256": "f95ffde02ad06f63ae38eb9d400038cd5ccaf8411ec3cb650c6025113f96cbb8"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 683666,
+          "sha256": "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50"
+        },
+        {
+          "path": "config.json",
+          "bytes": 200,
+          "sha256": "b2a89173391ca774c2d7323090a993a9a1553faa5b40eb37bb7cec6685fbea47"
+        },
+        {
+          "path": "modules.json",
+          "bytes": 278,
+          "sha256": "a68dcbed0429dcdd5bfdca92b0b03cc30d09122c0a3fcf4758787d4b244e45b2"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "bytes": 134,
+          "sha256": "a9e8fb6f99fb0b8803f0e6942fdf4d95d6645204620b67dc3310a1024bcbac59"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 1431,
+          "sha256": "6725995e3ab3039857ff5bd99178a7cdf42863abb04449e7bb31feb1f55fe567"
+        },
+        {
+          "path": "vocab.txt",
+          "bytes": 219690,
+          "sha256": "1394523a67ddd404a825428018c0582a6998bcfa044ecbcbf1f4d71adb94c61c"
+        }
+      ],
+      "source_total_bytes": 8464655,
+      "pack_digest_format": "sha256(join file_path + NUL + decimal_size + NUL + binary_SHA256_for_each in scripts/model2vec_probe.py REQUIRED order)",
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679",
+      "upstream_test_path": "scripts/model2vec_probe.py",
+      "test_scope": "Linux Python model2vec v0.8.2, 4 English/Italian input phrases; English paraphrase cosine 0.7536 > unrelated -0.0059; Italian accuracy NOT evaluated",
+      "certification_scope": "CPU Linux Python model2vec 0.8.2: load complete pinned 8,464,655 B static embedding pack, generate 64D vectors and verify one English paraphrase beats unrelated text",
+      "certification_limits": "E3 ONLY for fixed Linux inference regression. No Android/iOS device, no mobile runtime optimization, no realistic performance corpus, no Italian quality certification, no app consumer release. Dependencies/source notices must travel with any distribution.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679",
+        "source_pr_head_sha": "a6b32520a0aa7495fef7607f4d6509398b2b9a7f",
+        "method": "scoped exact-source inference CI; no consumer/device test"
+      }
     },
     {
       "id": "TAI-005",

@@ -40,6 +40,7 @@ def validate(data):
             errors.append(f"{mid}: verified pack requires SHA-256")
         if lvl in {"E1", "E2", "E3", "E4", "E5"}:
             publisher_pinned = item.get("source_type") == "publisher_sha256"
+            hf_revision_pinned = item.get("source_type") == "hf_revision_sha"
             if publisher_pinned:
                 if not str(item.get("source_artifact_url", "")).startswith("https://"):
                     errors.append(f"{mid}: invalid publisher URL")
@@ -52,13 +53,15 @@ def validate(data):
                 errors.append(f"{mid}: E1+ requires source assets")
             else:
                 for a in assets:
-                    if publisher_pinned:
+                    if publisher_pinned or hf_revision_pinned:
                         if not re.fullmatch(r"[a-f0-9]{64}", str(a.get("sha256", ""))):
                             errors.append(f"{mid}: publisher source asset missing SHA-256")
                     elif not re.fullmatch(r"[a-f0-9]{40}", str(a.get("git_blob_sha", ""))):
                         errors.append(f"{mid}: Git source asset missing blob SHA")
                     if type(a.get("bytes")) is not int or a["bytes"] < 1:
                         errors.append(f"{mid}: invalid source asset length")
+        if item.get("source_type") == "hf_revision_sha" and not re.fullmatch(r"[a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+", str(item.get("source_repo", ""))):
+            errors.append(f"{mid}: invalid pinned Hugging Face repository")
         if item.get("source_bytes_verified"):
             assets = item.get("source_assets") or []
             if not assets or not all(re.fullmatch(r"[a-f0-9]{64}", str(a.get("sha256", ""))) for a in assets):
@@ -72,6 +75,13 @@ def validate(data):
         if lvl in {"E2", "E3", "E4", "E5"} and not item.get("upstream_test_path"):
             errors.append(f"{mid}: E2+ requires identified upstream test")
         if lvl in {"E3", "E4", "E5"}:
+            if not item.get("certification_scope") or not item.get("certification_limits"):
+                errors.append(f"{mid}: E3+ needs exact tested scope and limitations")
+            proof = item.get("certification_evidence") or {}
+            if not re.fullmatch(r"[a-f0-9]{40}", str(proof.get("source_pr_head_sha", ""))):
+                errors.append(f"{mid}: E3+ needs source-head evidence")
+            if not str(proof.get("run_url", "")).startswith("https://github.com/"):
+                errors.append(f"{mid}: E3+ needs exact CI run evidence")
             if not item.get("inference_tested") or sz is None or not item.get("test_evidence_url"):
                 errors.append(f"{mid}: E3+ requires verified pack and real inference evidence")
         if lvl in {"E4", "E5"} and not item.get("device_tested"):

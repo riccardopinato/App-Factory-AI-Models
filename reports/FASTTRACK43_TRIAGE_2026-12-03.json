@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "model_count": 28,
+  "source_main_sha": "d4ae19127933a888fa6568243b775236422d764c",
+  "factory_baseline": "44bdca48b0c27ee4692780ff666102dac2221b2b",
+  "lanes": [
+    "TAI-002",
+    "TAI-004"
+  ],
+  "records": [
+    {
+      "id": "TAI-001",
+      "current_evidence_level": "E2",
+      "intake_status": "EXISTING_EVIDENCE",
+      "reason": "Already selected for this research batch or previously tested",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-002",
+      "current_evidence_level": "E3",
+      "intake_status": "E3_SCOPED_LINUX_INFERENCE_REGRESSION_CERTIFIED",
+      "reason": "Full pinned model asset pack and deterministic CPU inference regression passed GitHub exact-head CI; commercial distribution dependencies, mobile runtime, representative quality and physical tests still pending",
+      "certified_for_apps": false,
+      "proof_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679"
+    },
+    {
+      "id": "TAI-003",
+      "current_evidence_level": "E0",
+      "intake_status": "CHECKPOINT_SELECTION_PENDING",
+      "reason": "Exact packaged <10 MB variant and license not yet proven",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-004",
+      "current_evidence_level": "E3",
+      "intake_status": "E3_SCOPED_LINUX_INFERENCE_REGRESSION_CERTIFIED",
+      "reason": "Full pinned model asset pack and deterministic CPU inference regression passed GitHub exact-head CI; commercial distribution dependencies, mobile runtime, representative quality and physical tests still pending",
+      "certified_for_apps": false,
+      "proof_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679"
+    },
+    {
+      "id": "TAI-005",
+      "current_evidence_level": "E0",
+      "intake_status": "CHECKPOINT_SELECTION_PENDING",
+      "reason": "Exact packaged <10 MB variant and license not yet proven",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-006",
+      "current_evidence_level": "E0",
+      "intake_status": "CHECKPOINT_SELECTION_PENDING",
+      "reason": "Exact packaged <10 MB variant and license not yet proven",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-007",
+      "current_evidence_level": "E0",
+      "intake_status": "CHECKPOINT_SELECTION_PENDING",
+      "reason": "Exact packaged <10 MB variant and license not yet proven",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-008",
+      "current_evidence_level": "E0",
+      "intake_status": "CHECKPOINT_SELECTION_PENDING",
+      "reason": "Exact packaged <10 MB variant and license not yet proven",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-009",
+      "current_evidence_level": "E0",
+      "intake_status": "CHECKPOINT_SELECTION_PENDING",
+      "reason": "Exact packaged <10 MB variant and license not yet proven",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-010",
+      "current_evidence_level": "E0",
+      "intake_status": "LICENSE_HOLD",
+      "reason": "AGPL or commercial licensing to resolve",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-011",
+      "current_evidence_level": "E0",
+      "intake_status": "CHECKPOINT_SELECTION_PENDING",
+      "reason": "Exact packaged <10 MB variant and license not yet proven",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-012",
+      "current_evidence_level": "E0",
+      "intake_status": "TRAINING_REQUIRED",
+      "reason": "No pretrained task-specific checkpoint has been provided",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-013",
+      "current_evidence_level": "E2",
+      "intake_status": "EXISTING_EVIDENCE",
+      "reason": "Already selected for this research batch or previously tested",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-014",
+      "current_evidence_level": "E0",
+      "intake_status": "LICENSE_HOLD",
+      "reason": "AGPL or commercial licensing to resolve",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-015",
+      "current_evidence_level": "E0",
+      "intake_status": "CHECKPOINT_SELECTION_PENDING",
+      "reason": "Exact packaged <10 MB variant and license not yet proven",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-016",
+      "current_evidence_level": "E0",
+      "intake_status": "CHECKPOINT_SELECTION_PENDING",
+      "reason": "Exact packaged <10 MB variant and license not yet proven",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-017",
+      "current_evidence_level": "E0",
+      "intake_status": "CHECKPOINT_SELECTION_PENDING",
+      "reason": "Exact packaged <10 MB variant and license not yet proven",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-018",
+      "current_evidence_level": "E0",
+      "intake_status": "TRAINING_REQUIRED",
+      "reason": "No pretrained task-specific checkpoint has been provided",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-019",
+      "current_evidence_level": "E0",
+      "intake_status": "TRAINING_REQUIRED",
+      "reason": "No pretrained task-specific checkpoint has been provided",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-020",
+      "current_evidence_level": "E0",
+      "intake_status": "TRAINING_REQUIRED",
+      "reason": "No pretrained task-specific checkpoint has been provided",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-021",
+      "current_evidence_level": "E0",
+      "intake_status": "TRAINING_REQUIRED",
+      "reason": "No pretrained task-specific checkpoint has been provided",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-022",
+      "current_evidence_level": "E0",
+      "intake_status": "TRAINING_REQUIRED",
+      "reason": "No pretrained task-specific checkpoint has been provided",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-023",
+      "current_evidence_level": "E0",
+      "intake_status": "TRAINING_REQUIRED",
+      "reason": "No pretrained task-specific checkpoint has been provided",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-024",
+      "current_evidence_level": "E0",
+      "intake_status": "CHECKPOINT_SELECTION_PENDING",
+      "reason": "Exact packaged <10 MB variant and license not yet proven",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-025",
+      "current_evidence_level": "E0",
+      "intake_status": "TRAINING_REQUIRED",
+      "reason": "No pretrained task-specific checkpoint has been provided",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-026",
+      "current_evidence_level": "E0",
+      "intake_status": "TRAINING_REQUIRED",
+      "reason": "No pretrained task-specific checkpoint has been provided",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-027",
+      "current_evidence_level": "E0",
+      "intake_status": "CHECKPOINT_SELECTION_PENDING",
+      "reason": "Exact packaged <10 MB variant and license not yet proven",
+      "certified_for_apps": false
+    },
+    {
+      "id": "TAI-028",
+      "current_evidence_level": "E0",
+      "intake_status": "CHECKPOINT_SELECTION_PENDING",
+      "reason": "Exact packaged <10 MB variant and license not yet proven",
+      "certified_for_apps": false
+    }
+  ]
+}
