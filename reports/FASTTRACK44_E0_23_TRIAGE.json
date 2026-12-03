@@ -103,7 +103,11 @@
       "reason": "Hand Landmarker FP16 model bundle official Google CDN; download and full-pack under 10MB + runtime smoke pending CI. Weight license review required.",
       "prior_verified_sources": [],
       "still_requires_pinned_checkpoint": true,
-      "certified": false
+      "certified": false,
+      "current_evidence_level": "E2",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47089868437",
+      "observed_bytes": 7819105,
+      "observed_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
     },
     {
       "id": "TAI-016",

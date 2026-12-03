@@ -275,4 +275,4 @@ jobs:
       - name: Install isolated Tasks Python library (not bundled into Android)
         run: python3 -m pip install --user 'numpy<2' mediapipe==0.10.21
       - name: Download complete official bundle, inspect its assets, run actual blank-image task
-        run: python3 -m scripts.hand_landmarker_probe --observe-unpinned
+        run: python3 -m scripts.hand_landmarker_probe --expected-sha256 fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1

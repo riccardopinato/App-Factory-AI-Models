@@ -28,3 +28,7 @@ Official v1 FP16 [task bundle](https://storage.googleapis.com/mediapipe-models/h
 ### Gates next
 
 Source integrity and manifest under 10MB → exact PIN hash → repeat only TAI-015 model job → grade E1/E2 only with evidence. Independently pursue CPU-only release ARM64 runtime size instead of re-running old Flutter debug +43.56MB experiment.
+
+## TAI-015 real source discovery and publisher SHA-256 lock
+
+[GitHub Actions discovery run](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47089868437) succeeded on the official Google FP16 task file, **7,819,105 bytes** (strictly under 10,000,000 B), SHA-256 `fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1`. The bundled ZIP contains two TFLite models: 2,339,878 B palm/hand detector and 5,478,949 B hand landmarks detector. Python MediaPipe Tasks loaded and actually evaluated a 256×256 blank white RGB image with zero hands detected. This is a useful **E2 technical compatibility/source test**, NOT E3 recognition accuracy on actual hands, NOT Android runtime proof, and NOT pretrained model redistribution rights. Rerun only the affected TAI-015 job against its immutable SHA-256.
