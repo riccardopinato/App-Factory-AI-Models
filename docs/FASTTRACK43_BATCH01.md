@@ -21,3 +21,11 @@ Model2Vec composite digest is calculated by concatenating, in the `REQUIRED` ord
 
 An initial sample PASS is not a robust benchmark. Current statuses remain E2 pending exact-head pinned rerun and scoped donor validation. No Android/iOS device execution, multilingual accuracy, physical memory/battery, distribution or consumer release is claimed.
 
+
+## E3 scoped admission — two donors, not app-ready
+
+Exact-head pinned digest CI [run](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679) against source head `a6b32520a0aa7495fef7607f4d6509398b2b9a7f`: all five jobs passed, including Silero and Model2Vec inference, checksum validation, catalog checks, fastText and MicroSpeech existing regressions.
+
+Promoted TAI-002 and TAI-004 to **E3 only for the exact Linux CPU regression tasks** described in `registry/MODELS.json.certification_scope`. This is not a license to claim Android quality, Italian retrieval precision, store readiness or lightweight mobile runtime. No model binaries committed; SHA-256 and source revision are immutable.
+
+New model2vec CI additionally materializes `pack.json` compatible with the offline model store and revalidates every asset before inference. No device proof E4 nor consumer proof E5.

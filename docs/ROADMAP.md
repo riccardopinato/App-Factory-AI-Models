@@ -19,3 +19,6 @@
 - [x] P0 / Phase 2 (fastText exploratory pilot) — Actually download `lid.176.ftz`, measure 938,013 B, record SHA-256 and execute English/Italian/French/Spanish sample inference in Linux CI; pin digest in later CI. Still **not** an Android or Flutter implementation.
 
 - [x] P0 / Personal library — Imported 15 previously proposed or split families (28 total); append-only intake and immutable evidence gates; human-readable generated index.
+
+- [x] Fast Track IA 4.3 2026-12-03 — 28/28 IDs assessed, two independent model-source inference lanes on exact immutable versions, complete pack manifests+hashes; TAI-002 and TAI-004 E3 **Linux-only scoped**, exact CI https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679. No Android/iOS/Italian semantic or E4/E5 claims.
+- [ ] P1 Mobile — select CPU-only native adapter and measure optimized ARM64 release APK delta; old Flutter LiteRT debug adapter measured +43.56MB and is HOLD (issue #4).

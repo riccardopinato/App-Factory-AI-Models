@@ -50,8 +50,8 @@
       "category": "audio-vad",
       "source_url": "https://github.com/snakers4/silero-vad",
       "license": "MIT",
-      "license_status": "review_required",
-      "evidence_level": "E2",
+      "license_status": "model_mit_source_verified_downstream_dependencies_review",
+      "evidence_level": "E3",
       "size_note": "Pinned source file fetched, 2,204,103 bytes, source Git blob and SHA-256 verified; true ONNX inference observed (peak speech .99999, silence .03904); Android pending",
       "app_candidates": [
         "Notes-Ecosistema",
@@ -78,10 +78,17 @@
       "source_total_bytes": 2204103,
       "source_rights_note": "Official repository MIT verified at pinned source; runtime license and audio fixture rights require separate downstream review.",
       "source_bytes_verified": true,
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083705515",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083705515",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679",
       "upstream_test_path": "tests/test_basic.py; scripts/silero_vad_probe.py",
-      "test_scope": "One pinned upstream 16kHz mono WAV, one-second synthetic silence, Linux Python onnxruntime CPU; no Android runtime or broad benchmark"
+      "test_scope": "One pinned upstream 16kHz mono WAV, one-second synthetic silence, Linux Python onnxruntime CPU; no Android runtime or broad benchmark",
+      "certification_scope": "CPU Linux ONNXRuntime 1.20.1: load checked 2,204,103 B Silero .onnx, run exact upstream 16kHz mono WAV and synthetic 1s silence; binary classification peak gate",
+      "certification_limits": "E3 ONLY for fixed Linux inference regression. No Android/iOS device, no mobile runtime optimization, no realistic performance corpus, no Italian quality certification, no app consumer release. Dependencies/source notices must travel with any distribution.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679",
+        "source_pr_head_sha": "a6b32520a0aa7495fef7607f4d6509398b2b9a7f",
+        "method": "scoped exact-source inference CI; no consumer/device test"
+      }
     },
     {
       "id": "TAI-003",
@@ -111,8 +118,8 @@
       "category": "text-embedding",
       "source_url": "https://huggingface.co/minishlab/potion-base-2M",
       "license": "MIT",
-      "license_status": "review_required",
-      "evidence_level": "E2",
+      "license_status": "model_mit_source_verified_downstream_dependencies_review",
+      "evidence_level": "E3",
       "size_note": "Full 7-file pack 8,464,655 bytes, source revision pinned, all SHA-256 and live embedding inference verified; Italian and Android not evaluated",
       "app_candidates": [
         "Notes-Ecosistema"
@@ -168,10 +175,17 @@
       "source_total_bytes": 8464655,
       "pack_digest_format": "sha256(join file_path + NUL + decimal_size + NUL + binary_SHA256_for_each in scripts/model2vec_probe.py REQUIRED order)",
       "source_bytes_verified": true,
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083705515",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083705515",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679",
       "upstream_test_path": "scripts/model2vec_probe.py",
-      "test_scope": "Linux Python model2vec v0.8.2, 4 English/Italian input phrases; English paraphrase cosine 0.7536 > unrelated -0.0059; Italian accuracy NOT evaluated"
+      "test_scope": "Linux Python model2vec v0.8.2, 4 English/Italian input phrases; English paraphrase cosine 0.7536 > unrelated -0.0059; Italian accuracy NOT evaluated",
+      "certification_scope": "CPU Linux Python model2vec 0.8.2: load complete pinned 8,464,655 B static embedding pack, generate 64D vectors and verify one English paraphrase beats unrelated text",
+      "certification_limits": "E3 ONLY for fixed Linux inference regression. No Android/iOS device, no mobile runtime optimization, no realistic performance corpus, no Italian quality certification, no app consumer release. Dependencies/source notices must travel with any distribution.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679",
+        "source_pr_head_sha": "a6b32520a0aa7495fef7607f4d6509398b2b9a7f",
+        "method": "scoped exact-source inference CI; no consumer/device test"
+      }
     },
     {
       "id": "TAI-005",

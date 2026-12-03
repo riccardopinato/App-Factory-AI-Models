@@ -1,38 +1,31 @@
-# App Factory AI Models — TinyAI Library
+# App Factory AI Models — personal TinyAI library
 
-Repository centrale per **modelli IA locali ultraleggeri**, mantenuto separato dalle app consumer. Il repository ha un limite di **meno di 10.000.000 byte per modello + asset necessari all'inferenza**. Il runtime e il delta APK sono misurati separatamente.
+Repository centrale per **modelli IA locali ultraleggeri**: source/model pack < **10.000.000 byte**, includendo tokenizer, class labels e risorse obbligatorie. I runtime nativi e il delta APK sono misurati separatamente.
 
-## Stato attuale
+## Catalogo al 3 dicembre 2026
 
-- 26 famiglie/varianti candidate in E0 + due riferimenti E2: TensorFlow Micro Speech e fastText LID-176 (upstream tests individuati, non eseguiti).
-- Nessun modello ancora certificato E3, testato su dispositivo (E4) o integrato nelle app (E5).
-- Il codice implementa un **verificatore/installatore locale per pacchetti**; non un motore di inferenza.
-- Un controllo CI scarica soltanto i due piccoli asset TensorFlow ufficiali da un commit immutabile e ne verifica SHA Git e SHA-256. Non pubblica i binari.
-- Nessuna API IA a pagamento, nessun invio di dati utente, nessuna modifica alle app.
+**28 voci, nessuna cancellata**: 24 famiglie/varianti in E0, **2 E2** (fastText LID-176, TensorFlow Micro Speech) e **2 E3 circoscritti a Linux CPU** (Silero VAD ONNX e Model2Vec potion-base-2M). E3 non significa pronto per Android, Flutter, iOS o Play Store.
 
-## Esplora la libreria
-
-- [Catalogo personale navigabile (28 modelli e famiglie)](docs/CATALOG.md)
-- [Registro modelli](registry/MODELS.json)
-- [Compatibilità con le app](registry/APP_COMPATIBILITY.json)
-- [Roadmap reale](docs/ROADMAP.md)
-- [Certificazione E0–E5](docs/CERTIFICATION.md)
-- [Provenienza e limiti](docs/PROVENANCE.md)
-- [Contratto integrazione e download](docs/INTEGRATION.md)
+- [Catalogo personale navigabile](docs/CATALOG.md)
+- [Registro canonico, dimensioni e SHA-256](registry/MODELS.json)
+- [Fast Track IA 4.3 — risultati ed evidenze](docs/FASTTRACK43_BATCH01.md)
+- [Silero VAD, pack verificato](models/TAI-002.md)
+- [Model2Vec, pack a 7 file verificato](models/TAI-004.md)
+- [Proposte nuove e storico immutabile](docs/CATALOG_POLICY.md)
+- [Roadmap e gate ancora aperti](docs/ROADMAP.md)
 
 ## Comandi di verifica
 
 ```bash
 python3 scripts/validate_registry.py
+python3 -m scripts.generate_catalog --check
 python3 -m unittest discover -s tests -v
-python3 -m scripts.fetch_source_pack --model-id TAI-013 --output-dir build/source-tai013
-python3 scripts/pack_store.py verify --manifest build/source-tai013/pack.json --source-dir build/source-tai013
+python3 -m scripts.fetch_source_pack --model-id TAI-002 --output-dir build/silero
+python3 scripts/pack_store.py verify --manifest build/silero/pack.json --source-dir build/silero
 ```
 
-L'ultimo comando di download è facoltativo e usa Internet soltanto per recuperare asset **già individuati nel registro e bloccati a un commit**. Il controllo standard del catalogo e i test sintetici non richiedono rete. Non incorporare i pesi in app commerciali senza esame della licenza del modello, dei dati di addestramento e delle dipendenze.
+Per Model2Vec il download del pacchetto completo da Hugging Face è eseguito da `scripts/model2vec_probe.py` con `--expected-pack-sha256` e una versione del modello bloccata. La prova richiede installazione esplicita di dipendenze nel test Linux e produce `pack.json`; **non** scarica modelli o modifica app in background.
 
-**App Factory baseline:** [App-Factory-Core@44bdca48](https://github.com/riccardopinato/App-Factory-Core/commit/44bdca48b0c27ee4692780ff666102dac2221b2b) (Master v27, Golden Index v31). Le regole correnti si risolvono sempre da `CURRENT.yaml` nei nuovi incarichi.
+Non commit di pesi di terzi; verifica del modello tramite checksum prima di attivare i pack, con provenienza e licenze da rispettare. I test reali non attestano qualità generalizzata o hardware Android. Il runtime Flutter LiteRT sperimentale ha incrementato di 43,564,882 byte un APK debug multisistema; è in HOLD, tracciato nell'issue #4.
 
-**Pilot fastText:** 938.013 byte reali, 4/4 frasi di controllo riconosciute in CI Linux; download vincolato a SHA-256 e nessuna autorizzazione alla redistribuzione commerciale implicita. [Scheda](models/TAI-001.md).
-
-**Catalogo permanente:** tutte le 28 proposte, più le future, sono mantenute con ID, stato e cronologia. [Regole e CLI](docs/CATALOG_POLICY.md) · [Template per nuove proposte](.github/ISSUE_TEMPLATE/proponi-modello.yml).
+**Factory baseline**: [App-Factory-Core@44bdca48](https://github.com/riccardopinato/App-Factory-Core/commit/44bdca48b0c27ee4692780ff666102dac2221b2b). Per nuove lavorazioni rileggere il `CURRENT.yaml` centrale secondo le policy della Factory.

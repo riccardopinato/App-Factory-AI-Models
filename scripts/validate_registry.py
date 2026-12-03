@@ -75,6 +75,13 @@ def validate(data):
         if lvl in {"E2", "E3", "E4", "E5"} and not item.get("upstream_test_path"):
             errors.append(f"{mid}: E2+ requires identified upstream test")
         if lvl in {"E3", "E4", "E5"}:
+            if not item.get("certification_scope") or not item.get("certification_limits"):
+                errors.append(f"{mid}: E3+ needs exact tested scope and limitations")
+            proof = item.get("certification_evidence") or {}
+            if not re.fullmatch(r"[a-f0-9]{40}", str(proof.get("source_pr_head_sha", ""))):
+                errors.append(f"{mid}: E3+ needs source-head evidence")
+            if not str(proof.get("run_url", "")).startswith("https://github.com/"):
+                errors.append(f"{mid}: E3+ needs exact CI run evidence")
             if not item.get("inference_tested") or sz is None or not item.get("test_evidence_url"):
                 errors.append(f"{mid}: E3+ requires verified pack and real inference evidence")
         if lvl in {"E4", "E5"} and not item.get("device_tested"):

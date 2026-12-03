@@ -17,10 +17,11 @@
     },
     {
       "id": "TAI-002",
-      "current_evidence_level": "E2",
-      "intake_status": "SHA256_AND_LINUX_INFERENCE_VERIFIED",
-      "reason": "2.2 MB ONNX, Git commit pinned, upstream source/sample and speech-vs-silence inference CI PASS; mobile and representative task quality pending",
-      "certified_for_apps": false
+      "current_evidence_level": "E3",
+      "intake_status": "E3_SCOPED_LINUX_INFERENCE_REGRESSION_CERTIFIED",
+      "reason": "Full pinned model asset pack and deterministic CPU inference regression passed GitHub exact-head CI; commercial distribution dependencies, mobile runtime, representative quality and physical tests still pending",
+      "certified_for_apps": false,
+      "proof_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679"
     },
     {
       "id": "TAI-003",
@@ -31,10 +32,11 @@
     },
     {
       "id": "TAI-004",
-      "current_evidence_level": "E2",
-      "intake_status": "FULL_PACK_SHA256_AND_LINUX_INFERENCE_VERIFIED",
-      "reason": "8.46 MB 7-file model pack, full pinned revision and static embeddings CI PASS; Italian semantics and mobile not verified",
-      "certified_for_apps": false
+      "current_evidence_level": "E3",
+      "intake_status": "E3_SCOPED_LINUX_INFERENCE_REGRESSION_CERTIFIED",
+      "reason": "Full pinned model asset pack and deterministic CPU inference regression passed GitHub exact-head CI; commercial distribution dependencies, mobile runtime, representative quality and physical tests still pending",
+      "certified_for_apps": false,
+      "proof_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679"
     },
     {
       "id": "TAI-005",

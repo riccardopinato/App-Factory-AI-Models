@@ -47,6 +47,16 @@ def main():
     pack_sha = digest.hexdigest()
     if args.expected_pack_sha256 and pack_sha != args.expected_pack_sha256:
         raise ValueError("immutable Model2Vec pack digest changed")
+    # Produce a verified native pack manifest for the shared offline installer.
+    from scripts.pack_store import read_manifest, verify_files
+    manifest = {
+        "pack_id": "tai-004", "version": SOURCE_REVISION,
+        "assets": [{"path": p, "bytes": report[p]["size_bytes"], "sha256": report[p]["sha256"]}
+                   for p in REQUIRED],
+    }
+    manifest_path = dest / "pack.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    verify_files(read_manifest(manifest_path), dest)
     model = StaticModel.from_pretrained(str(dest))
     phrases = [
         "A cat sleeps peacefully on the couch",
