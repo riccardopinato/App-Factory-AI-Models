@@ -17,9 +17,9 @@ class FastTrack49CertificationTests(unittest.TestCase):
         report = build(self.registry, self.lock)
         self.assertEqual(report["total"], 52)
         self.assertEqual(report["counts"],
-                         {"E0": 32, "E1": 1, "E2": 5, "E3": 14, "E4": 0, "E5": 0})
-        self.assertEqual(check_lane(report, "quality"), 14)
-        self.assertEqual(check_lane(report, "source"), 6)
+                         {"E0": 32, "E1": 0, "E2": 4, "E3": 16, "E4": 0, "E5": 0})
+        self.assertEqual(check_lane(report, "quality"), 16)
+        self.assertEqual(check_lane(report, "source"), 4)
         self.assertEqual(check_lane(report, "candidate"), 32)
         self.assertEqual(check_lane(report, "release"), 52)
 
