@@ -15,3 +15,5 @@
 - No third-party model redistribution or consumer build unless model/data/runtime license obligations are assessed.
 - No new cloud infrastructure, paid inference service or app repo edit is authorized by this catalog.
 - Keep source commit, verified binary, native runtime and actual consumer evidence separately in every record.
+
+- [x] P0 / Phase 2 (fastText exploratory pilot) — Actually download `lid.176.ftz`, measure 938,013 B, record SHA-256 and execute English/Italian/French/Spanish sample inference in Linux CI; pin digest in later CI. Still **not** an Android or Flutter implementation.

@@ -16,3 +16,9 @@ Run: https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/470765
 - Classifier `micro_speech_quantized.tflite`: 18,800 bytes; SHA-256 `09e5e2a9dfb2d8ed78802bf18ce297bff54281a66ca18e0c23d69ca14f822a83`.
 - Preprocessor `audio_preprocessor_int8.tflite`: 8,772 bytes; SHA-256 `278949d197166fb8b580c0bdc94e902fb709fec0569dcf5766816b28285440e5`.
 - Source tests at `tensorflow/lite/micro/examples/micro_speech/micro_speech_test.cc` are present at pinned commit. **No local TFLM inference test was executed**. E2, not E3.
+
+## TAI-001 — fastText real publisher artifact
+
+Official source: https://fasttext.cc/docs/en/language-identification.html ; download: https://dl.fbaipublicfiles.com/fasttext/supervised-models/lid.176.ftz
+
+GitHub Actions discovery run https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47077460997: downloaded 938,013 bytes, SHA-256 `8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83`, and performed actual Linux Python inference on IT/EN/ES/FR sentences with expected top labels. Next CI will verify exactly the pinned hash (no silent upstream replacement). Model license CC BY-SA 3.0; commercial distribution rights **not cleared**.
