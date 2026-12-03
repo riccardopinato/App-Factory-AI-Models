@@ -46,6 +46,10 @@ jobs:
       run_fasttrack49_wake_vad: ${{ steps.diff.outputs.run_fasttrack49_wake_vad }}
       run_fasttrack49_wake_jarvis: ${{ steps.diff.outputs.run_fasttrack49_wake_jarvis }}
       run_fasttrack49_wake_mycroft: ${{ steps.diff.outputs.run_fasttrack49_wake_mycroft }}
+      run_fasttrack49_exact_nabu: ${{ steps.diff.outputs.run_fasttrack49_exact_nabu }}
+      run_fasttrack49_exact_vad: ${{ steps.diff.outputs.run_fasttrack49_exact_vad }}
+      run_fasttrack49_exact_jarvis: ${{ steps.diff.outputs.run_fasttrack49_exact_jarvis }}
+      run_fasttrack49_exact_mycroft: ${{ steps.diff.outputs.run_fasttrack49_exact_mycroft }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -682,3 +686,63 @@ jobs:
       - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 scipy==1.14.1
       - name: Download SHA-locked source model and actual upstream yes/no/silence PCM, report diagnostic without certification
         run: python3 -m scripts.fasttrack49_wake_real_audio_diagnostic --model-id TAI-032
+
+  fasttrack49-exact-nabu:
+    name: Fast Track 4.9 TAI-029 original C microfrontend streaming and positive/negative phrases
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_exact_nabu == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 pymicro-features==2.0.2 huggingface_hub==0.36.0 scipy==1.14.1
+      - name: Run publisher original C audio frontend, streaming TFLite, positives and negatives
+        run: python3 -m scripts.fasttrack49_wake_original_frontend --model-id TAI-029 --discovery
+
+  fasttrack49-exact-vad:
+    name: Fast Track 4.9 TAI-030 original C microfrontend streaming and positive/negative phrases
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_exact_vad == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 pymicro-features==2.0.2 huggingface_hub==0.36.0 scipy==1.14.1
+      - name: Run publisher original C audio frontend, streaming TFLite, positives and negatives
+        run: python3 -m scripts.fasttrack49_wake_original_frontend --model-id TAI-030 --discovery
+
+  fasttrack49-exact-jarvis:
+    name: Fast Track 4.9 TAI-031 original C microfrontend streaming and positive/negative phrases
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_exact_jarvis == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 pymicro-features==2.0.2 huggingface_hub==0.36.0 scipy==1.14.1
+      - name: Run publisher original C audio frontend, streaming TFLite, positives and negatives
+        run: python3 -m scripts.fasttrack49_wake_original_frontend --model-id TAI-031 --discovery
+
+  fasttrack49-exact-mycroft:
+    name: Fast Track 4.9 TAI-032 original C microfrontend streaming and positive/negative phrases
+    needs: impact
+    if: needs.impact.outputs.run_fasttrack49_exact_mycroft == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 pymicro-features==2.0.2 huggingface_hub==0.36.0 scipy==1.14.1
+      - name: Run publisher original C audio frontend, streaming TFLite, positives and negatives
+        run: python3 -m scripts.fasttrack49_wake_original_frontend --model-id TAI-032 --discovery
