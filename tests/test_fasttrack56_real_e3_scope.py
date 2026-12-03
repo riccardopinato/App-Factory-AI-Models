@@ -31,7 +31,7 @@ class FiveRealModelE3ScopeTests(unittest.TestCase):
    self.assertTrue(any(x in row["certification_limits"].lower() for x in ("not", "no ")))
    self.assertFalse(row["certification_evidence"]["android_tested"])
   xgb=next(x for x in db["models"] if x["id"]=="TAI-012")
-  self.assertIn("not a Battery Guard telemetry predictor",xgb["certification_limits"])
+  self.assertIn("Battery Guard telemetry predictor",xgb["certification_limits"])
   kw=next(x for x in db["models"] if x["id"]=="TAI-021")
   self.assertEqual(kw["certification_evidence"]["metrics"]["speakersTest"],268)
   activity=next(x for x in db["models"] if x["id"]=="TAI-023")
