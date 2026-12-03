@@ -4,7 +4,7 @@ Catalogo permanente per modelli ultraleggeri: **meno di 10.000.000 byte** per pe
 
 ## Catalogo al 3 dicembre 2026
 
-**52 voci correnti**: 29 E0, 0 E1, 1 E2 HOLD, **22 E3** limitati a verifiche Linux CPU. **E4/E5: zero**. Il precedente conteggio a 37 voci appartiene alla fase storica Fast Track 4.8, non allo stato attuale.
+**52 voci correnti**: 28 E0, 0 E1, 1 E2 HOLD, **23 E3** limitati a verifiche Linux CPU. **E4/E5: zero**. Il precedente conteggio a 37 voci appartiene alla fase storica Fast Track 4.8, non allo stato attuale.
 
 - [Catalogo navigabile](docs/CATALOG.md) e [registro canonico con SHA-256](registry/MODELS.json).
 - [Fast Track IA 4.3 — verifica incrementale e nuovi modelli Google](docs/FASTTRACK43_INCREMENTAL.md).
@@ -54,3 +54,5 @@ Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 
 **TAI-041 eSpeak NG (E3 limitato Linux):** mini pack italiano/inglese di 1.137.357 byte di dati, C engine originale compilato, quattro WAV bit-identici all'installazione completa. Sintesi non neurale, qualità percettiva/Android/licenze non certificati. [Prova Batch 04](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47216825556).
 
 **TAI-026 English SMS antispam (E3 Linux narrow only):** 705637 B, SHA256 5acaea12ccdf8bd045e6a41bb4e669ed3fe5e3039197ebafca0445ff3abaf2b6, 5160 original pinned UCI SMS and three 1032-item holdouts, F1 0.862–0.936. **Not certified for general spam/email, Italian, Android or commercial integration**. [Technical evidence](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47218237682).
+
+**TAI-025 English movie-review sentiment (E3 Linux narrow only):** 718004 B, SHA256 e59c07ea8162ce7565c5fbd49159c33010d7cd0afd9d591f6ffe212838fbe472, 2000 pinned NLTK movie_reviews and three 500-item holdouts, accuracy 0.814–0.840. **Not certified for general notes, Italian, Android or commercial integration**. [Technical evidence](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47218207670).
