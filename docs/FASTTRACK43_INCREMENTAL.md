@@ -15,3 +15,15 @@ E0: exact artifact selected, download and rights under review.
 E1: a publisher SHA-256 or source Git commit has been immutably recorded.
 E2: pack integrity and meaningful source/test evidence recorded, per registry rules. A synthetic invoke is insufficient for E3 functional classification.
 E3: only targeted successful inference tests with representatively labeled inputs and source-locked CI, scope explicitly bounded.
+
+## Official model discovery — actual bytes and graph outputs
+
+[GitHub Actions discovery run](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47087336396) tested only TAI-034/035/036; the seven previously verified model jobs were **SKIPPED**, not rerun.
+
+| Model | Byte size | SHA-256 | Executed graph output |
+|---|---:|---|---|
+| TAI-034 YAMNet MediaPipe | 4,126,810 | `4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf` | 15600 float32 audio samples → 521 float32 outputs |
+| TAI-035 BlazeFace FP16 | 229,746 | `b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f` | 128×128×3 float32 image → 896 boxes/keypoints and 896 scores |
+| TAI-036 MobileNetV3-Small embedder | 4,117,670 | `bbbb4c51a55a53905af1daec995ca1aae355046f8839bb8c9f5ce9271394bc40` | 224×224×3 float32 image → 1024 embedding values |
+
+All three remain **E2 candidates** limited to source SHA-256 plus synthetic Linux graph invocation, explicitly **not** audio/face/image accuracy, image postprocessing, Android interoperability or model weight licensing. A publisher URL containing `latest` is never trusted by name alone; the exact file bytes are pinned by SHA-256 and later changes fail closed. The next CI repeats only these three changed model gates with expected checksums.

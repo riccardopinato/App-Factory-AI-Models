@@ -210,7 +210,7 @@ jobs:
           python-version: '3.11'
       - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0
       - name: Fetch official MediaPipe binary, measure exact bytes, and invoke graph
-        run: python3 -m scripts.official_tflite_probe --model-id TAI-034 --observe-unpinned
+        run: python3 -m scripts.official_tflite_probe --model-id TAI-034 --expected-sha256 4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf
 
   fasttrack43-blazeface-official:
     name: TAI-035 official Google short-range BlazeFace graph
@@ -225,7 +225,7 @@ jobs:
           python-version: '3.11'
       - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0
       - name: Fetch official MediaPipe binary, measure exact bytes, and invoke graph
-        run: python3 -m scripts.official_tflite_probe --model-id TAI-035 --observe-unpinned
+        run: python3 -m scripts.official_tflite_probe --model-id TAI-035 --expected-sha256 b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f
 
   fasttrack43-mobilenetv3-embedder-official:
     name: TAI-036 official MediaPipe MobileNetV3 image embedding graph
@@ -240,4 +240,4 @@ jobs:
           python-version: '3.11'
       - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0
       - name: Fetch official MediaPipe binary, measure exact bytes, and invoke graph
-        run: python3 -m scripts.official_tflite_probe --model-id TAI-036 --observe-unpinned
+        run: python3 -m scripts.official_tflite_probe --model-id TAI-036 --expected-sha256 bbbb4c51a55a53905af1daec995ca1aae355046f8839bb8c9f5ce9271394bc40

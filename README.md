@@ -1,22 +1,23 @@
 # App Factory AI Models — personal TinyAI library
 
-Catalogo permanente di modelli IA locali ultraleggeri, con limite di **meno di 10.000.000 byte per modello e asset obbligatori**. Runtime nativo e peso aggiuntivo dell'APK sono misurati separatamente.
+Catalogo permanente per modelli ultraleggeri: **meno di 10.000.000 byte** per pesi e asset necessari. Il runtime nativo e il delta APK sono conteggiati separatamente.
 
-## Stato verificato al 3 dicembre 2026
+## Catalogo al 3 dicembre 2026
 
-**33 voci senza cancellazioni:** 24 E0 (famiglie o modelli da individuare), **1 E1 HOLD** (TFLM Person Detection, autentico ma non compatibile con il runtime Linux provato), **6 E2** (test di sorgente/pack e grafi o funzioni circoscritte) e **2 E3**, certificati esclusivamente per i test Linux CPU documentati. **E4/E5: zero**.
+**36 voci preservate**: 24 E0, 1 E1 HOLD (TFLM Person Detection su runtime Linux standard), **9 E2** (sorgente/pacchetti e test circoscritti), **2 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
 
-- [Catalogo navigabile completo](docs/CATALOG.md) e [registro verificabile JSON](registry/MODELS.json).
-- [Fast Track 4.3 batch #1](docs/FASTTRACK43_BATCH01.md): Silero VAD e Model2Vec, E3 Linux CPU limitato.
-- [Batch #2](docs/FASTTRACK43_BATCH02.md): microWakeWord Okay Nabu e VAD, E2.
-- [Batch #3](docs/FASTTRACK43_BATCH03.md): microWakeWord Hey Jarvis/Hey Mycroft, E2; Person detector E1 HOLD.
-- [Regole permanenti per aggiungere nuovi modelli](docs/CATALOG_POLICY.md).
-- [Roadmap e limiti hardware](docs/ROADMAP.md).
+- [Catalogo navigabile](docs/CATALOG.md) e [registro canonico con SHA-256](registry/MODELS.json).
+- [Fast Track IA 4.3 — verifica incrementale e nuovi modelli Google](docs/FASTTRACK43_INCREMENTAL.md).
+- [Silero VAD e Model2Vec, E3 Linux circoscritti](docs/FASTTRACK43_BATCH01.md).
+- [microWakeWord V2 — sorgente e grafo](docs/FASTTRACK43_BATCH02.md).
+- [microWakeWord nuove varianti e TFLM person detector HOLD](docs/FASTTRACK43_BATCH03.md).
+- [Proposte e conservazione storica](docs/CATALOG_POLICY.md).
+- [Roadmap reale](docs/ROADMAP.md).
 
-I pesi non vengono distribuiti nel repository. Le pipeline GitHub Actions scaricano solo sorgenti e versioni immutabili, verificano Git blob, byte totali e checksum SHA-256, e testano le capacità realmente supportate. Un grafico TFLite aperto su input sintetico **non certifica** accuratezza audio né Android.
+I controlli GitHub Actions analizzano quali modelli, script condivisi o workflow sono cambiati. **Modelli già verificati e invariati non vengono ripetuti automaticamente.** L'audit del catalogo si esegue sempre; è possibile una regressione completa manuale. Pesi di terzi mai committati nel repository.
 
-Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 MB a un APK *debug* senza pesi, perciò è in HOLD (issue #4). Occorre un adapter CPU-only più piccolo, test reale ARM64 release, licenze delle dipendenze, qualità in italiano e verifica su dispositivo fisico prima di riutilizzare i modelli in app.
+YAMNet ufficiale da 4,13 MB (I/O float32), BlazeFace FP16 da 230 KB e MobileNetV3-Small image embedder da 4,12 MB (I/O float32) sono stati verificati con SHA256 e inferenza sintetica TFLite Linux. **Non** equivalgono a modelli INT8 generalisti, né a benchmark di accuratezza. Licenze dei singoli pesi, test su dati veri e build Android/iOS rimangono in HOLD.
+
+Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 MB a un APK *debug* senza pesi. Serve un adapter CPU-only più piccolo, il delta ARM64 release, diritti su tutti i componenti e test fisici prima di riutilizzare i modelli in app.
 
 **Factory baseline**: App-Factory-Core `44bdca48b0c27ee4692780ff666102dac2221b2b`.
-
-**Fast Track incrementale:** nuove verifiche indipendenti solo sui modelli modificati. [Metodologia e tre nuovi candidati](docs/FASTTRACK43_INCREMENTAL.md). I checksum e i test di modelli invariati non si ripetono automaticamente.
