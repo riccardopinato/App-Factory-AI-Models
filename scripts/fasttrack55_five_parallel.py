@@ -77,7 +77,15 @@ def main():
  row=next(x for x in catalog["models"] if x["id"]==args.model)
  if row["evidence_level"]!="E0":raise ValueError("candidate is no longer E0; review required")
  kind,remote,revision=SOURCES[args.model]
- evidence=git_inventory(remote,revision) if kind=="github" else hf_inventory(remote)
+ try:
+  evidence=git_inventory(remote,revision) if kind=="github" else hf_inventory(remote)
+ except urllib.error.HTTPError as error:
+  if error.code not in (403,429):raise
+  # A provider rate limit is not an upstream model or an independent E3 PASS.
+  evidence={"publisher_repo":remote,"publisher_revision":revision,
+            "metadata_status":"RATE_LIMITED_HOLD","http_status":error.code,
+            "checkpoint_candidate_count":0,"independent_source_verified_this_run":False}
+
  extra={}
  if args.model=="TAI-009":
   existing=[x for x in catalog["models"] if x["id"].startswith("TAI-0") and x["evidence_level"]=="E3" and x["category"].startswith("ocr")]
