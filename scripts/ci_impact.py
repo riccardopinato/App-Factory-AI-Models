@@ -63,7 +63,7 @@ def split_jobs(text):
     sections = re.split(r"(?m)^(?=  [a-z][a-z0-9-]*:\s*$)", text)
     found = {}
     for part in sections:
-        m = re.match(r"^  ([a-z][a-z0-9-]*):\s*$", part)
+        m = re.match(r"^  ([a-z][a-z0-9-]*):[ \\t]*\\n", part)
         if not m:
             continue
         cleaned = re.sub(r"(?m)^    (?:needs: impact|if: needs\.impact\.outputs\.[^\n]+)\n", "", part)
