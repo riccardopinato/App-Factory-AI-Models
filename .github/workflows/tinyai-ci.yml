@@ -700,7 +700,7 @@ jobs:
           python-version: '3.11'
       - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 pymicro-features==2.0.2 huggingface_hub==0.36.0 scipy==1.14.1
       - name: Run publisher original C audio frontend, streaming TFLite, positives and negatives
-        run: python3 -m scripts.fasttrack49_wake_original_frontend --model-id TAI-029 --discovery
+        run: python3 -m scripts.fasttrack49_wake_original_frontend --model-id TAI-029 --require-e3
 
   fasttrack49-exact-vad:
     name: Fast Track 4.9 TAI-030 original C microfrontend streaming and positive/negative phrases
@@ -730,7 +730,7 @@ jobs:
           python-version: '3.11'
       - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 pymicro-features==2.0.2 huggingface_hub==0.36.0 scipy==1.14.1
       - name: Run publisher original C audio frontend, streaming TFLite, positives and negatives
-        run: python3 -m scripts.fasttrack49_wake_original_frontend --model-id TAI-031 --discovery
+        run: python3 -m scripts.fasttrack49_wake_original_frontend --model-id TAI-031 --require-e3
 
   fasttrack49-exact-mycroft:
     name: Fast Track 4.9 TAI-032 original C microfrontend streaming and positive/negative phrases
@@ -745,4 +745,4 @@ jobs:
           python-version: '3.11'
       - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 pymicro-features==2.0.2 huggingface_hub==0.36.0 scipy==1.14.1
       - name: Run publisher original C audio frontend, streaming TFLite, positives and negatives
-        run: python3 -m scripts.fasttrack49_wake_original_frontend --model-id TAI-032 --discovery
+        run: python3 -m scripts.fasttrack49_wake_original_frontend --model-id TAI-032 --require-e3
