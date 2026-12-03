@@ -10,7 +10,7 @@ class MicroWakeWordSourceTests(unittest.TestCase):
         for mid in ("TAI-029", "TAI-030"):
             self.assertEqual(a[mid]["parent_id"], "TAI-006")
             self.assertEqual(a[mid]["source_repo"], "esphome/micro-wake-word-models")
-            self.assertEqual(a[mid]["evidence_level"], "E1")
+            self.assertIn(a[mid]["evidence_level"], {"E2", "E3", "E4", "E5"})
             self.assertLess(a[mid]["source_total_bytes"], 10000000)
             self.assertEqual(len(a[mid]["source_assets"]), 2)
 

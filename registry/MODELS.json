@@ -748,15 +748,15 @@
       "source_url": "https://github.com/esphome/micro-wake-word-models",
       "license": "Apache-2.0",
       "license_status": "source_and_model_weights_apache_2_verified",
-      "evidence_level": "E1",
-      "size_note": "Pinned Git source assets 60650 bytes model + JSON; downloaded SHA256 and real runtime test pending",
+      "evidence_level": "E2",
+      "size_note": "Version-pinned TFLite + JSON total 60650 bytes; each asset SHA-256 verified and TFLite graph invoked. NO speech accuracy or Android proof.",
       "app_candidates": [
         "Notes-Ecosistema",
         "Voice utility"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 60650,
+      "pack_sha256": "eabd6198a7a44d4ee89d6455bbf1ae9e9af30247aa6e698e4aac42962a813292",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
@@ -769,16 +769,24 @@
         {
           "path": "models/v2/okay_nabu.tflite",
           "bytes": 60264,
-          "git_blob_sha": "7485d8d81991c0c0aa914a47adaea2b7afbff89b"
+          "git_blob_sha": "7485d8d81991c0c0aa914a47adaea2b7afbff89b",
+          "sha256": "0689abe1912a95a3318a0d8cb2e67bad0cbcfe3e24dd6e050c75debddfb6f891"
         },
         {
           "path": "models/v2/okay_nabu.json",
           "bytes": 386,
-          "git_blob_sha": "2c2209d115278c7f86eb4e8a8de6925386fdc29a"
+          "git_blob_sha": "2c2209d115278c7f86eb4e8a8de6925386fdc29a",
+          "sha256": "6dd65604f70fe5ea9d1af73a7bf239529d1fbabc363807f45d2b22ce464ddbed"
         }
       ],
       "source_total_bytes": 60650,
-      "source_rights_note": "Apache-2.0 coverage for weights and manifests explicitly stated in README+NOTICE; avoid implying endorsement of wake word name."
+      "source_rights_note": "Apache-2.0 coverage for weights and manifests explicitly stated in README+NOTICE; avoid implying endorsement of wake word name.",
+      "pack_digest_format": "sha256(each pack.json asset path UTF8 + NUL + decimal size UTF8 + NUL + raw per-asset SHA256, in source_assets order)",
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47084654442",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47084654442",
+      "upstream_test_path": "scripts/microwakeword_probe.py",
+      "test_scope": "Linux Python tflite_runtime 2.14.0: verified graph invoked with synthetic quantized zero-feature input; no actual speech/wake word accuracy test"
     },
     {
       "id": "TAI-030",
@@ -787,15 +795,15 @@
       "source_url": "https://github.com/esphome/micro-wake-word-models",
       "license": "Apache-2.0",
       "license_status": "source_and_model_weights_apache_2_verified",
-      "evidence_level": "E1",
-      "size_note": "Pinned Git source assets 34701 bytes model + JSON; downloaded SHA256 and real runtime test pending",
+      "evidence_level": "E2",
+      "size_note": "Version-pinned TFLite + JSON total 34701 bytes; each asset SHA-256 verified and TFLite graph invoked. NO speech accuracy or Android proof.",
       "app_candidates": [
         "Notes-Ecosistema",
         "Anna's Diary"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 34701,
+      "pack_sha256": "55d30538e908f64b6846fc41a329c20ca45b1c147f4fd568039e1da98120d828",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
@@ -808,16 +816,24 @@
         {
           "path": "models/v2/vad.tflite",
           "bytes": 34328,
-          "git_blob_sha": "29e72117456bd9127c8613e9c4332b716a17d48c"
+          "git_blob_sha": "29e72117456bd9127c8613e9c4332b716a17d48c",
+          "sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f"
         },
         {
           "path": "models/v2/vad.json",
           "bytes": 373,
-          "git_blob_sha": "80b5a05136f9b5a17fc1f59805fc845caccdd1e7"
+          "git_blob_sha": "80b5a05136f9b5a17fc1f59805fc845caccdd1e7",
+          "sha256": "bd8c9cd4350814f761e651685ae5196e2a56521aaf5670071ba742927de58ed7"
         }
       ],
       "source_total_bytes": 34701,
-      "source_rights_note": "Apache-2.0 coverage for weights and manifests explicitly stated in README+NOTICE; avoid implying endorsement of wake word name."
+      "source_rights_note": "Apache-2.0 coverage for weights and manifests explicitly stated in README+NOTICE; avoid implying endorsement of wake word name.",
+      "pack_digest_format": "sha256(each pack.json asset path UTF8 + NUL + decimal size UTF8 + NUL + raw per-asset SHA256, in source_assets order)",
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47084654442",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47084654442",
+      "upstream_test_path": "scripts/microwakeword_probe.py",
+      "test_scope": "Linux Python tflite_runtime 2.14.0: verified graph invoked with synthetic quantized zero-feature input; no actual speech/wake word accuracy test"
     }
   ]
 }

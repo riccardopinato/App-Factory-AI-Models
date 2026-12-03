@@ -112,4 +112,4 @@ jobs:
       - name: Verify binary and model manifest directly from immutable official source
         run: python3 -m scripts.fetch_source_pack --model-id ${{ matrix.model_id }} --output-dir build/microwake
       - name: Run real TFLite graph with synthetic zero features
-        run: python3 -m scripts.microwakeword_probe --model-id ${{ matrix.model_id }} --source-dir build/microwake --observe-unpinned
+        run: python3 -m scripts.microwakeword_probe --model-id ${{ matrix.model_id }} --source-dir build/microwake --expected-model-sha256 ${{ matrix.model_id == 'TAI-029' && '0689abe1912a95a3318a0d8cb2e67bad0cbcfe3e24dd6e050c75debddfb6f891' || '7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f' }}

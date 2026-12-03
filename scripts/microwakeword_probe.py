@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from scripts.pack_store import read_manifest, verify_files
+from scripts.validate_registry import ROOT
 
 NAMES = {"TAI-029": "okay_nabu", "TAI-030": "vad"}
 
@@ -23,6 +24,13 @@ def main():
     root = Path(args.source_dir)
     manifest = read_manifest(root / "pack.json")
     verify_files(manifest, root)
+    entry = next(m for m in json.loads((ROOT / "registry" / "MODELS.json").read_text())["models"] if m["id"] == args.model_id)
+    digest = hashlib.sha256()
+    for a in manifest["assets"]:
+        digest.update(a["path"].encode("utf-8") + b"\x00" + str(a["bytes"]).encode("ascii") + b"\x00" + bytes.fromhex(a["sha256"]))
+    full_pack_sha = digest.hexdigest()
+    if entry.get("pack_sha256") and full_pack_sha != entry["pack_sha256"]:
+        raise ValueError("multi-asset pack checksum mismatch")
     name = NAMES[args.model_id]
     model_data = (root / "assets" / f"{name}.tflite").read_bytes()
     model_sha = hashlib.sha256(model_data).hexdigest()
@@ -54,7 +62,7 @@ def main():
         outputs.append({"shape": list(arr.shape), "dtype": str(arr.dtype)})
     print(json.dumps({
         "result": "PINNED_TFLITE_GRAPH_INFERENCE_PASS" if args.expected_model_sha256 else "SOURCE_PINNED_TFLITE_GRAPH_DISCOVERY",
-        "model_id": args.model_id, "model_sha256": model_sha,
+        "model_id": args.model_id, "model_sha256": model_sha, "pack_sha256": full_pack_sha,
         "model_bytes": len(model_data), "manifest_bytes": len(config_data),
         "inputs": inputs, "outputs": outputs,
         "wake_word": config.get("wake_word"), "trained_languages": config.get("trained_languages"),

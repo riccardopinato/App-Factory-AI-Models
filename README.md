@@ -29,3 +29,5 @@ Per Model2Vec il download del pacchetto completo da Hugging Face è eseguito da 
 Non commit di pesi di terzi; verifica del modello tramite checksum prima di attivare i pack, con provenienza e licenze da rispettare. I test reali non attestano qualità generalizzata o hardware Android. Il runtime Flutter LiteRT sperimentale ha incrementato di 43,564,882 byte un APK debug multisistema; è in HOLD, tracciato nell'issue #4.
 
 **Factory baseline**: [App-Factory-Core@44bdca48](https://github.com/riccardopinato/App-Factory-Core/commit/44bdca48b0c27ee4692780ff666102dac2221b2b). Per nuove lavorazioni rileggere il `CURRENT.yaml` centrale secondo le policy della Factory.
+
+**MicroWakeWord V2:** [TAI-029](models/TAI-029.md) 60,650 B, [TAI-030](models/TAI-030.md) 34,701 B. Both E2 source/graph-verified, **not** speech recognition/Android certified.
