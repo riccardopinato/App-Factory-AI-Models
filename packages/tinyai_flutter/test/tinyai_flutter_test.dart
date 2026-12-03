@@ -23,7 +23,7 @@ void main() {
 
   setUp(() async {
     temp = await Directory.systemTemp.createTemp('tinyai-flutter-test-');
-    model = File(temp.path + '/model.tflite');
+    model = File('${temp.path}/model.tflite');
     payload = Uint8List.fromList(List.generate(80, (n) => n % 17));
     await model.writeAsBytes(payload);
     digest = sha256.convert(payload).toString();
