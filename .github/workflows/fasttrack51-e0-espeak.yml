@@ -1,0 +1,40 @@
+name: TinyAI FastTrack 5.1 E0 source-built eSpeak NG
+on:
+  pull_request:
+    paths: ['scripts/fasttrack51_e0_espeak.py', '.github/workflows/fasttrack51-e0-espeak.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  espeak-original-source-voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 27
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch and verify exact original public Git commit
+        run: |
+          mkdir -p build/fasttrack51-espeak
+          git clone --no-checkout --filter=blob:none https://github.com/espeak-ng/espeak-ng.git build/fasttrack51-espeak/upstream
+          git -C build/fasttrack51-espeak/upstream checkout --detach ee9fa7cc4704d683020526f47a9655f14c8d5f4c
+          test "$(git -C build/fasttrack51-espeak/upstream rev-parse HEAD)" = "ee9fa7cc4704d683020526f47a9655f14c8d5f4c"
+      - name: Build original native source and compiled voice dictionaries
+        run: |
+          cmake -S build/fasttrack51-espeak/upstream -B build/fasttrack51-espeak/upstream/build -DCMAKE_BUILD_TYPE=Release -DUSE_SPEECHPLAYER=OFF -DUSE_LIBSONIC=OFF -DUSE_MBROLA=OFF
+          cmake --build build/fasttrack51-espeak/upstream/build --parallel 2
+          cmake --build build/fasttrack51-espeak/upstream/build --target data --parallel 2
+      - name: Actually synthesize Italian and English WAV with original binary
+        run: |
+          export ESPEAK_DATA_PATH="$PWD/build/fasttrack51-espeak/upstream/build"
+          build/fasttrack51-espeak/upstream/build/src/espeak-ng -v it -w build/fasttrack51-espeak/tts-it.wav 'Buongiorno, questa è una prova della voce italiana.'
+          build/fasttrack51-espeak/upstream/build/src/espeak-ng -v en -w build/fasttrack51-espeak/tts-en.wav 'Good morning, this is a source-built offline voice.'
+          python3 -m scripts.fasttrack51_e0_espeak
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack51-e0-espeak-original-wav-evidence
+          path: |
+            build/fasttrack51-espeak/report.json
+            build/fasttrack51-espeak/tts-it.wav
+            build/fasttrack51-espeak/tts-en.wav
+          if-no-files-found: warn
+          retention-days: 30
