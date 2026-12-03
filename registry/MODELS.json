@@ -44,11 +44,41 @@
       "origin": "user-proposed initial TinyAI selection",
       "created_at": "2026-12-03",
       "certification_scope": "Pinned fastText LID 938,013B Linux CPU fasttext-wheel 0.9.2: 4/4 original IT/EN/ES/FR sentences and 30/30 curated longer app-style sentences (5/5 IT EN ES FR DE PT), total 34/34",
-      "certification_limits": "Only 34 curated sentences; not general language accuracy, short/mixed text, typos, confidence calibration, Android/iOS device, or CC BY-SA 3.0 commercial rights",
+      "certification_limits": "Only 34 curated sentences; not general language accuracy, short/mixed text, typos, confidence calibration, Android/iOS device, or CC BY-SA 3.0 commercial rights FastTrack 4.9 batch03: short forms measured 21/24 correct; 'ciao', 'hola', 'hallo' misidentified as English at 0.1245 confidence; 6 code-switched samples observed without unambiguous single-language ground truth. Not fit for unrestricted language auto-detection of one-word texts; apply confidence/length gate and manual override.",
       "certification_evidence": {
         "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47097660366",
         "source_pr_head_sha": "322137ea108037598d67b46fb9273fe9e88704ea",
         "method": "Source SHA256 locked and real Linux fastText inference on 34 distinct 6-locale sentences, expected locale match all"
+      },
+      "quality_benchmark_batch03": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47126155549",
+        "method": "Source-SHA256 locked fastText ftz 938013 B + fasttext-wheel 0.9.2 on Linux CPU. 24 distinct manually curated short queries in six locale classes IT/EN/ES/FR/DE/PT and six mixed-language queries with no unique ground truth.",
+        "short_correct": 21,
+        "short_total": 24,
+        "errors": [
+          {
+            "input": "ciao",
+            "expected": "it",
+            "actual": "en",
+            "score": 0.1245
+          },
+          {
+            "input": "hola",
+            "expected": "es",
+            "actual": "en",
+            "score": 0.1245
+          },
+          {
+            "input": "hallo",
+            "expected": "de",
+            "actual": "en",
+            "score": 0.1245
+          }
+        ],
+        "mixed_samples": 6,
+        "mixed_accuracy_claim": "NOT_DEFINED",
+        "quality_generalization": "NOT_CERTIFIED",
+        "android_tested": false
       }
     },
     {
@@ -193,11 +223,27 @@
       "upstream_test_path": "scripts/model2vec_probe.py",
       "test_scope": "Linux Python model2vec v0.8.2, 4 English/Italian input phrases; English paraphrase cosine 0.7536 > unrelated -0.0059; Italian accuracy NOT evaluated",
       "certification_scope": "CPU Linux Python model2vec 0.8.2: load complete pinned 8,464,655 B static embedding pack, generate 64D vectors and verify one English paraphrase beats unrelated text",
-      "certification_limits": "E3 ONLY for fixed Linux inference regression. No Android/iOS device, no mobile runtime optimization, no realistic performance corpus, no Italian quality certification, no app consumer release. Dependencies/source notices must travel with any distribution.",
+      "certification_limits": "E3 ONLY for fixed Linux inference regression. No Android/iOS device, no mobile runtime optimization, no realistic performance corpus, no Italian quality certification, no app consumer release. Dependencies/source notices must travel with any distribution. FastTrack 4.9 batch03: three curated English triples 3/3 ordered, three Italian triples 2/3; Italian kitchen paraphrase cosine 0.17094 below unrelated cosine 0.23302 (negative margin −0.06208). English-centric embeddings; Italian semantic matching must not be assumed reliable.",
       "certification_evidence": {
         "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47083961679",
         "source_pr_head_sha": "a6b32520a0aa7495fef7607f4d6509398b2b9a7f",
         "method": "scoped exact-source inference CI; no consumer/device test"
+      },
+      "quality_benchmark_batch03": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47126155549",
+        "method": "Source revision locked 7-asset pack 8464655 B Model2Vec 0.8.2 actual Linux CPU semantic embeddings; three English and three Italian positive paraphrase vs negative unrelated triples.",
+        "english_correct": 3,
+        "english_total": 3,
+        "italian_correct": 2,
+        "italian_total": 3,
+        "italian_failure": {
+          "case": "it_cucina",
+          "paraphrase_cosine": 0.17094,
+          "unrelated_cosine": 0.23302,
+          "margin": -0.06208
+        },
+        "quality_generalization": "NOT_CERTIFIED",
+        "android_tested": false
       }
     },
     {
