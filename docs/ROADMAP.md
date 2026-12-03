@@ -24,3 +24,6 @@
 - [ ] P1 Mobile — select CPU-only native adapter and measure optimized ARM64 release APK delta; old Flutter LiteRT debug adapter measured +43.56MB and is HOLD (issue #4).
 
 - [ ] Fast Track IA 4.3 batch 2 — Two separate ESPHome microWakeWord V2 model versions (TAI-029 and TAI-030) source-pinned to Git commit 40ff33f57f8fc6ad71a75ef085abbf742495b225. two Linux TFLite graph CI runs passed with source SHA-256, E2 only (no audio accuracy or Android).
+
+- [x] Fast Track IA 4.3 batch 3: Wakeword V2 Hey Jarvis (52,660 B) and Hey Mycroft (57,638 B) E2 synthetic TFLite execution with pinned commit+digests; actual voice accuracy still pending.
+- [ ] TFLM person detector (TAI-033) source-verified 300,568 B — HOLD: standard Linux tflite-runtime 2.14.0 cannot import model (per-channel quantization dimension); native TFLM MicroInterpreter proof and mobile release size needed. No E2/E3 inference promotion.

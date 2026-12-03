@@ -133,7 +133,7 @@ jobs:
       - name: Download exact Git-blob verified model and manifest
         run: python3 -m scripts.fetch_source_pack --model-id ${{ matrix.model_id }} --output-dir build/model
       - name: Actually invoke the model graph and report SHA-256
-        run: python3 -m scripts.microwakeword_probe --model-id ${{ matrix.model_id }} --source-dir build/model --observe-unpinned
+        run: python3 -m scripts.microwakeword_probe --model-id ${{ matrix.model_id }} --source-dir build/model --expected-model-sha256 ${{ matrix.model_id == 'TAI-031' && '21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77' || 'c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571' }}
 
   fasttrack43-person-detector:
     name: TFLM 96x96 person/no-person vision source and images
@@ -148,5 +148,5 @@ jobs:
         run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0 Pillow==10.4.0
       - name: Pin and download original TFLM person detector
         run: python3 -m scripts.fetch_source_pack --model-id TAI-033 --output-dir build/person
-      - name: Evaluate official person and nonperson BMP fixtures
-        run: python3 -m scripts.vision_person_probe --source-dir build/person --observe-unpinned
+      - name: Verify person TFLM source and report import compatibility HOLD
+        run: python3 -m scripts.vision_person_probe --source-dir build/person --expected-sha256 808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d

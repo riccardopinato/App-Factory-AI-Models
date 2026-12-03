@@ -47,8 +47,26 @@ def main():
     from PIL import Image
     import numpy as np
     from tflite_runtime.interpreter import Interpreter
-    runtime=Interpreter(model_path=str(model),num_threads=1)
-    runtime.allocate_tensors()
+    fixtures={name: original_fixture(name) for name in FIXTURES}
+    try:
+        runtime=Interpreter(model_path=str(model),num_threads=1)
+        runtime.allocate_tensors()
+    except ValueError as exc:
+        # This specifically tests a known incompatibility; an unknown failure
+        # must still fail CI. A returned HOLD is never called inference PASS.
+        if "quantized_dimension must be in range" not in str(exc):
+            raise
+        print(json.dumps({
+            "result":"HOLD_RUNTIME_INCOMPATIBLE_NOT_INFERENCE",
+            "model_id":"TAI-033","source_sha":COMMIT,
+            "model_bytes":len(data),"model_sha256":digest,
+            "fixtures_sha256":{k:hashlib.sha256(v).hexdigest() for k,v in fixtures.items()},
+            "runtime":"Linux tflite_runtime 2.14.0",
+            "exception_type":type(exc).__name__,
+            "reason":"quantized_dimension invalid in standard TFLite runtime; investigate native TFLM backend",
+            "android_tested":False,"person_inference_verified":False,
+        },sort_keys=True))
+        return
     inputs=runtime.get_input_details();outputs=runtime.get_output_details()
     if len(inputs)!=1 or len(outputs)!=1:
         raise ValueError("unexpected TFLM person detector contract")
@@ -57,7 +75,7 @@ def main():
         raise ValueError("unexpected 96x96 grayscale INT8 graph input")
     results={}
     for kind in FIXTURES:
-        png=Image.open(io.BytesIO(original_fixture(kind))).convert("L")
+        png=Image.open(io.BytesIO(fixtures[kind])).convert("L")
         if png.size!=(96,96):
             raise ValueError("source fixture differs from declared 96x96")
         # Source grayscale image pixels unsigned 0..255, model int8 signed offset.
