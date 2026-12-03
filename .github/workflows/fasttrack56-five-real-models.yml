@@ -5,8 +5,6 @@ on:
       - 'scripts/fasttrack56_*.py'
       - '.github/workflows/fasttrack56-five-real-models.yml'
       - 'docs/FASTTRACK56_FIVE_REAL_MODELS.md'
-      - 'registry/MODELS.json'
-      - 'tests/test_fasttrack56_real_e3_scope.py'
   workflow_dispatch:
 permissions:
   contents: read
