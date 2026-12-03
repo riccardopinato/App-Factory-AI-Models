@@ -4,7 +4,7 @@ Catalogo permanente per modelli ultraleggeri: **meno di 10.000.000 byte** per pe
 
 ## Catalogo al 3 dicembre 2026
 
-**37 voci preservate**: 21 E0, 1 E1 HOLD (TFLM Person Detection su runtime Linux standard), **6 E2** (sorgente/pacchetti e test circoscritti), **9 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
+**37 voci preservate**: 21 E0, 1 E1 HOLD (TFLM Person Detection su runtime Linux standard), **5 E2** (sorgente/pacchetti e test circoscritti), **10 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
 
 - [Catalogo navigabile](docs/CATALOG.md) e [registro canonico con SHA-256](registry/MODELS.json).
 - [Fast Track IA 4.3 — verifica incrementale e nuovi modelli Google](docs/FASTTRACK43_INCREMENTAL.md).
@@ -42,4 +42,6 @@ Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 
 
 **Fast Track IA 4.7:** [TAI-034 e TAI-035 E3 Linux CPU limitati, input reali/source fixture SHA-256](docs/FASTTRACK47_REAL_FUNCTIONAL.md). Baseline storica 37 voci, 21 E0 / 1 E1 / 7 E2 / 8 E3 prima della Wave 1; E4/E5 zero. Licenze e Android in HOLD.
 
-**Fast Track IA 4.8, prima verifica:** [TAI-036 E3 su due immagini originali (sei positivi, una coppia negativa reale)](docs/FASTTRACK48_WAVE1_RESULTS.md); 37 voci, 21 E0 / 1 E1 / 6 E2 / 9 E3, E4/E5 zero. [PR e CI](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47112387734). Audio, OCR e TinyStories hanno gate indipendenti in fase di revisione.
+**Fast Track IA 4.8, prima verifica:** [TAI-036 E3 su due immagini originali (sei positivi, una coppia negativa reale)](docs/FASTTRACK48_WAVE1_RESULTS.md); 37 voci, 21 E0 / 1 E1 / 5 E2 / 10 E3, E4/E5 zero. [PR e CI](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47112387734). OCR detector TAI-027 raggiunge E3 solo su una immagine publisher/bianco; audio e TinyStories rimangono in HOLD.
+
+**PP-OCRv4 detector TAI-027:** [prova DB su immagine demo originale, 32 contorni candidati vs 0 blank](models/TAI-027.md); SHA256 pack completo, source e sample fissati, CI [PASS](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47113203270). Senza annotazioni ground truth dei contorni, accuratezza o OCR integrato, diritti e Android.
