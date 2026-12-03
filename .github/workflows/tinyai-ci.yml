@@ -27,6 +27,8 @@ jobs:
       run_fasttrack45_paddle_inference: ${{ steps.diff.outputs.run_fasttrack45_paddle_inference }}
       run_fasttrack46_paddle_ctc: ${{ steps.diff.outputs.run_fasttrack46_paddle_ctc }}
       run_fasttrack48_paddle_det_real: ${{ steps.diff.outputs.run_fasttrack48_paddle_det_real }}
+      run_wave2_selfie_segmentation: ${{ steps.diff.outputs.run_wave2_selfie_segmentation }}
+      run_wave2_movenet_discovery: ${{ steps.diff.outputs.run_wave2_movenet_discovery }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -363,3 +365,33 @@ jobs:
         run: python3 -m pip install --user 'numpy<2' paddlepaddle==3.0.0 Pillow==10.4.0 opencv-python-headless==4.10.0.84
       - name: Run SHA256-pinned official OCR image vs blank and assert 20 text-like contours
         run: python3 -m scripts.paddle_db_detector_real_probe --expected-fixture-sha256 4425af33dd163cf73bdff502bd35ee527e9bdd5725501db1da78bfdae9f538f4
+
+  wave2-selfie-segmentation:
+    name: TAI-043 official Google selfie segmentation real image vs blank
+    needs: impact
+    if: needs.impact.outputs.run_wave2_selfie_segmentation == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'mediapipe==0.10.21' 'Pillow==10.4.0'
+      - name: Fetch and hash exact official model, run real Google portrait vs blank
+        run: python3 -m scripts.selfie_segmentation_real_probe
+
+  wave2-movenet-discovery:
+    name: TAI-047 official MoveNet Lightning INT8 discovery (no E3)
+    needs: impact
+    if: needs.impact.outputs.run_wave2_movenet_discovery == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0
+      - name: Attempt official hosted checkpoint, measure SHA256 and invoke blank tensor
+        run: python3 -m scripts.movenet_source_probe
