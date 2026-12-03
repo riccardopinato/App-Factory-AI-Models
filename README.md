@@ -4,7 +4,7 @@ Repository centrale per **modelli IA locali ultraleggeri**: source/model pack < 
 
 ## Catalogo al 3 dicembre 2026
 
-**28 voci, nessuna cancellata**: 24 famiglie/varianti in E0, **2 E2** (fastText LID-176, TensorFlow Micro Speech) e **2 E3 circoscritti a Linux CPU** (Silero VAD ONNX e Model2Vec potion-base-2M). E3 non significa pronto per Android, Flutter, iOS o Play Store.
+**30 voci, nessuna cancellata**: 24 famiglie/varianti in E0, 2 nuovi candidati E1 microWakeWord, **2 E2** (fastText LID-176, TensorFlow Micro Speech) e **2 E3 circoscritti a Linux CPU** (Silero VAD ONNX e Model2Vec potion-base-2M). E3 non significa pronto per Android, Flutter, iOS o Play Store.
 
 - [Catalogo personale navigabile](docs/CATALOG.md)
 - [Registro canonico, dimensioni e SHA-256](registry/MODELS.json)
@@ -29,3 +29,5 @@ Per Model2Vec il download del pacchetto completo da Hugging Face è eseguito da 
 Non commit di pesi di terzi; verifica del modello tramite checksum prima di attivare i pack, con provenienza e licenze da rispettare. I test reali non attestano qualità generalizzata o hardware Android. Il runtime Flutter LiteRT sperimentale ha incrementato di 43,564,882 byte un APK debug multisistema; è in HOLD, tracciato nell'issue #4.
 
 **Factory baseline**: [App-Factory-Core@44bdca48](https://github.com/riccardopinato/App-Factory-Core/commit/44bdca48b0c27ee4692780ff666102dac2221b2b). Per nuove lavorazioni rileggere il `CURRENT.yaml` centrale secondo le policy della Factory.
+
+**MicroWakeWord V2:** [TAI-029](models/TAI-029.md) 60,650 B, [TAI-030](models/TAI-030.md) 34,701 B. Both E2 source/graph-verified, **not** speech recognition/Android certified.
