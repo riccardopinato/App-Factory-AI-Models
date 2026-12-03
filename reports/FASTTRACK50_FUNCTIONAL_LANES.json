@@ -1,0 +1,1073 @@
+{
+  "schema_version": 1,
+  "wave": "fasttrack50-functional-parallel",
+  "upstream_cohort": "fasttrack49-existing-52",
+  "factory_baseline": "44bdca48b0c27ee4692780ff666102dac2221b2b",
+  "catalog_total": 52,
+  "counts": {
+    "E0": 32,
+    "E1": 0,
+    "E2": 1,
+    "E3": 19,
+    "E4": 0,
+    "E5": 0
+  },
+  "functional_lanes": [
+    "vision",
+    "audio",
+    "text",
+    "ocr",
+    "generative",
+    "sensor"
+  ],
+  "cross_cutting_release_gate": {
+    "stage": "release",
+    "model_count": 52,
+    "policy": "always-on exact source, SHA, complete pack <10000000 B, commercial rights, real ARM64 E4, consumer E5, no synthetic promotions"
+  },
+  "lanes": [
+    {
+      "lane": "vision",
+      "model_count": 17,
+      "counts": {
+        "E0": 8,
+        "E1": 0,
+        "E2": 0,
+        "E3": 9,
+        "E4": 0,
+        "E5": 0
+      },
+      "runtime": "tflite / MediaPipe / OpenCV per original checkpoint",
+      "fixtures": "labelled real photographs; masks, keypoints, boxes or PSNR/SSIM",
+      "models": [
+        {
+          "id": "TAI-003",
+          "category": "vision-classification",
+          "stage": "E0",
+          "status": "candidate",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-005",
+          "category": "vision-face",
+          "stage": "E0",
+          "status": "candidate",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-008",
+          "category": "vision-classification",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "independent_representative_positive_negative_quality_benchmark",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-010",
+          "category": "vision-object-detection",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-014",
+          "category": "vision-object-detection",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-015",
+          "category": "vision-hand-landmarks",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "independent_representative_positive_negative_quality_benchmark",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-033",
+          "category": "vision-person-classification",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "independent_representative_positive_negative_quality_benchmark",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-035",
+          "category": "vision-face",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "consented_diverse_face_data_and_false_positive_rate",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-036",
+          "category": "vision-embedding",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "held_out_multilingual_or_retrieval_accuracy",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-043",
+          "category": "vision-segmentation",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "independent_representative_positive_negative_quality_benchmark",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-044",
+          "category": "vision-segmentation",
+          "stage": "E0",
+          "status": "candidate",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-045",
+          "category": "vision-super-resolution",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "multi_image_PSNR_SSIM_artifacts_and_runtime",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-046",
+          "category": "vision-super-resolution",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "multi_image_PSNR_SSIM_artifacts_and_runtime",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-047",
+          "category": "vision-pose-estimation",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "independent_human_keypoint_annotations_and_error",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-048",
+          "category": "vision-pose-estimation",
+          "stage": "E0",
+          "status": "candidate",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-049",
+          "category": "vision-face-embedding",
+          "stage": "E0",
+          "status": "candidate",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-052",
+          "category": "vision-style-transfer",
+          "stage": "E0",
+          "status": "candidate",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        }
+      ]
+    },
+    {
+      "lane": "audio",
+      "model_count": 17,
+      "counts": {
+        "E0": 10,
+        "E1": 0,
+        "E2": 1,
+        "E3": 6,
+        "E4": 0,
+        "E5": 0
+      },
+      "runtime": "TFLM or publisher audio DSP + ONNX/TFLite streaming state",
+      "fixtures": "voice/silence/noise positive/negative with rights and sample hashes",
+      "models": [
+        {
+          "id": "TAI-002",
+          "category": "audio-vad",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "diverse_real_audio_with_positive_negative_false_accept_reject",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-006",
+          "category": "audio-keyword",
+          "stage": "E0",
+          "status": "candidate",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-007",
+          "category": "audio-classification",
+          "stage": "E0",
+          "status": "candidate",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-013",
+          "category": "audio-keyword",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "diverse_real_audio_with_positive_negative_false_accept_reject",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-021",
+          "category": "audio-keyword",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-029",
+          "category": "audio-keyword",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "diverse_real_audio_with_positive_negative_false_accept_reject",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-030",
+          "category": "audio-vad",
+          "stage": "E2",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "REPRODUCE_ORIGINAL_INFERENCE_AND_FIX_CURRENT_HOLD",
+          "blockers": [
+            "execute_real_positive_negative_inference_for_E3",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-031",
+          "category": "audio-keyword",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "diverse_real_audio_with_positive_negative_false_accept_reject",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-032",
+          "category": "audio-keyword",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "diverse_real_audio_with_positive_negative_false_accept_reject",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-034",
+          "category": "audio-classification",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "diverse_real_audio_with_positive_negative_false_accept_reject",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-038",
+          "category": "audio-denoising",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": true,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-039",
+          "category": "audio-denoising",
+          "stage": "E0",
+          "status": "candidate",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-040",
+          "category": "audio-denoising",
+          "stage": "E0",
+          "status": "candidate",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-041",
+          "category": "speech-tts-non-neural",
+          "stage": "E0",
+          "status": "candidate",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-042",
+          "category": "speech-tts",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-050",
+          "category": "audio-neural-codec",
+          "stage": "E0",
+          "status": "candidate",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-051",
+          "category": "audio-neural-codec",
+          "stage": "E0",
+          "status": "candidate",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        }
+      ]
+    },
+    {
+      "lane": "text",
+      "model_count": 5,
+      "counts": {
+        "E0": 3,
+        "E1": 0,
+        "E2": 0,
+        "E3": 2,
+        "E4": 0,
+        "E5": 0
+      },
+      "runtime": "fastText / original multilingual semantic embedding runtime",
+      "fixtures": "independent multilingual language / semantic retrieval holdout",
+      "models": [
+        {
+          "id": "TAI-001",
+          "category": "text-language",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "held_out_multilingual_or_retrieval_accuracy",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-004",
+          "category": "text-embedding",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "held_out_multilingual_or_retrieval_accuracy",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-024",
+          "category": "text-translation",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-025",
+          "category": "text-classification",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-026",
+          "category": "text-classification",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        }
+      ]
+    },
+    {
+      "lane": "ocr",
+      "model_count": 4,
+      "counts": {
+        "E0": 2,
+        "E1": 0,
+        "E2": 0,
+        "E3": 2,
+        "E4": 0,
+        "E5": 0
+      },
+      "runtime": "Paddle original OCR detector/recognizer with exact decoding",
+      "fixtures": "annotated document images, lines and character-level ground truth",
+      "models": [
+        {
+          "id": "TAI-009",
+          "category": "ocr",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-027",
+          "category": "ocr-detection",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "labelled_multidocument_OCR_accuracy_and_layout",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-028",
+          "category": "ocr-recognition",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-037",
+          "category": "ocr-recognition",
+          "stage": "E3",
+          "status": "candidate",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
+          "blockers": [
+            "labelled_multidocument_OCR_accuracy_and_layout",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        }
+      ]
+    },
+    {
+      "lane": "generative",
+      "model_count": 3,
+      "counts": {
+        "E0": 3,
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0
+      },
+      "runtime": "approved tiny generator full model/tokenizer/context pack",
+      "fixtures": "repeatable bounded generation, memory, refusals, text quality",
+      "models": [
+        {
+          "id": "TAI-011",
+          "category": "text-generation-experimental",
+          "stage": "E0",
+          "status": "candidate",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-016",
+          "category": "text-generation-experimental",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-017",
+          "category": "text-generation-experimental",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        }
+      ]
+    },
+    {
+      "lane": "sensor",
+      "model_count": 6,
+      "counts": {
+        "E0": 6,
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0
+      },
+      "runtime": "task-specific predictor with original sensor/tabular preprocessing",
+      "fixtures": "timestamped holdout sensor/anomaly labels without data leakage",
+      "models": [
+        {
+          "id": "TAI-012",
+          "category": "tabular-anomaly",
+          "stage": "E0",
+          "status": "candidate",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-018",
+          "category": "tabular-anomaly",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-019",
+          "category": "tabular-anomaly",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-020",
+          "category": "sensor-anomaly",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-022",
+          "category": "sensor-motion",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        },
+        {
+          "id": "TAI-023",
+          "category": "sensor-motion",
+          "stage": "E0",
+          "status": "hold",
+          "source_pinned": false,
+          "pack_under_limit_verified": false,
+          "android_device_tested": false,
+          "commercial_rights_approved": false,
+          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "blockers": [
+            "pin_exact_checkpoint_and_source_hash",
+            "verify_complete_pack_under_10000000_bytes",
+            "execute_original_source_functional_inference",
+            "real_ARM64_Android_device_benchmark",
+            "exact_pack_commercial_rights_review",
+            "consumer_app_integration_and_evidence"
+          ]
+        }
+      ]
+    }
+  ]
+}
