@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Compute evidence-aware GitHub Actions impact from exact git revisions.
+
+Do NOT rerun unchanged model provenance/inference simply because README,
+catalog-only E0 entries, or another independent model changed. Shared runtime
+tools and a changed job body trigger conservative dependent retesting.
+"""
+import argparse
+import json
+import re
+import subprocess
+from pathlib import Path
+from scripts.validate_registry import ROOT
+
+JOBS = {
+    "pinned-source-check": {"TAI-013"},
+    "fasttext-lid-discovery": {"TAI-001"},
+    "fasttrack43-silero-onnx": {"TAI-002"},
+    "fasttrack43-model2vec": {"TAI-004"},
+    "fasttrack43-microwakeword-v2": {"TAI-029", "TAI-030"},
+    "fasttrack43-wakeword-third-cohort": {"TAI-031", "TAI-032"},
+    "fasttrack43-person-detector": {"TAI-033"},
+    "fasttrack43-yamnet-official": {"TAI-034"},
+    "fasttrack43-blazeface-official": {"TAI-035"},
+}
+CODE_DEPENDENCIES = {
+    "pinned-source-check": {"scripts/fetch_source_pack.py"},
+    "fasttext-lid-discovery": {"scripts/fasttext_lid_smoke.py"},
+    "fasttrack43-silero-onnx": {"scripts/silero_vad_probe.py"},
+    "fasttrack43-model2vec": {"scripts/model2vec_probe.py"},
+    "fasttrack43-microwakeword-v2": {"scripts/microwakeword_probe.py"},
+    "fasttrack43-wakeword-third-cohort": {"scripts/microwakeword_probe.py"},
+    "fasttrack43-person-detector": {"scripts/vision_person_probe.py"},
+    "fasttrack43-yamnet-official": {"scripts/official_tflite_probe.py"},
+    "fasttrack43-blazeface-official": {"scripts/official_tflite_probe.py"},
+}
+GLOBAL_SOURCE_DEPENDENCIES = {"scripts/pack_store.py", "scripts/fetch_source_pack.py"}
+CRITICAL_MODEL_FIELDS = {
+    "source_repo", "source_commit", "source_assets", "source_type",
+    "source_artifact_url", "source_sha256", "source_total_bytes",
+    "pack_sha256", "pack_verified_bytes", "license_status",
+}
+
+def git_show(commit, path):
+    try:
+        return subprocess.check_output(["git", "show", f"{commit}:{path}"],
+                                       cwd=ROOT, text=True, stderr=subprocess.DEVNULL)
+    except subprocess.CalledProcessError:
+        return None
+
+def changed_paths(base, head):
+    raw = subprocess.check_output(["git", "diff", "--name-only", base, head],
+                                  cwd=ROOT, text=True)
+    return set(raw.splitlines())
+
+def split_jobs(text):
+    if not text:
+        return {}
+    # Github Actions jobs start at exactly two spaces; do not mistake steps
+    # or matrix expressions for separate jobs.
+    sections = re.split(r"(?m)^(?=  [a-z][a-z0-9-]*:\s*$)", text)
+    found = {}
+    for part in sections:
+        m = re.match(r"^  ([a-z][a-z0-9-]*):\s*$", part)
+        if not m:
+            continue
+        cleaned = re.sub(r"(?m)^    (?:needs: impact|if: needs\.impact\.outputs\.[^\n]+)\n", "", part)
+        found[m.group(1)] = cleaned.rstrip()
+    return found
+
+def record_changes(before, after):
+    old = {m["id"]: m for m in (before or {}).get("models", [])}
+    new = {m["id"]: m for m in (after or {}).get("models", [])}
+    changed = set()
+    for mid in old.keys() | new.keys():
+        a, b = old.get(mid), new.get(mid)
+        if a is None or b is None:
+            changed.add(mid)
+        elif any(a.get(f) != b.get(f) for f in CRITICAL_MODEL_FIELDS):
+            changed.add(mid)
+    return changed
+
+def calculate(paths, before, after, before_workflow, after_workflow,
+              existing_impact_script=True, force=False):
+    a = split_jobs(before_workflow)
+    b = split_jobs(after_workflow)
+    source_ids = record_changes(before, after)
+    all_jobs = force or bool(paths & GLOBAL_SOURCE_DEPENDENCIES) or (
+        existing_impact_script and "scripts/ci_impact.py" in paths)
+    impact = {}
+    for job, ids in JOBS.items():
+        # A workflow job changed: retest only that model job, never every model.
+        modified_job = a.get(job) != b.get(job)
+        relevant_code = bool(paths & CODE_DEPENDENCIES.get(job, set()))
+        impact[job] = bool(
+            all_jobs or modified_job or relevant_code or (source_ids & ids))
+    return impact, sorted(source_ids)
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", required=True)
+    parser.add_argument("--head", default="HEAD")
+    parser.add_argument("--github-output", default="")
+    parser.add_argument("--force-all", action="store_true")
+    args = parser.parse_args()
+    paths = changed_paths(args.base, args.head)
+    before_json = git_show(args.base, "registry/MODELS.json")
+    current_json = (ROOT / "registry" / "MODELS.json").read_text(encoding="utf-8")
+    before_wf = git_show(args.base, ".github/workflows/tinyai-ci.yml")
+    after_wf = (ROOT / ".github" / "workflows" / "tinyai-ci.yml").read_text(encoding="utf-8")
+    impact, source_ids = calculate(paths, json.loads(before_json) if before_json else None,
+                                   json.loads(current_json), before_wf, after_wf,
+                                   existing_impact_script=git_show(args.base, "scripts/ci_impact.py") is not None,
+                                   force=args.force_all)
+    output = {"run_" + job.replace("-", "_"): "true" if run else "false"
+              for job, run in impact.items()}
+    if args.github_output:
+        with Path(args.github_output).open("a", encoding="utf-8") as f:
+            for name, value in output.items():
+                f.write(f"{name}={value}\n")
+    print(json.dumps({"changed_models":source_ids, "changed_files":sorted(paths),
+                      "decisions":impact, "rerun_jobs":sorted(job for job, yes in impact.items() if yes)},
+                     sort_keys=True))
+if __name__ == "__main__":
+    main()

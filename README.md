@@ -18,3 +18,5 @@ I pesi non vengono distribuiti nel repository. Le pipeline GitHub Actions scaric
 Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 MB a un APK *debug* senza pesi, perciò è in HOLD (issue #4). Occorre un adapter CPU-only più piccolo, test reale ARM64 release, licenze delle dipendenze, qualità in italiano e verifica su dispositivo fisico prima di riutilizzare i modelli in app.
 
 **Factory baseline**: App-Factory-Core `44bdca48b0c27ee4692780ff666102dac2221b2b`.
+
+**Fast Track incrementale:** nuove verifiche indipendenti solo sui modelli modificati. [Metodologia e tre nuovi candidati](docs/FASTTRACK43_INCREMENTAL.md). I checksum e i test di modelli invariati non si ripetono automaticamente.

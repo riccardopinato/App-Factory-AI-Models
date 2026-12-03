@@ -27,3 +27,5 @@
 
 - [x] Fast Track IA 4.3 batch 3: Wakeword V2 Hey Jarvis (52,660 B) and Hey Mycroft (57,638 B) E2 synthetic TFLite execution with pinned commit+digests; actual voice accuracy still pending.
 - [ ] TFLM person detector (TAI-033) source-verified 300,568 B — HOLD: standard Linux tflite-runtime 2.14.0 cannot import model (per-channel quantization dimension); native TFLM MicroInterpreter proof and mobile release size needed. No E2/E3 inference promotion.
+
+- [ ] Fast Track IA 4.3 incremental: new impact-gated CI preserves prior verified model evidence; only altered model inputs or dependent code run model jobs. New TAI-034 YAMNet, TAI-035 BlazeFace and TAI-036 MobileNetV3 Small embedder start E0 while official binaries, license and tensor compatibility are investigated.
