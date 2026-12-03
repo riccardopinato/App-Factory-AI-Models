@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 52 voci.** E0: 28 · E1: 0 · E2: 1 · E3+: 23.
+**Totale: 52 voci.** E0: 27 · E1: 0 · E2: 1 · E3+: 24.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -57,7 +57,7 @@
 | TAI-049 | [MobileFaceNet INT8 face embeddings](https://github.com/deepinsight/insightface) | vision-face-embedding | E0 | candidate | FrameLab |
 | TAI-050 | [Google Lyra neural speech codec](https://github.com/google/lyra) | audio-neural-codec | E0 | candidate | Notes-Ecosistema |
 | TAI-051 | [Meta EnCodec ultra-light candidate](https://github.com/facebookresearch/encodec) | audio-neural-codec | E0 | candidate | Notes-Ecosistema |
-| TAI-052 | [Fast Neural Style Transfer INT8](https://www.tensorflow.org/tutorials/generative/style_transfer) | vision-style-transfer | E0 | candidate | FrameLab, Art Drift |
+| TAI-052 | [Fast Neural Style Transfer INT8](https://www.tensorflow.org/tutorials/generative/style_transfer) | vision-style-transfer | E3 | candidate | FrameLab, Art Drift |
 
 Le dimensioni e le licenze effettive sono registrate nel file [MODELS.json](../registry/MODELS.json). Le famiglie senza artefatto verificato non sono conteggiate come modelli pronti.
 
