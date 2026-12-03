@@ -512,15 +512,15 @@
       "source_url": "https://github.com/tensorflow/tflite-micro/tree/4952ab5ce4a291ec56a8e427b45756590601d4d0/tensorflow/lite/micro/examples/micro_speech",
       "license": "Apache-2.0 (repository)",
       "license_status": "review_required",
-      "evidence_level": "E2",
-      "size_note": "27,572 bytes actually fetched and SHA-256 verified by CI; upstream C++ inference tests present, NOT executed here; redistribution under review",
+      "evidence_level": "E3",
+      "size_note": "E3 original pinned TFLM native Micro Speech + exact C++ array byte proofs for 18800 B classifier and 8772 B preprocessor (27572 B weights only); real upstream yes/no/silence/noise fixture tests PASS, Linux x86_64; Android and runtime size not tested.",
       "app_candidates": [
         "Notes-Ecosistema",
         "TinyAI Lab"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 27572,
+      "pack_sha256": "3b71bc2afb1d2e82af5220627f1af0fea8efdd2239b6387f57a879767e2e025e",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "source_commit": "4952ab5ce4a291ec56a8e427b45756590601d4d0",
@@ -546,7 +546,19 @@
       "upstream_test_path": "tensorflow/lite/micro/examples/micro_speech/micro_speech_test.cc",
       "catalog_status": "candidate",
       "origin": "user-proposed initial TinyAI selection",
-      "created_at": "2026-12-03"
+      "created_at": "2026-12-03",
+      "pack_digest_format": "sha256(each source_assets path UTF8 + NUL + decimal size UTF8 + NUL + raw asset SHA256 in source_assets order); 2 model files only, not runtime libraries",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47130886984",
+      "test_scope": "Native source-pinned TFLM C++ MicroInterpreter example test_micro_speech_test, upstream yes/no/silence/noise testdata; both model and signal preprocessor were linked from C++ arrays reconstructed byte-for-byte, SHA/length matches canonical registry source_assets.",
+      "certification_scope": "E3 scope: original TensorFlow Lite Micro C++ MicroInterpreter native Linux x86_64 test_micro_speech_test at immutable commit 4952ab5...; full upstream yes/no/silence/noise embedded PCM example tests, 18800B keyword model + 8772B audio preprocessor generated C++ arrays exactly match each SHA256 of source registry assets. Dual-model sum 27572B excludes native runtime.",
+      "certification_limits": "Only original upstream controlled native fixture samples and specific TFLM C++ test; not third-party independent voice corpus, Italian transcription, general speech or false accept rates, standard tflite-runtime graph support, Android ARM64, runtime/library size, trained-data attribution or commercial distribution approval.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47130886984",
+        "source_pr_head_sha": "f23f2f5d941bf1622f8b804c051cae01cc89b406",
+        "method": "Source-pinned official TFLM native Makefile test_micro_speech_test; original 16kHz WAV test data and two-model Signal Library pipeline; SHA256 and byte-for-byte reconstructed generated C++ arrays checked against source_assets."
+      },
+      "native_runtime": "TFLM MicroInterpreter C++ Linux; not Python tflite_runtime",
+      "native_exact_assets_verified": true
     },
     {
       "id": "TAI-014",
@@ -1367,8 +1379,8 @@
       "source_url": "https://github.com/tensorflow/tflite-micro",
       "license": "Apache-2.0",
       "license_status": "source_verified_runtime_distribution_pending",
-      "evidence_level": "E1",
-      "size_note": "Git blob + SHA-256 confirmed for 300,568-B TFLM person model, but Linux tflite-runtime 2.14.0 rejects model quantized_dimension. Inference HOLD; E1 remains.",
+      "evidence_level": "E3",
+      "size_note": "E3 original C++ TFLM Linux native person/not-person fixture test PASS, compiled array identical to exact 300568B source file; standard Python TFLite runtime still incompatible, Android not tested.",
       "app_candidates": [
         "Android Omni Cleaner",
         "FrameLab",
@@ -1376,10 +1388,10 @@
       ],
       "pack_verified_bytes": 300568,
       "pack_sha256": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
-      "inference_tested": false,
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "hold",
+      "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "Fast Track IA 4.3: distinct TinyML person/not-person vision donor (not a general MobileNet object recognizer)",
       "source_repo": "tensorflow/tflite-micro",
@@ -1406,10 +1418,22 @@
           "git_blob_sha": "d1b3d23983c4e3c244250fb1714be10b8b30bf18f"
         }
       ],
-      "decision_reason": "Pinned TFLM graph import rejected by standard tflite-runtime 2.14.0 due to per-channel quantization dimension mismatch. Needs native TFLM MicroInterpreter test or verified compatible runtime; cannot claim person detection works in current pipeline.",
+      "decision_reason": "Resolved original E1 native runtime blocker on source-pinned C++ MicroInterpreter; standard Python tflite_runtime 2.14.0 remains incompatible. E3 limited to native TFLM implementation; Android separately required.",
       "source_bytes_verified": true,
       "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47085893856",
-      "pack_digest_format": "SHA256 of the sole source model binary, not a multiasset pack composite"
+      "pack_digest_format": "SHA256 of the sole source model binary, not a multiasset pack composite",
+      "upstream_test_path": "tensorflow/lite/micro/examples/person_detection/person_detection_test.cc",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47130886984",
+      "test_scope": "Native TFLM C++ MicroInterpreter upstream test_person_detection_test at source SHA 4952ab5..., original person/no-person 96x96 fixture images and expected class rankings; generated C++ model array compared byte-for-byte to 300568B original TFLite asset SHA.",
+      "certification_scope": "E3 narrow Linux x86_64 native TFLM MicroInterpreter test_person_detection_test at 4952ab5..., original 96x96 person/non-person upstream fixture C++ tests PASS; compiled C array byte-identical to publisher 300568B .tflite SHA256 808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d.",
+      "certification_limits": "Only original native upstream 96x96 example fixture positive/negative, no independent person-detection test images, precision/recall, novel backgrounds, Android ARM64, standard tflite-runtime 2.14.0 (known quantized_dimension failure), runtime cost, image distribution or commercial model release rights.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47130886984",
+        "source_pr_head_sha": "f23f2f5d941bf1622f8b804c051cae01cc89b406",
+        "method": "Original source-locked native C++ MicroInterpreter test_person_detection_test with upstream person/nonperson inputs; verified model source SHA256 and reconstructed generated C model array byte-for-byte."
+      },
+      "native_runtime": "TFLM MicroInterpreter C++ Linux; standard tflite-runtime incompatible",
+      "native_exact_assets_verified": true
     },
     {
       "id": "TAI-034",
