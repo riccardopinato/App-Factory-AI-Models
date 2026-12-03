@@ -1,0 +1,28 @@
+name: TinyAI Batch 03 OCR CTC robustness
+on:
+  pull_request:
+    paths:
+      - 'scripts/fasttrack50_batch03_ocr.py'
+      - '.github/workflows/fasttrack50-batch03-ocr.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ocr-ctc-18:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' paddlepaddle==3.0.0 Pillow==10.4.0
+      - name: Run publisher original English PaddleOCR recognizer on 18 generated texts
+        run: python3 -m scripts.fasttrack50_batch03_ocr
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack50-batch03-ocr
+          path: build/fasttrack50-batch03-ocr.json
+          if-no-files-found: warn
+          retention-days: 30
