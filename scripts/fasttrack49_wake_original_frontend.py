@@ -114,11 +114,10 @@ def infer(model,features,cutoff,window):
     probs=[]
     for i in range(0,len(features)-2,3):
         part=features[i:i+3][None,:,:]
-        # Publisher's Python inference uses division by scale + zero point;
-        # values must fit the int8 dynamic range to avoid wraparound.
-        v=np.rint(part/scale+zp)
-        if np.max(v)>127 or np.min(v)<-128:
-            v=np.clip(v,-128,127)
+        # Exact upstream microwakeword.inference.Model.quantize_input_data:
+        # data / input_scale + input_zero_point, then dtype cast (truncation).
+        # Do not silently substitute round-to-nearest/clip for publisher semantics.
+        v=part/scale+zp
         runtime.set_tensor(inp[0]["index"],v.astype(inp[0]["dtype"]))
         runtime.invoke()
         y=runtime.get_tensor(out[0]["index"])
