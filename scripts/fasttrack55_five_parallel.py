@@ -26,25 +26,24 @@ CANDIDATES = tuple(SOURCES)
 MODEL_PATTERN = re.compile(r"(\.onnx|\.gguf|\.tflite|\.pt|\.pth|\.safetensors|\.ckpt|\.bin|\.params|\.tar|\.tar.gz|\.nb)$", re.I)
 
 def git_inventory(remote, sha):
- with tempfile.TemporaryDirectory(prefix="fasttrack55-") as work:
-  path=Path(work)/"original"
-  subprocess.run(["git","init","-q",str(path)],check=True)
-  subprocess.run(["git","-C",str(path),"remote","add","origin",f"https://github.com/{remote}.git"],check=True)
-  subprocess.run(["git","-C",str(path),"-c","protocol.version=2","fetch","--depth=1","--filter=blob:none","origin",sha],
-                 check=True,capture_output=True,text=True,timeout=140)
-  head=subprocess.check_output(["git","-C",str(path),"rev-parse","FETCH_HEAD"],text=True).strip()
-  if head!=sha:raise ValueError("unapproved publisher source revision")
-  listing=subprocess.check_output(["git","-C",str(path),"ls-tree","-rl","FETCH_HEAD"],text=True,timeout=60)
-  entries=[]
-  for line in listing.splitlines():
-   left,sep,name=line.partition("\t")
-   if not sep or not MODEL_PATTERN.search(name):continue
-   fields=left.split()
-   if len(fields)!=4 or fields[1]!="blob":continue
-   size=int(fields[3]) if fields[3].isdigit() else None
-   entries.append({"path":name,"git_blob_sha":fields[2],"git_blob_bytes":size})
-  return {"publisher_repo":remote,"publisher_revision":head,"checkpoint_name_candidates":entries[:120],
-          "checkpoint_candidate_count":len(entries)}
+ # GitHub pinned immutable source tree, no expensive repository clone.
+ url=f"https://api.github.com/repos/{remote}/git/trees/{sha}?recursive=1"
+ request=urllib.request.Request(url,headers={"User-Agent":"AppFactory-FastTrack55/1.0","Accept":"application/vnd.github+json"})
+ with urllib.request.urlopen(request,timeout=35) as response:
+  payload=response.read(11000001)
+  if len(payload)>11000000:raise ValueError("publisher tree API too large for safe inventory")
+ data=json.loads(payload)
+ if data.get("truncated"):raise ValueError("publisher tree truncated: cannot certify complete inventory")
+ if not re.fullmatch(r"[a-f0-9]{40}",str(data.get("sha",""))):
+  raise ValueError("publisher tree revision missing")
+ entries=[]
+ for item in data.get("tree",[]):
+  name=item.get("path","")
+  if item.get("type")!="blob" or not MODEL_PATTERN.search(name):continue
+  entries.append({"path":name,"git_blob_sha":item.get("sha"),"git_blob_bytes":item.get("size")})
+ return {"publisher_repo":remote,"publisher_revision":sha,
+         "publisher_tree_sha":data["sha"],"checkpoint_name_candidates":entries[:120],
+         "checkpoint_candidate_count":len(entries)}
 
 def hf_inventory(repo):
  url=f"https://huggingface.co/api/models/{repo}?blobs=true"
