@@ -63,6 +63,26 @@ class FastTrack49CertificationTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "no consumer adoption"):
             check_lane({"models": [record(row)]}, "release")
 
+    def test_wake_E3_missing_semantic_proof_fails(self):
+        row = next(copy.deepcopy(m) for m in self.registry["models"] if m["id"] == "TAI-029")
+        row["frontend_exact_test"]["negative_pass"] = 0
+        with self.assertRaisesRegex(AssertionError, "wakeword E3 requires"):
+            check_lane({"models": [record(row)]}, "quality")
+
+    def test_wake_E3_missing_original_frontend_fails(self):
+        row = next(copy.deepcopy(m) for m in self.registry["models"] if m["id"] == "TAI-031")
+        row["frontend_exact_test"]["frontend"] = "approximate scipy STFT"
+        with self.assertRaisesRegex(AssertionError, "wakeword E3 requires"):
+            check_lane({"models": [record(row)]}, "quality")
+
+    def test_vad_false_positive_prohibits_E3(self):
+        row = next(copy.deepcopy(m) for m in self.registry["models"] if m["id"] == "TAI-030")
+        self.assertEqual(row["evidence_level"], "E2")
+        self.assertFalse(record(row)["wake_original_frontend_e3_verified"])
+        row["evidence_level"] = "E3"
+        with self.assertRaisesRegex(AssertionError, "wakeword E3 requires"):
+            check_lane({"models": [record(row)]}, "quality")
+
     def test_registered_source_and_testing_are_distinct(self):
         rnnoise = next(m for m in self.registry["models"] if m["id"] == "TAI-038")
         result = record(rnnoise)
