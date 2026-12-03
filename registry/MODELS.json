@@ -515,8 +515,8 @@
           "sha256": "1e2acd9a2085fadf3d8145c12d3d22af853320d52294a6590c2eaf75fdc05227"
         }
       ],
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231646125",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231646125",
       "upstream_test_path": "scripts/fasttrack56_tabular_real.py",
       "model_asset_kind": "self_trained_original_dataset_xgboost_ubj_CPU_checkpoint",
       "model_asset_sha256": "d71bc332850995702d41df8ab010b165790cff151672586601faf4682fc7e9f0",
@@ -524,8 +524,8 @@
       "certification_scope": "E3 only: original UCI-267 banknote wavelet-feature genuine/counterfeit binary classification (1,372 annotated specimens); original XGBoost CPU five stratified 25% holdouts, 5 seed runs, source-trained/deserialized booster, F1 0.986842–1.000 and ROC AUC 0.999518–1.000",
       "certification_limits": "Banknote image wavelet features must already be computed externally; no image-to-feature pipeline. Same historical dataset across overlapping five splits, no independent external banknotes. Not a Battery Guard telemetry predictor, TrailPath data model, generic XGBoost framework certification, Android runtime, or commercial-rights clearance.",
       "certification_evidence": {
-        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308",
-        "source_pr_head_sha": "32d01f58f903bd40d2431fbf6164e3b31dfe0a9a",
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231646125",
+        "source_pr_head_sha": "477b9e23a8e05fd1437a60d8dd129df7465b73c2",
         "method": "Original publisher labelled dataset downloaded with source SHA, real train/test split, model trained, model asset serialized to Actions artifact and CPU inference on genuine heldout source samples. Only model-specific narrow numerical gates verified.",
         "publisher_dataset_sha256": "1e2acd9a2085fadf3d8145c12d3d22af853320d52294a6590c2eaf75fdc05227",
         "original_source_records": 1372,
@@ -552,7 +552,8 @@
         "pack_sha256_scope": "SHA256 exact saved original XGBoost seed17 .ubj bytes",
         "seed": 17,
         "android_tested": false,
-        "commercial_rights_cleared": false
+        "commercial_rights_cleared": false,
+        "hash_pinned_second_training_pass": true
       }
     },
     {
@@ -928,8 +929,8 @@
           "sha256": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4"
         }
       ],
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231646125",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231646125",
       "upstream_test_path": "scripts/fasttrack56_tabular_real.py",
       "model_asset_kind": "self_trained_original_dataset_xgboost_ubj_CPU_checkpoint",
       "model_asset_sha256": "d836fe144f968999acdcd24a161931842b1d0ec311feea26242cc53535a5858c",
@@ -937,8 +938,8 @@
       "certification_scope": "E3 only: original UCI-186 Wine Quality 6,497 real wine samples, binary red-vs-white classification from 11 physicochemical source attributes; original XGBoost CPU five stratified 25% holdouts, saved+reloaded booster, per-seed F1 0.995925–0.997963 and AUC 0.996178–0.999663",
       "certification_limits": "Only red-vs-white UCI wine categories from 11 real pre-measured lab attributes, not wine quality forecasting, battery anomaly, TrailPath sensor features, or general XGBoost. Five overlapping splits of same UCI 186 corpus, not independent external wine evaluation; no Android runtime or commercial dataset rights clearance.",
       "certification_evidence": {
-        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308",
-        "source_pr_head_sha": "32d01f58f903bd40d2431fbf6164e3b31dfe0a9a",
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231646125",
+        "source_pr_head_sha": "477b9e23a8e05fd1437a60d8dd129df7465b73c2",
         "method": "Original publisher labelled dataset downloaded with source SHA, real train/test split, model trained, model asset serialized to Actions artifact and CPU inference on genuine heldout source samples. Only model-specific narrow numerical gates verified.",
         "publisher_dataset_sha256": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4",
         "original_source_records": 6497,
@@ -965,7 +966,8 @@
         "pack_sha256_scope": "SHA256 exact saved original XGBoost seed17 .ubj bytes",
         "seed": 17,
         "android_tested": false,
-        "commercial_rights_cleared": false
+        "commercial_rights_cleared": false,
+        "hash_pinned_second_training_pass": true
       }
     },
     {
@@ -1022,7 +1024,7 @@
       "intake_reviewed_at": "2026-12-03",
       "decision_reason": "INT8 TinyML autoencoder is a model architecture; sensors/normal-data training, anomaly thresholds and validation needed.",
       "fasttrack56_real_quality_trial": {
-        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308",
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231646125",
         "source_sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
         "task": "walking-only autoencoder reconstruction anomaly vs five different official UCI HAR activities",
         "binary_f1": 0.897977,
@@ -1070,8 +1072,8 @@
           "sha256": "49650f2341b26d886b46b3f4fb8fed59e30300b17550f1ee4a768b3106cf93a0"
         }
       ],
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231646125",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231646125",
       "upstream_test_path": "scripts/fasttrack56_keyword_int8.py",
       "model_asset_kind": "self_trained_original_dataset_fully_int8_tflite_plus_feature_extraction_config",
       "model_asset_sha256": "a286330d026d7bc2addb089ed8825aeb613e0bcd5eed8e7400441deb6300bed3",
@@ -1079,8 +1081,8 @@
       "certification_scope": "E3 only: Google original Mini Speech Commands real WAV English GO versus STOP custom two-class word classifier; 1,500 train / 500 test source speech recordings with 802 train vs 268 disjoint speakers; original STFT temporal frontend, fully INT8 TFLite CPU original 1s PCM16 inference, heldout precision 0.904762 recall 0.980159 F1 0.940952",
       "certification_limits": "Two English short spoken words only, clean 16kHz mono 1s original Google speech clips, not continuous wakeword, noisy far-field, other languages, unknown utterance rejection, per-hour false acceptance or personal Notes voice commands. TFLite core+frontend 33,931 B excludes native TFLite engine/runtime, Android hardware, licensing/reuse approval and consumer integration.",
       "certification_evidence": {
-        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308",
-        "source_pr_head_sha": "32d01f58f903bd40d2431fbf6164e3b31dfe0a9a",
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231646125",
+        "source_pr_head_sha": "477b9e23a8e05fd1437a60d8dd129df7465b73c2",
         "method": "Original publisher labelled dataset downloaded with source SHA, real train/test split, model trained, model asset serialized to Actions artifact and CPU inference on genuine heldout source samples. Only model-specific narrow numerical gates verified.",
         "publisher_dataset_sha256": "49650f2341b26d886b46b3f4fb8fed59e30300b17550f1ee4a768b3106cf93a0",
         "original_source_records": 2000,
@@ -1101,7 +1103,8 @@
         "android_tested": false,
         "commercial_rights_cleared": false,
         "preprocess_or_frontend_sha256": "613479e1cf4f9c32e82f9dc8060c201ca2971ed8bc1cb5debf597adfcb0ae56a",
-        "preprocess_or_frontend_bytes": 16123
+        "preprocess_or_frontend_bytes": 16123,
+        "hash_pinned_second_training_pass": true
       }
     },
     {
@@ -1167,8 +1170,8 @@
           "sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031"
         }
       ],
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231646125",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231646125",
       "upstream_test_path": "scripts/fasttrack56_har_int8.py",
       "model_asset_kind": "self_trained_original_dataset_fully_int8_tflite_plus_feature_extraction_config",
       "model_asset_sha256": "d90444341fbe41499f0364ab1698fec82cf0ced0b8e94870c4d605cff27b668d",
@@ -1176,8 +1179,8 @@
       "certification_scope": "E3 only: Original UCI HAR 50Hz smartphone inertial 561-feature dataset; real fully INT8 TFLite CPU six-class walking/upstairs/downstairs/sitting/standing/lying classification, 7,352 train from 21 subjects vs 2,947 holdout from nine unseen subjects, accuracy 0.931456 macro F1 0.931236",
       "certification_limits": "The six UCI HAR daily activities are NOT arbitrary device gestures; original 561 precomputed signal features require separate on-phone filtering/FFT/schema, not raw accelerometer Android readiness. No falls or safety detection, no unseen devices/placements or independent external dataset. INT8 model+preprocessor 46,375 B excludes native runtime and app integration, redistribution review, real Android ARM64 benchmarks.",
       "certification_evidence": {
-        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308",
-        "source_pr_head_sha": "32d01f58f903bd40d2431fbf6164e3b31dfe0a9a",
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231646125",
+        "source_pr_head_sha": "477b9e23a8e05fd1437a60d8dd129df7465b73c2",
         "method": "Original publisher labelled dataset downloaded with source SHA, real train/test split, model trained, model asset serialized to Actions artifact and CPU inference on genuine heldout source samples. Only model-specific narrow numerical gates verified.",
         "publisher_dataset_sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
         "original_source_records": 10299,
@@ -1197,7 +1200,8 @@
         "android_tested": false,
         "commercial_rights_cleared": false,
         "preprocess_or_frontend_sha256": "6635988d2ea4538e023ea4d1b0e6bb5855c69191a0647420e7d3d8f7445db5e8",
-        "preprocess_or_frontend_bytes": 22407
+        "preprocess_or_frontend_bytes": 22407,
+        "hash_pinned_second_training_pass": true
       }
     },
     {
