@@ -899,13 +899,13 @@
       "source_url": "https://github.com/PaddlePaddle/PaddleOCR",
       "license": "unknown",
       "license_status": "review_required",
-      "evidence_level": "E2",
-      "size_note": "Official PaddleOCR inference TAR 4935680 B, SHA256 pinned; exact unpacked assets including dictionary if required 4923617 B, OCR inference not run. E1 only. Verified actual 3.0.0 Linux CPU JSON-graph invocation (E2) with generated text pixels; no decoded OCR, no mobile.",
+      "evidence_level": "E3",
+      "size_note": "Official Paddle3 PP-OCRv4 mobile DB detector: publisher TAR 4,935,680 bytes SHA256-locked; complete unpacked pack 4,923,617 bytes composite SHA256 a035328269f61cefddbf2c7cea3adee046a6133b612d08d8ae75b4f20f27023d, real official demo image 32 text-like candidate contours versus 0 on white blank. E3 limited to direct publisher demo/blank, NOT annotated box accuracy, OCR recognition, rights or Android.",
       "app_candidates": [
         "PDF Pocket Tools"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
+      "pack_verified_bytes": 4923617,
+      "pack_sha256": "a035328269f61cefddbf2c7cea3adee046a6133b612d08d8ae75b4f20f27023d",
       "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
@@ -913,7 +913,7 @@
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
       "kind": "family_or_variant_candidate",
-      "intake_status": "EXACT_OCR_DETECTION_PACK_REQUIRED",
+      "intake_status": "EXACT_SOURCE_PACK_E3_SINGLE_REAL_DEMO_DB_DETECTION_ONLY",
       "intake_reason": "PaddleOCR docs list PP-OCRv4 mobile detector about 4.7MB; must pin exact inference assets and test on document examples.",
       "intake_reviewed_at": "2026-12-03",
       "source_artifact_url": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv4_mobile_det_infer.tar",
@@ -930,13 +930,20 @@
       ],
       "source_total_bytes": 4935680,
       "source_bytes_verified": true,
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47092286729",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47113203270",
       "observed_unpacked_bytes": 4923617,
       "observed_archive_transport_bytes": 4935680,
       "source_rights_note": "Apache-2.0 PaddleOCR code; pretrained model and dataset distribution rights NOT cleared",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47098290458",
-      "upstream_test_path": "scripts/paddle_ocr_cpu_infer.py",
-      "test_scope": "Original SHA256-locked PaddleOCR PIR JSON CPU inference (paddlepaddle 3.0.0, NCHW float32 BGR generated English text image 'TINYAI OCR 2026') input [1,3,640,640] -> finite predictor tensor [1,1,640,640]. No DB/CTC decoding, text accuracy, Android or rights clearance."
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47113203270",
+      "upstream_test_path": "scripts/paddle_db_detector_real_probe.py",
+      "test_scope": "Original PaddleOCR publisher SHA256-locked PIR JSON model unpacked 4,923,617 B. Official source image general_ocr_002.png SHA256 4425af33dd163cf73bdff502bd35ee527e9bdd5725501db1da78bfdae9f538f4, 128,713 B, 896x528. Linux Paddle3 CPU 3.0.0, DB probability tensor [1,1,640,640] postprocess threshold 0.3 and bounded contours: 32 text-like candidate boxes/31,351 active pixels vs generated white blank 0 boxes/0 active pixels.",
+      "certification_scope": "E3 only: publisher-demo-image positive versus white blank negative direct Paddle3 inference and bounded DB text-region contour extraction; at least 20 positive and zero blank boxes asserted, complete unpacked model pack independently hashed as specified. Source model, image and composite full pack bound by digests.",
+      "certification_limits": "One real publisher demo positive and synthetic blank, no independently annotated boxes, precision/recall/F1/IoU, real phone photos, arbitrary documents, image rotation, low contrast or multilingual coverage. Bounded custom DB contours do not equal official polygon unclip/box-score algorithm, full OCR transcription or end-to-end TAI-009 OCR, which exceeds the 10MB combined limit. Model/fixture commercial rights and physical Android E4/E5 not verified.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47113203270",
+        "source_pr_head_sha": "96edf683d7cf0c8a87b0ecee6b76ed4ac83fa439",
+        "method": "SHA256-pinned official PaddleOCR model TAR & 128,713-byte original publisher demo source, full unpacked 4,923,617-byte multi-asset composite SHA256 a035328269f61cefddbf2c7cea3adee046a6133b612d08d8ae75b4f20f27023d, actual Paddle 3.0.0 CPU output map segmentation and bounded contours: 32 candidates vs 0 blank; pinned-image exact source job PASS."
+      }
     },
     {
       "id": "TAI-028",
