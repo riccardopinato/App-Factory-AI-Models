@@ -4,7 +4,7 @@ Catalogo permanente per modelli ultraleggeri: **meno di 10.000.000 byte** per pe
 
 ## Catalogo al 3 dicembre 2026
 
-**36 voci preservate**: 23 E0, 2 E1 (uno HOLD) (TFLM Person Detection su runtime Linux standard), **9 E2** (sorgente/pacchetti e test circoscritti), **3 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
+**36 voci preservate**: 22 E0, 1 E1 HOLD (TFLM Person Detection su runtime Linux standard), **10 E2** (sorgente/pacchetti e test circoscritti), **3 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
 
 - [Catalogo navigabile](docs/CATALOG.md) e [registro canonico con SHA-256](registry/MODELS.json).
 - [Fast Track IA 4.3 — verifica incrementale e nuovi modelli Google](docs/FASTTRACK43_INCREMENTAL.md).
@@ -23,3 +23,5 @@ Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 
 **Factory baseline**: App-Factory-Core `44bdca48b0c27ee4692780ff666102dac2221b2b`.
 
 **MobileNetV2 INT8 (TAI-008)**: variante originale Google Coral da 3,605,643 byte con etichette e inferenza reale sul campione Google Coral, E3 strettamente limitato; qualità generalizzata e licenza dei pesi ancora da verificare. [Lotto](docs/FASTTRACK43_MOBILENETV2.md).
+
+**Fast Track IA 4.4:** [triage dei 23 candidati E0](docs/FASTTRACK44_E0_INTAKE.md), senza ripetere verifiche su donor invariati. [Report JSON](reports/FASTTRACK44_E0_23_TRIAGE.json). Hand Landmarker FP16 TAI-015 E2 limitato a integrità e inferenza su immagine vuota; test mani reali e licenza restano aperti.

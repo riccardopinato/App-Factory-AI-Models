@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-03",
+  "factory_baseline": "44bdca48b0c27ee4692780ff666102dac2221b2b",
+  "main_base_sha": "7c866c6e968368d7f6c6c4d819f1a66818b4e870",
+  "count": 23,
+  "records": [
+    {
+      "id": "TAI-003",
+      "status": "EXACT_INT8_CHECKPOINT_REQUIRED",
+      "reason": "MobileNetV3-Small INT8 classifier remains distinct from TAI-036 (float32 embedding). Need a vendor-authorized INT8 checkpoint and complete pack.",
+      "prior_verified_sources": [
+        "TAI-036"
+      ],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-005",
+      "status": "FAMILY_CHILD_EVIDENCE_EXISTS",
+      "reason": "Raw short-range BlazeFace source/graph TAI-035 is E2; it does not certify complete MediaPipe Face Detection postprocessing.",
+      "prior_verified_sources": [
+        "TAI-035"
+      ],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-006",
+      "status": "FAMILY_CHILD_EVIDENCE_EXISTS",
+      "reason": "Four concrete microWakeWord v2 versions TAI-029–032 E2; keep generic family without duplicate CI.",
+      "prior_verified_sources": [
+        "TAI-029",
+        "TAI-030",
+        "TAI-031",
+        "TAI-032"
+      ],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-007",
+      "status": "INT8_VARIANT_UNVERIFIED",
+      "reason": "TAI-034 verified YAMNet float32 I/O; no evidence that the specific INT8 I/O candidate is the same artifact.",
+      "prior_verified_sources": [
+        "TAI-034"
+      ],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-009",
+      "status": "COMPOUND_PACK_GATE",
+      "reason": "Detection and recognition are separate assets; combined pack may exceed 10MB. Evaluate TAI-027 and TAI-028 independently.",
+      "prior_verified_sources": [
+        "TAI-027",
+        "TAI-028"
+      ],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-010",
+      "status": "LICENSE_HOLD",
+      "reason": "Ultralytics YOLO11n AGPL-3.0/Enterprise; commercial/proprietary use requires license review, no binary copied.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-011",
+      "status": "FAMILY_CHILD_EVIDENCE_PENDING",
+      "reason": "Separate TinyStories variants TAI-016 and TAI-017 tracked; exact quantized checkpoints/tokenizers not pinned.",
+      "prior_verified_sources": [
+        "TAI-016",
+        "TAI-017"
+      ],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-012",
+      "status": "TRAINING_REQUIRED_FAMILY",
+      "reason": "XGBoost/LightGBM denote frameworks and do not supply a trained task-specific model; TAI-018/019 tracked independently.",
+      "prior_verified_sources": [
+        "TAI-018",
+        "TAI-019"
+      ],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-014",
+      "status": "LICENSE_HOLD",
+      "reason": "Ultralytics YOLOv8n AGPL-3.0/Enterprise; redistributing trained weights in commercial apps needs review.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-015",
+      "status": "OFFICIAL_TASK_BUNDLE_PILOT",
+      "reason": "Hand Landmarker FP16 model bundle official Google CDN; download and full-pack under 10MB + runtime smoke pending CI. Weight license review required.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false,
+      "current_evidence_level": "E2",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47089868437",
+      "observed_bytes": 7819105,
+      "observed_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+    },
+    {
+      "id": "TAI-016",
+      "status": "PRETRAINED_CHECKPOINT_SELECTION",
+      "reason": "TinyStories 1M quantized requires exact checkpoint (including tokenizer) and realistic generation quality test; not general-purpose LLM.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-017",
+      "status": "PRETRAINED_CHECKPOINT_SELECTION",
+      "reason": "TinyStories 3M quantized requires exact checkpoint (including tokenizer) and realistic generation quality test; not general-purpose LLM.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-018",
+      "status": "TRAINING_REQUIRED",
+      "reason": "XGBoost artifact needs input schema, labeled task dataset, trained file, independent accuracy/size validation.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-019",
+      "status": "TRAINING_REQUIRED",
+      "reason": "LightGBM artifact needs input schema, labeled task dataset, trained file, independent accuracy/size validation.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-020",
+      "status": "TRAINING_REQUIRED",
+      "reason": "INT8 TinyML autoencoder is a model architecture; sensors/normal-data training, anomaly thresholds and validation needed.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-021",
+      "status": "TRAINING_REQUIRED",
+      "reason": "Custom KWS INT8 requires specified keywords/languages, audio training, real false-positive tests; do not duplicate TAI-029–032.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-022",
+      "status": "SAFETY_CRITICAL_TRAINING_REQUIRED",
+      "reason": "Fall detection requires sensor sample rate, device-specific labeled data and false negative validation; not ready for personal safety claims.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-023",
+      "status": "TRAINING_REQUIRED",
+      "reason": "Motion/gesture classifier requires real sensor windows, hardware sampling/placement and labeled validation.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-024",
+      "status": "MISSING_QUALIFIED_TRANSLATOR",
+      "reason": "SentencePiece is a tokenizer framework, not an already-trained under-10MB multilingual neural translator.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-025",
+      "status": "TRAINING_REQUIRED",
+      "reason": "fastText compressed sentiment model must be trained on task-specific labeled dataset; fastText LID TAI-001 is unrelated.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-026",
+      "status": "TRAINING_REQUIRED",
+      "reason": "fastText compressed spam model must be trained on task-specific labeled dataset; fastText LID TAI-001 is unrelated.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-027",
+      "status": "EXACT_OCR_DETECTION_PACK_REQUIRED",
+      "reason": "PaddleOCR docs list PP-OCRv4 mobile detector about 4.7MB; must pin exact inference assets and test on document examples.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    },
+    {
+      "id": "TAI-028",
+      "status": "OCR_RECOGNIZER_SIZE_AND_LOCALE_HOLD",
+      "reason": "PaddleOCR lists PP-OCRv4 mobile recognizer 10.5MB and English variant 7.5MB; specific language and dictionary may change admissibility; verify full pack.",
+      "prior_verified_sources": [],
+      "still_requires_pinned_checkpoint": true,
+      "certified": false
+    }
+  ],
+  "policy": "Reuses previously certified variants without repeating their checks; E0 candidates remain E0 until their own exact source and tests exist. HOLD is a catalog decision, not a deletion."
+}
