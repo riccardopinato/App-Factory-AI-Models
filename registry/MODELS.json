@@ -741,7 +741,8 @@
           0.998772
         ],
         "original_and_quantized_inference_verified": true,
-        "android_tested": false
+        "android_tested": false,
+        "source_pr_head_sha": "fae03e1816eeab187b76dfe4f2b9ec3ddd1287ab"
       }
     },
     {
@@ -814,7 +815,8 @@
           0.99903
         ],
         "original_and_quantized_inference_verified": true,
-        "android_tested": false
+        "android_tested": false,
+        "source_pr_head_sha": "fae03e1816eeab187b76dfe4f2b9ec3ddd1287ab"
       }
     },
     {
