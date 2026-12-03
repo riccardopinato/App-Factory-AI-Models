@@ -1319,8 +1319,8 @@
         "PDF Pocket Tools",
         "Notes-Ecosistema"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
+      "pack_verified_bytes": 7833790,
+      "pack_sha256": "eb448f05cf56a73247d2ac57b45b64d7fa6af56599aba4ff22aedd56709f7ec9",
       "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
@@ -1348,9 +1348,10 @@
       "observed_unpacked_bytes": 7826541,
       "observed_archive_transport_bytes": 7833600,
       "source_rights_note": "Apache-2.0 PaddleOCR code; pretrained model and dataset distribution rights NOT cleared",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47098290458",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47099727773",
       "upstream_test_path": "scripts/paddle_ocr_cpu_infer.py",
-      "test_scope": "Original SHA256-locked PaddleOCR PIR JSON CPU inference (paddlepaddle 3.0.0, NCHW float32 BGR generated English text image 'HELLO 123') input [1,3,48,320] -> finite predictor tensor [1,40,97]. No DB/CTC decoding, text accuracy, Android or rights clearance."
+      "test_scope": "Linux Paddle3 CPU exact English model + SHA-pinned dictionary, 12 generated text images with 4 strings and 3 fonts, all matched after case/whitespace-insensitive normalization; full pack 7,833,790 transport bytes; E2 pending strict exact-head CI",
+      "pack_digest_format": "sha256(concatenate source asset path UTF8 + NUL + decimal size UTF8 + NUL + raw per-asset SHA256 bytes in canonical source_assets order)"
     }
   ]
 }
