@@ -22,10 +22,10 @@ PORTRAIT_URL = "https://storage.googleapis.com/mediapipe-assets/portrait.jpg"
 PORTRAIT_SHA = "a6f11efaa834706db23f275b6115058fa87fc7f14362681e6abe14e82749de3e"
 # Discovery SHA lock is entered after observing source-head CI, not guessed.
 EXPECTED_MODEL_SHA = {
-    "TAI-045": None,
-    "TAI-046": None,
+    "TAI-045": "efd38655a815908c6c8954db6052f128e76a735f1de657894c477d0dc0b64481",
+    "TAI-046": "0e667db7a431d14c32568ed79bf21701a64df8b1d162e48ca1f8800affe2c2b3",
 }
-EXPECTED_MODEL_BYTES = {"TAI-045": None, "TAI-046": None}
+EXPECTED_MODEL_BYTES = {"TAI-045": 40093, "TAI-046": 92226}
 
 
 def download(url, cap):
@@ -99,6 +99,10 @@ def main():
             "learned_vs_bicubic_mae":output_delta}
     if not all(np.isfinite(v) for v in scores.values()) or output_delta<0.05:
         raise AssertionError("no distinguishable learned inference result")
+    if scores["learned_psnr_db"] <= scores["bicubic_psnr_db"] + 0.15:
+        raise AssertionError("no PSNR gain above fixed bicubic control")
+    if scores["learned_ssim"] <= scores["bicubic_ssim"] + 0.001:
+        raise AssertionError("no SSIM gain above fixed bicubic control")
     print(json.dumps({"model_id":args.model_id,"algorithm":algorithm,"scale":3,
         "upstream_commit":rev,"model_source_url":model_url,
         "model_sha256":model_sha,"model_bytes":len(model),
