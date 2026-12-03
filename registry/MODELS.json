@@ -1191,8 +1191,8 @@
       "source_artifact_url": "https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/latest/yamnet.tflite",
       "license": "unknown",
       "license_status": "review_required",
-      "evidence_level": "E2",
-      "size_note": "Publisher-hosted official file verified 4126810 bytes, SHA-256 pinned; Linux synthetic graph invoked. NO functional quality, rights clearance or Android evidence.",
+      "evidence_level": "E3",
+      "size_note": "Exact official 4,126,810B YAMNet float32 model (SHA-256 verified); pinned original real Google miaow 16kHz WAV yields Cat maximum 0.96875 vs 0 on generated silence, Linux MediaPipe Tasks CPU E3 narrowly scoped; no Android or distribution clearance.",
       "app_candidates": [
         "Notes-Ecosistema",
         "Android Omni Cleaner"
@@ -1218,10 +1218,17 @@
       ],
       "source_total_bytes": 4126810,
       "source_bytes_verified": true,
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47087336396",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47087336396",
-      "upstream_test_path": "scripts/official_tflite_probe.py",
-      "test_scope": "Linux CPU TFLite 2.14.0 synthetic tensor probe only: 15600 float32 mono PCM samples at 16 kHz -> [1,521] output on zero input; actual audio-event classification not evaluated"
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47108286585",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47108286585",
+      "upstream_test_path": "scripts/yamnet_real_audio_probe.py",
+      "test_scope": "Original publisher YAMNet source plus original Google audioset miaow_16k.wav SHA256 f2a00c3a3e7596f1541c4cbd59d6034a674b76ae9c53c8784882345c044da558, 215,546 B, against equal-duration synthetic silence. Linux MediaPipe Tasks AudioClassifier CPU v0.10.21; Cat max 0.96875 vs 0 silence; 'Meow' among positive classes; source/digest pinned.",
+      "certification_scope": "E3 only: one immutable Google AudioSet cat-meow WAV, 16kHz mono int16, real CPU YAMNet audio classification, category Cat max 0.96875; synthetic equal-duration silence Cat max 0; SHA-256 lock for model and test fixture, Linux MediaPipe Tasks v0.10.21.",
+      "certification_limits": "One cat vocalization versus generated silence, no accuracy statistics, calibration or difficult negative sounds; no verified Italian/other audio performance, microphone pipeline, Android/iOS device, native application integration, weight/fixture redistribution license or commercialization. Do not equate TAI-034 float32 I/O with family TAI-007 INT8.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47108286585",
+        "source_pr_head_sha": "e702881ad127d5110174ee02db8a3b8936ecb33e",
+        "method": "Source-locked YAMNet 4,126,810B plus SHA256-pinned official miaow_16k.wav real Linux CPU MediaPipe AudioClassifier execution and synthetic silence negative, explicit Cat score thresholds; exact-head GitHub Actions PASS."
+      }
     },
     {
       "id": "TAI-035",
@@ -1231,8 +1238,8 @@
       "source_artifact_url": "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite",
       "license": "unknown",
       "license_status": "review_required",
-      "evidence_level": "E2",
-      "size_note": "Publisher-hosted official file verified 229746 bytes, SHA-256 pinned; Linux synthetic graph invoked. NO functional quality, rights clearance or Android evidence.",
+      "evidence_level": "E3",
+      "size_note": "Exact official 229,746B Google BlazeFace short-range FP16 model (SHA-256 verified), real Google portrait contains 1 face versus white blank 0, Linux MediaPipe Tasks CPU E3 narrowly scoped; no Android or distribution clearance.",
       "app_candidates": [
         "FrameLab",
         "Android Omni Cleaner"
@@ -1258,10 +1265,17 @@
       ],
       "source_total_bytes": 229746,
       "source_bytes_verified": true,
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47087336396",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47087336396",
-      "upstream_test_path": "scripts/official_tflite_probe.py",
-      "test_scope": "Linux CPU TFLite 2.14.0 synthetic tensor probe only: [1,128,128,3] float32 input -> [1,896,16] and [1,896,1] outputs; anchor decode, NMS and images not evaluated"
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47108286585",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47108286585",
+      "upstream_test_path": "scripts/blazeface_real_image_probe.py",
+      "test_scope": "Original Google portrait.jpg 176,561B, 1024x820 RGB SHA256 a6f11efaa834706db23f275b6115058fa87fc7f14362681e6abe14e82749de3e, plus 256x256 synthetic blank white negative. Linux MediaPipe Tasks FaceDetector CPU v0.10.21 using original source model. 1 real portrait face vs 0 blank.",
+      "certification_scope": "E3 only: pinned official Google MediaPipe portrait.jpg detects exactly 1 face; generated blank image detects 0 via MediaPipe Tasks CPU FaceDetector v0.10.21. Both model and fixture checked SHA256 at runtime.",
+      "certification_limits": "Single positive portrait and synthetic blank do not prove broad face detection robustness, multi-person recall, demographics, identity recognition, full mobile camera pipeline, Android/iOS performance, pretrained model/photo rights, or commercial release. Generic TAI-005 remains separate family E0.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47108286585",
+        "source_pr_head_sha": "e702881ad127d5110174ee02db8a3b8936ecb33e",
+        "method": "Source-locked Google BlazeFace 229,746B and SHA256-pinned Google portrait.jpg, actual Linux MediaPipe Tasks CPU face detection versus blank white negative; exact-head GitHub Actions PASS."
+      }
     },
     {
       "id": "TAI-036",
