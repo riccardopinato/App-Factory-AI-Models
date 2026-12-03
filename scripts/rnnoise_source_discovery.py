@@ -17,14 +17,16 @@ def run():
     with urllib.request.urlopen(request,timeout=80) as f:
         if f.geturl()!=MODEL_URL:
             raise ValueError("unexpected archive redirect")
-        payload=f.read(9_999_999+1)
+        payload=f.read(50_000_000+1)
+    if len(payload)>50_000_000:
+        raise ValueError("RNNoise transport archive exceeds bounded 50MB discovery cap; not a model pack assertion")
     digest=hashlib.sha256(payload).hexdigest()
     print(json.dumps({"archive_http_bytes":len(payload),"observed_sha256":digest,"expected_sha256":MODEL_ARCHIVE_SHA,"magic_hex":payload[:8].hex()}),flush=True)
     if digest!=MODEL_ARCHIVE_SHA:
         raise ValueError("publisher model_version SHA-256 mismatch: reject untrusted archive")
     with tarfile.open(fileobj=io.BytesIO(payload),mode="r:gz") as archive:
         members=[m for m in archive.getmembers() if m.isfile()]
-        if any(m.size > 9_999_999 or not m.name.startswith("src/") for m in members):
+        if any(m.size > 25_000_000 or m.name.startswith("/") or ".." in m.name.split("/") for m in members):
             raise ValueError("unapproved archive paths or sizes")
         assets=[]
         for m in members:
