@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 36 voci.** E0: 22 · E1: 1 · E2: 10 · E3+: 3.
+**Totale: 36 voci.** E0: 22 · E1: 1 · E2: 9 · E3+: 4.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -20,7 +20,7 @@
 | TAI-012 | [XGBoost/LightGBM task-specific small predictor](https://xgboost.readthedocs.io/) | tabular-anomaly | E0 | candidate | Battery Guard, TrailPath |
 | TAI-013 | [TFLM Micro Speech yes/no (two-stage)](https://github.com/tensorflow/tflite-micro/tree/4952ab5ce4a291ec56a8e427b45756590601d4d0/tensorflow/lite/micro/examples/micro_speech) | audio-keyword | E2 | candidate | Notes-Ecosistema, TinyAI Lab |
 | TAI-014 | [YOLOv8n INT8](https://docs.ultralytics.com/models/yolov8/) | vision-object-detection | E0 | hold | Android Omni Cleaner, FrameLab |
-| TAI-015 | [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) | vision-hand-landmarks | E2 | candidate | FrameLab, gesture utilities |
+| TAI-015 | [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) | vision-hand-landmarks | E3 | candidate | FrameLab, gesture utilities |
 | TAI-016 | [TinyStories 1M quantized](https://huggingface.co/roneneldan) | text-generation-experimental | E0 | candidate | Laboratory |
 | TAI-017 | [TinyStories 3M quantized](https://huggingface.co/roneneldan) | text-generation-experimental | E0 | candidate | Laboratory |
 | TAI-018 | [XGBoost task-specific micro predictor](https://xgboost.readthedocs.io/) | tabular-anomaly | E0 | hold | Battery Guard, TrailPath |

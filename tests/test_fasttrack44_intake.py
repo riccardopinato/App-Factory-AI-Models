@@ -19,7 +19,7 @@ class FastTrack44TriageTests(unittest.TestCase):
             self.assertTrue(all(ref in model_by_id for ref in row["prior_verified_sources"]))
         self.assertEqual(model_by_id["TAI-006"]["related_model_ids"],["TAI-029","TAI-030","TAI-031","TAI-032"])
         self.assertEqual(model_by_id["TAI-015"]["model_asset_kind"],"mediapipe_task_bundle_zip")
-        self.assertEqual(model_by_id["TAI-015"]["evidence_level"],"E2")
+        self.assertEqual(model_by_id["TAI-015"]["evidence_level"],"E3")
     def test_no_fake_certification(self):
         db=json.loads((ROOT/"registry/MODELS.json").read_text())
         for mid in ("TAI-018","TAI-019","TAI-025","TAI-026"):

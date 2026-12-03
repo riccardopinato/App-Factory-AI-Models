@@ -1,0 +1,23 @@
+{
+  "id": "TAI-015",
+  "status": "E3_limited_linux_tasks_real_image",
+  "source_model_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+  "source_model_total_bytes": 7819105,
+  "sample_url": "https://storage.googleapis.com/mediapipe-tasks/hand_landmarker/woman_hands.jpg",
+  "sample_bytes": 67719,
+  "sample_sha256": "70cbeb38e198c9862202e0979c21a99b40ca980d3e7b250176c85b1636a40f12",
+  "positive_image_dimensions": [
+    640,
+    960
+  ],
+  "positive_hands_detected": 2,
+  "positive_landmarks_per_hand": [
+    21,
+    21
+  ],
+  "negative_blank_hands_detected": 0,
+  "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47091100428",
+  "original_pr_head_sha": "eb7f2337258dd14dca4bde1ce019b78e15635424",
+  "android_device_tested": false,
+  "commercial_rights_cleared": false
+}

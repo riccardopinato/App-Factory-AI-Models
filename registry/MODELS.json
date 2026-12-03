@@ -527,8 +527,8 @@
       "source_url": "https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker",
       "license": "unknown",
       "license_status": "pretrained_weights_rights_review_required",
-      "evidence_level": "E2",
-      "size_note": "Official complete FP16 hand_landmarker.task 7,819,105 bytes (SHA256 pinned); contains hand_detector.tflite and hand_landmarks_detector.tflite; real Tasks API CPU smoke blank image PASS; real hand accuracy, Android and redistribution rights unverified.",
+      "evidence_level": "E3",
+      "size_note": "7,819,105B verified complete v1 FP16 task, two internal TFLite models. Real positive Google image: two hands with 21 landmarks each; blank image: zero. E3 narrowly scoped Linux Tasks only; weight rights and mobile not approved.",
       "app_candidates": [
         "FrameLab",
         "gesture utilities"
@@ -558,10 +558,17 @@
       ],
       "source_total_bytes": 7819105,
       "source_bytes_verified": true,
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47089868437",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47089868437",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47091100428",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47091100428",
       "upstream_test_path": "scripts/hand_landmarker_probe.py",
-      "test_scope": "Linux Python MediaPipe Tasks 0.10.21: official 7,819,105 B .task ZIP (hand_detector 2,339,878B plus hand_landmarks_detector 5,478,949B) loaded; 256x256 blank white RGB image produced 0 hand landmarks. No real hand image or accuracy evaluation."
+      "test_scope": "Positive official image Google woman_hands.jpg 67,719B SHA256 70cbeb38e198c9862202e0979c21a99b40ca980d3e7b250176c85b1636a40f12 -> 2 hands, [21,21] landmarks; white 256x256 negative -> 0 hands. Linux Python MediaPipe Tasks 0.10.21. Android and rights pending.",
+      "certification_scope": "Linux MediaPipe Python Tasks 0.10.21 CPU: exact SHA256-pinned 7,819,105 B Hand Landmarker v1 task; 256×256 all-white RGB returns zero hands and official Google woman_hands.jpg 640×960 returns two hands, each with 21 normalized landmarks and handedness entries.",
+      "certification_limits": "Technical E3 only for one official positive hand photograph and one synthetic blank negative; not a real-world accuracy corpus, does not certify left/right handedness accuracy or coordinate error, Android/iOS device use, 16KB page, or commercial pretrained weight / Unsplash image rights. No consumer integration.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47091100428",
+        "source_pr_head_sha": "eb7f2337258dd14dca4bde1ce019b78e15635424",
+        "method": "Actual source-pinned MediaPipe Tasks CPU positive+negative inference with original Google example; exact sample SHA256 observed"
+      }
     },
     {
       "id": "TAI-016",
