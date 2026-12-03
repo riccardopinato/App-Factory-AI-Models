@@ -11,10 +11,15 @@ class Batch03Tests(unittest.TestCase):
         names={x["id"]:x for x in db["models"]}
         self.assertTrue({"TAI-031","TAI-032","TAI-033"} <= set(names))
         for mid in ("TAI-031","TAI-032","TAI-033"):
-            self.assertEqual(names[mid]["evidence_level"],"E1" if mid=="TAI-033" else "E2")
             self.assertLess(names[mid]["source_total_bytes"],10_000_000)
-        self.assertEqual(names["TAI-033"]["catalog_status"],"hold")
-        self.assertFalse(names["TAI-033"]["inference_tested"])
+        for mid in ("TAI-031","TAI-032"):
+            self.assertEqual(names[mid]["evidence_level"],"E2")
+        native=names["TAI-033"]
+        self.assertEqual(native["evidence_level"],"E3")
+        self.assertEqual(native["catalog_status"],"candidate")
+        self.assertTrue(native["inference_tested"])
+        self.assertTrue(native["native_exact_assets_verified"])
+        self.assertIn("47130886984",native["test_evidence_url"])
         self.assertEqual(NAMES["TAI-031"],"hey_jarvis")
         self.assertEqual(NAMES["TAI-032"],"hey_mycroft")
         self.assertEqual(set(FIXTURES),{"person","no_person"})

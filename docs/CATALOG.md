@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 52 voci.** E0: 32 · E1: 1 · E2: 5 · E3+: 14.
+**Totale: 52 voci.** E0: 32 · E1: 0 · E2: 4 · E3+: 16.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@
 | TAI-010 | [YOLO11n INT8](https://docs.ultralytics.com/models/yolo11/) | vision-object-detection | E0 | hold | Android Omni Cleaner, FrameLab |
 | TAI-011 | [TinyStories 1M/3M quantized](https://huggingface.co/roneneldan/TinyStories-1M) | text-generation-experimental | E0 | candidate | Laboratory |
 | TAI-012 | [XGBoost/LightGBM task-specific small predictor](https://xgboost.readthedocs.io/) | tabular-anomaly | E0 | candidate | Battery Guard, TrailPath |
-| TAI-013 | [TFLM Micro Speech yes/no (two-stage)](https://github.com/tensorflow/tflite-micro/tree/4952ab5ce4a291ec56a8e427b45756590601d4d0/tensorflow/lite/micro/examples/micro_speech) | audio-keyword | E2 | candidate | Notes-Ecosistema, TinyAI Lab |
+| TAI-013 | [TFLM Micro Speech yes/no (two-stage)](https://github.com/tensorflow/tflite-micro/tree/4952ab5ce4a291ec56a8e427b45756590601d4d0/tensorflow/lite/micro/examples/micro_speech) | audio-keyword | E3 | candidate | Notes-Ecosistema, TinyAI Lab |
 | TAI-014 | [YOLOv8n INT8](https://docs.ultralytics.com/models/yolov8/) | vision-object-detection | E0 | hold | Android Omni Cleaner, FrameLab |
 | TAI-015 | [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) | vision-hand-landmarks | E3 | candidate | FrameLab, gesture utilities |
 | TAI-016 | [TinyStories 1M quantized](https://huggingface.co/roneneldan) | text-generation-experimental | E0 | hold | Laboratory |
@@ -38,7 +38,7 @@
 | TAI-030 | [microWakeWord V2 — VAD](https://github.com/esphome/micro-wake-word-models) | audio-vad | E2 | candidate | Notes-Ecosistema, Anna's Diary |
 | TAI-031 | [microWakeWord V2 — Hey Jarvis](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E2 | candidate | Notes-Ecosistema, Voice utility |
 | TAI-032 | [microWakeWord V2 — Hey Mycroft](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E2 | candidate | Notes-Ecosistema, Voice utility |
-| TAI-033 | [TFLM Person Detection 96×96 INT8](https://github.com/tensorflow/tflite-micro) | vision-person-classification | E1 | hold | Android Omni Cleaner, FrameLab, Art Drift |
+| TAI-033 | [TFLM Person Detection 96×96 INT8](https://github.com/tensorflow/tflite-micro) | vision-person-classification | E3 | candidate | Android Omni Cleaner, FrameLab, Art Drift |
 | TAI-034 | [MediaPipe YAMNet 521 sound classes (float32 I/O)](https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/latest/yamnet.tflite) | audio-classification | E3 | candidate | Notes-Ecosistema, Android Omni Cleaner |
 | TAI-035 | [MediaPipe BlazeFace short-range float16 face detector](https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite) | vision-face | E3 | candidate | FrameLab, Android Omni Cleaner |
 | TAI-036 | [MediaPipe MobileNetV3-Small float32 image embedder](https://storage.googleapis.com/mediapipe-models/image_embedder/mobilenet_v3_small/float32/1/mobilenet_v3_small.tflite) | vision-embedding | E3 | candidate | Art Drift, FrameLab |
