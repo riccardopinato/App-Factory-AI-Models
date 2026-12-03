@@ -1099,7 +1099,7 @@
       "pack_digest_format": "sha256(each pack.json asset path UTF8 + NUL + decimal size UTF8 + NUL + raw per-asset SHA256, in source_assets order)",
       "source_bytes_verified": true,
       "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47084654442",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47084654442",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47135878528",
       "upstream_test_path": "scripts/microwakeword_probe.py",
       "test_scope": "Real stateful original TFLite INT8 microWakeWord v2 on Linux CPU; 16 kHz PCM processed by upstream C microfrontend pymicro-features 2.0.2 (40 channels, 30 ms window, 10 ms step), original model retained with internal state and 3-frame inference, 5-probability sliding mean; 3/3 labelled synthetic-TTS Okay Nabu positives trigger at original cutoff, 3/3 recorded yes/no/silence negatives correctly non-trigger.",
       "frontend_audit_wave48": {
@@ -1137,16 +1137,16 @@
       "certification_scope": "Source-locked original microWakeWord V2 Okay Nabu weights + exact manifest, original C-based microfrontend and stateful TFLite inference on Linux x86_64; 3/3 source-pinned labelled synthetic English TTS positive samples detected and 3/3 upstream real spoken/silent negative WAVs rejected with manifest sliding mean and cutoff.",
       "certification_limits": "Only 3 synthetic TTS positive clips and 3 short upstream natural recorded/silence negatives, not independent human-speaker recordings, robust false accept/hour or false rejection-rate measurement, diverse accents, real Android ARM64, runtime/energy measurements or commercial rights review for output assets. Source train/ dataset clips are labelled but not an independently annotated test set. Original source model and weights <10MB; full mobile runtime size not measured.",
       "certification_evidence": {
-        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47134961821",
-        "source_pr_head_sha": "82645bd11a0f7400c0f05f5537a291a486c958b6",
-        "method": "Source-pinned original ESPHome TFLite v2 + pymicro-features 2.0.2 C audio frontend, 16kHz mono WAV, persisted interpreter state, moving-average source cutoff; 3 source pinned SHA256 TTS samples and 3 original pinned TFLM WAV controls, with fail-closed positive/negative assertions."
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47135878528",
+        "source_pr_head_sha": "624b207b5f7ab59af9ef1d07cb973a9e030ae3cd",
+        "method": "Source-pinned original ESPHome TFLite v2 + pymicro-features 2.0.2 C audio frontend, 16kHz mono WAV, persisted interpreter state, moving-average source cutoff; 3 source pinned SHA256 TTS samples and 3 original pinned TFLM WAV controls, with fail-closed positive/negative assertions. Original upstream quantization float/scale + zero_point to int8 truncation matched, not rounded proxy."
       },
       "positive_test_count": 3,
       "positive_pass_count": 3,
       "negative_test_count": 3,
       "negative_pass_count": 3,
       "frontend_exact_test": {
-        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47134961821",
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47135878528",
         "model_version": "40ff33f57f8fc6ad71a75ef085abbf742495b225",
         "frontend": "pymicro-features==2.0.2",
         "state_retained": true,
@@ -1159,7 +1159,8 @@
         "positive_total": 3,
         "negative_pass": 3,
         "negative_total": 3,
-        "android_tested": false
+        "android_tested": false,
+        "model_input_quantization": "original publisher truncating cast (not rounding/clipping)"
       }
     },
     {
@@ -1241,19 +1242,21 @@
         "android_tested": false
       },
       "frontend_exact_test": {
-        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47134961821",
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47135878528",
         "frontend": "pymicro-features==2.0.2 original C microfrontend, 16kHz mono",
         "state_retained": true,
         "positive_speech_pass": 1,
         "positive_speech_total": 2,
         "negative_silence_pass": 0,
         "negative_silence_total": 1,
-        "negative_silence_max_window_mean": 0.646875,
+        "negative_silence_max_window_mean": 0.633594,
         "cutoff": 0.5,
         "decision": "E2_HOLD: official silence false activation and real no speech sample false rejection",
-        "android_tested": false
+        "android_tested": false,
+        "spoken_no_max_window_mean": 0.013281,
+        "model_input_quantization": "original publisher truncating cast"
       },
-      "decision_reason": "Real original C microfrontend and stateful official model demonstrated VAD positive yes 0.996094, missed spoken no (0.014063 mean), and false activation on original silence (0.646875 mean > 0.5 published cutoff). No E3 until actual negative and positive recognition improve, no checkpoint substitution without new provenance."
+      "decision_reason": "Real original C microfrontend and stateful official model demonstrated VAD positive yes 0.996094, missed spoken no (0.013281 mean), and false activation on original silence (0.633594 mean > 0.5 published cutoff). No E3 until actual negative and positive recognition improve, no checkpoint substitution without new provenance."
     },
     {
       "id": "TAI-031",
@@ -1298,7 +1301,7 @@
       "pack_digest_format": "sha256(each pack.json asset path UTF8 + NUL + decimal size UTF8 + NUL + raw per-asset SHA256, in source_assets order)",
       "source_bytes_verified": true,
       "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47085893856",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47085893856",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47135878528",
       "upstream_test_path": "scripts/microwakeword_probe.py",
       "test_scope": "Real stateful original TFLite INT8 microWakeWord v2 on Linux CPU; 16 kHz PCM processed by upstream C microfrontend pymicro-features 2.0.2 (40 channels, 30 ms window, 10 ms step), original model retained with internal state and 3-frame inference, 5-probability sliding mean; 2/3 labelled synthetic-TTS Hey Jarvis positives trigger at original cutoff, 3/3 recorded yes/no/silence negatives correctly non-trigger.",
       "frontend_audit_wave48": {
@@ -1336,16 +1339,16 @@
       "certification_scope": "Source-locked original microWakeWord V2 Hey Jarvis weights + exact manifest, original C-based microfrontend and stateful TFLite inference on Linux x86_64; 2/3 source-pinned labelled synthetic English TTS positive samples detected and 3/3 upstream real spoken/silent negative WAVs rejected with manifest sliding mean and cutoff.",
       "certification_limits": "Only 3 synthetic TTS positive clips and 3 short upstream natural recorded/silence negatives, not independent human-speaker recordings, robust false accept/hour or false rejection-rate measurement, diverse accents, real Android ARM64, runtime/energy measurements or commercial rights review for output assets. Source train/ dataset clips are labelled but not an independently annotated test set. Original source model and weights <10MB; full mobile runtime size not measured.",
       "certification_evidence": {
-        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47134961821",
-        "source_pr_head_sha": "82645bd11a0f7400c0f05f5537a291a486c958b6",
-        "method": "Source-pinned original ESPHome TFLite v2 + pymicro-features 2.0.2 C audio frontend, 16kHz mono WAV, persisted interpreter state, moving-average source cutoff; 3 source pinned SHA256 TTS samples and 3 original pinned TFLM WAV controls, with fail-closed positive/negative assertions."
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47135878528",
+        "source_pr_head_sha": "624b207b5f7ab59af9ef1d07cb973a9e030ae3cd",
+        "method": "Source-pinned original ESPHome TFLite v2 + pymicro-features 2.0.2 C audio frontend, 16kHz mono WAV, persisted interpreter state, moving-average source cutoff; 3 source pinned SHA256 TTS samples and 3 original pinned TFLM WAV controls, with fail-closed positive/negative assertions. Original upstream quantization float/scale + zero_point to int8 truncation matched, not rounded proxy."
       },
       "positive_test_count": 3,
       "positive_pass_count": 2,
       "negative_test_count": 3,
       "negative_pass_count": 3,
       "frontend_exact_test": {
-        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47134961821",
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47135878528",
         "model_version": "40ff33f57f8fc6ad71a75ef085abbf742495b225",
         "frontend": "pymicro-features==2.0.2",
         "state_retained": true,
@@ -1358,7 +1361,8 @@
         "positive_total": 3,
         "negative_pass": 3,
         "negative_total": 3,
-        "android_tested": false
+        "android_tested": false,
+        "model_input_quantization": "original publisher truncating cast (not rounding/clipping)"
       }
     },
     {
@@ -1404,7 +1408,7 @@
       "pack_digest_format": "sha256(each pack.json asset path UTF8 + NUL + decimal size UTF8 + NUL + raw per-asset SHA256, in source_assets order)",
       "source_bytes_verified": true,
       "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47085893856",
-      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47085893856",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47135878528",
       "upstream_test_path": "scripts/microwakeword_probe.py",
       "test_scope": "Real stateful original TFLite INT8 microWakeWord v2 on Linux CPU; 16 kHz PCM processed by upstream C microfrontend pymicro-features 2.0.2 (40 channels, 30 ms window, 10 ms step), original model retained with internal state and 3-frame inference, 5-probability sliding mean; 3/3 labelled synthetic-TTS Hey Mycroft positives trigger at original cutoff, 3/3 recorded yes/no/silence negatives correctly non-trigger.",
       "frontend_audit_wave48": {
@@ -1442,16 +1446,16 @@
       "certification_scope": "Source-locked original microWakeWord V2 Hey Mycroft weights + exact manifest, original C-based microfrontend and stateful TFLite inference on Linux x86_64; 3/3 source-pinned labelled synthetic English TTS positive samples detected and 3/3 upstream real spoken/silent negative WAVs rejected with manifest sliding mean and cutoff.",
       "certification_limits": "Only 3 synthetic TTS positive clips and 3 short upstream natural recorded/silence negatives, not independent human-speaker recordings, robust false accept/hour or false rejection-rate measurement, diverse accents, real Android ARM64, runtime/energy measurements or commercial rights review for output assets. Source train/ dataset clips are labelled but not an independently annotated test set. Original source model and weights <10MB; full mobile runtime size not measured.",
       "certification_evidence": {
-        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47134961821",
-        "source_pr_head_sha": "82645bd11a0f7400c0f05f5537a291a486c958b6",
-        "method": "Source-pinned original ESPHome TFLite v2 + pymicro-features 2.0.2 C audio frontend, 16kHz mono WAV, persisted interpreter state, moving-average source cutoff; 3 source pinned SHA256 TTS samples and 3 original pinned TFLM WAV controls, with fail-closed positive/negative assertions."
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47135878528",
+        "source_pr_head_sha": "624b207b5f7ab59af9ef1d07cb973a9e030ae3cd",
+        "method": "Source-pinned original ESPHome TFLite v2 + pymicro-features 2.0.2 C audio frontend, 16kHz mono WAV, persisted interpreter state, moving-average source cutoff; 3 source pinned SHA256 TTS samples and 3 original pinned TFLM WAV controls, with fail-closed positive/negative assertions. Original upstream quantization float/scale + zero_point to int8 truncation matched, not rounded proxy."
       },
       "positive_test_count": 3,
       "positive_pass_count": 3,
       "negative_test_count": 3,
       "negative_pass_count": 3,
       "frontend_exact_test": {
-        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47134961821",
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47135878528",
         "model_version": "40ff33f57f8fc6ad71a75ef085abbf742495b225",
         "frontend": "pymicro-features==2.0.2",
         "state_retained": true,
@@ -1464,7 +1468,8 @@
         "positive_total": 3,
         "negative_pass": 3,
         "negative_total": 3,
-        "android_tested": false
+        "android_tested": false,
+        "model_input_quantization": "original publisher truncating cast (not rounding/clipping)"
       }
     },
     {
