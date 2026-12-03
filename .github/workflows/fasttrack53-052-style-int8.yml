@@ -1,0 +1,28 @@
+name: TinyAI FastTrack 5.3 052-style-int8 independent source and inference gate
+on:
+  pull_request:
+    paths:
+      - 'scripts/fasttrack53_052_style_int8.py'
+      - '.github/workflows/fasttrack53-052-style-int8.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-model-functional-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy<2' tflite-runtime==2.14.0
+      - name: Run publisher original source gates with fail-closed checks
+        run: python3 -m scripts.fasttrack53_052_style_int8
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack53-052-style-int8-evidence
+          path: build/fasttrack53-052.json
+          if-no-files-found: warn
+          retention-days: 30
