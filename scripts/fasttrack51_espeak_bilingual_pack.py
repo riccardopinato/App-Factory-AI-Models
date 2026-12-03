@@ -51,6 +51,12 @@ def run(root):
  if not {"en_dict","it_dict"}<=set(all_selected):raise ValueError("Italian/English compiled dictionary missing")
  if not (data/"voices").is_dir():raise ValueError("original voice definitions missing")
  shutil.copytree(data/"voices",dest/"voices")
+ # Modern eSpeak NG stores language descriptors separately under lang/<family>.
+ # The 'voices' tree alone holds voice variants, NOT all language identifiers.
+ if (data/"lang").is_dir():
+  shutil.copytree(data/"lang",dest/"lang")
+ else:
+  raise ValueError("original language definition directory missing; cannot claim bilingual pack")
  cases=[]
  for language,phrases in FIXTURES.items():
   for index,phrase in enumerate(phrases):
