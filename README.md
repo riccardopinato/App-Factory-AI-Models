@@ -4,7 +4,7 @@ Catalogo permanente per modelli ultraleggeri: **meno di 10.000.000 byte** per pe
 
 ## Catalogo al 3 dicembre 2026
 
-**37 voci preservate**: 21 E0, 1 E1 HOLD (TFLM Person Detection su runtime Linux standard), **5 E2** (sorgente/pacchetti e test circoscritti), **10 E3** certificati soltanto nelle rispettive prove Linux CPU. **E4/E5: zero**.
+**52 voci correnti**: 30 E0, 0 E1, 1 E2 HOLD, **21 E3** limitati a verifiche Linux CPU. **E4/E5: zero**. Il precedente conteggio a 37 voci appartiene alla fase storica Fast Track 4.8, non allo stato attuale.
 
 - [Catalogo navigabile](docs/CATALOG.md) e [registro canonico con SHA-256](registry/MODELS.json).
 - [Fast Track IA 4.3 — verifica incrementale e nuovi modelli Google](docs/FASTTRACK43_INCREMENTAL.md).
@@ -50,3 +50,5 @@ Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 
 ## Fast Track IA 5.0 — Functional Parallel Certification
 
 52 modelli mantenuti nel registro unico, assegnati automaticamente a sei famiglie (vision, audio, text, OCR, generative, sensor). [Mappa delle corsie, criteri e stato](docs/FASTTRACK50_FUNCTIONAL_PARALLEL_CERTIFICATION.md) · [Matrice machine-readable dei 52 candidati](reports/FASTTRACK50_FUNCTIONAL_LANES.json). Job CI indipendenti, audit centralizzato e nessuna promozione senza evidenze.
+
+**TAI-041 eSpeak NG (E3 limitato Linux):** mini pack italiano/inglese di 1.137.357 byte di dati, C engine originale compilato, quattro WAV bit-identici all'installazione completa. Sintesi non neurale, qualità percettiva/Android/licenze non certificati. [Prova Batch 04](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47216825556).
