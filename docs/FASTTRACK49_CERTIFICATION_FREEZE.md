@@ -69,6 +69,10 @@ La valutazione di FSRCNN/ESPCN su **due fotografie originali e tre ritagli ciasc
 
 Ulteriori tre modelli E3 — Hand Landmarker, BlazeFace e Selfie Segmenter — sono stati collaudati su due foto originali più un controllo negativo ciascuno, in tre corsie CI indipendenti. [Risultati visuali batch 02](FASTTRACK49_PARALLEL_VISION_BATCH02_RESULTS.md), con limiti espliciti. Nessun E4/E5 dichiarato.
 
+## Batch 03 — robustezza testo in due corsie parallele
+
+[Fast Track 4.9 — Text robustness batch 03](FASTTRACK49_TEXT_BATCH03_RESULTS.md): fastText 21/24 frasi brevi corrette, con 3 saluti monoverbali non riconosciuti; Model2Vec 3/3 confronti semantici inglesi e 2/3 italiani. Tutti gli errori documentati; nessun innalzamento E4/E5.
+
 ## Condizioni per chiudere Fast Track 4.9
 
 Non fissare obiettivi numerici fittizi di promozione. Ogni candidato deve ricevere o prove verificabili e grado coerente, oppure HOLD con motivazione. Le 14 prove E3 non possono essere trasformate in E4 tramite CI Linux. Lo stato finale va distinto tra **certificazione funzionale circoscritta**, **benchmark indipendente**, **dispositivo reale**, **diritti commerciali** e **integrazione consumer**.
