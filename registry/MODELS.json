@@ -39,7 +39,10 @@
       "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47077460997",
       "upstream_test_path": "scripts/fasttext_lid_smoke.py",
       "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47077460997",
-      "test_scope": "GitHub Actions Ubuntu Python 3.11 fasttext-wheel 0.9.2 numpy<2, IT EN ES FR fixture only"
+      "test_scope": "GitHub Actions Ubuntu Python 3.11 fasttext-wheel 0.9.2 numpy<2, IT EN ES FR fixture only",
+      "catalog_status": "candidate",
+      "origin": "user-proposed initial TinyAI selection",
+      "created_at": "2026-12-03"
     },
     {
       "id": "TAI-002",
@@ -58,7 +61,10 @@
       "pack_sha256": null,
       "inference_tested": false,
       "device_tested": false,
-      "consumer_integrated": false
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "origin": "user-proposed initial TinyAI selection",
+      "created_at": "2026-12-03"
     },
     {
       "id": "TAI-003",
@@ -77,7 +83,10 @@
       "pack_sha256": null,
       "inference_tested": false,
       "device_tested": false,
-      "consumer_integrated": false
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "origin": "user-proposed initial TinyAI selection",
+      "created_at": "2026-12-03"
     },
     {
       "id": "TAI-004",
@@ -95,7 +104,10 @@
       "pack_sha256": null,
       "inference_tested": false,
       "device_tested": false,
-      "consumer_integrated": false
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "origin": "user-proposed initial TinyAI selection",
+      "created_at": "2026-12-03"
     },
     {
       "id": "TAI-005",
@@ -114,7 +126,10 @@
       "pack_sha256": null,
       "inference_tested": false,
       "device_tested": false,
-      "consumer_integrated": false
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "origin": "user-proposed initial TinyAI selection",
+      "created_at": "2026-12-03"
     },
     {
       "id": "TAI-006",
@@ -132,7 +147,10 @@
       "pack_sha256": null,
       "inference_tested": false,
       "device_tested": false,
-      "consumer_integrated": false
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "origin": "user-proposed initial TinyAI selection",
+      "created_at": "2026-12-03"
     },
     {
       "id": "TAI-007",
@@ -150,7 +168,10 @@
       "pack_sha256": null,
       "inference_tested": false,
       "device_tested": false,
-      "consumer_integrated": false
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "origin": "user-proposed initial TinyAI selection",
+      "created_at": "2026-12-03"
     },
     {
       "id": "TAI-008",
@@ -169,7 +190,10 @@
       "pack_sha256": null,
       "inference_tested": false,
       "device_tested": false,
-      "consumer_integrated": false
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "origin": "user-proposed initial TinyAI selection",
+      "created_at": "2026-12-03"
     },
     {
       "id": "TAI-009",
@@ -188,7 +212,10 @@
       "pack_sha256": null,
       "inference_tested": false,
       "device_tested": false,
-      "consumer_integrated": false
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "origin": "user-proposed initial TinyAI selection",
+      "created_at": "2026-12-03"
     },
     {
       "id": "TAI-010",
@@ -207,7 +234,10 @@
       "pack_sha256": null,
       "inference_tested": false,
       "device_tested": false,
-      "consumer_integrated": false
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "origin": "user-proposed initial TinyAI selection",
+      "created_at": "2026-12-03"
     },
     {
       "id": "TAI-011",
@@ -225,7 +255,10 @@
       "pack_sha256": null,
       "inference_tested": false,
       "device_tested": false,
-      "consumer_integrated": false
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "origin": "user-proposed initial TinyAI selection",
+      "created_at": "2026-12-03"
     },
     {
       "id": "TAI-012",
@@ -244,7 +277,10 @@
       "pack_sha256": null,
       "inference_tested": false,
       "device_tested": false,
-      "consumer_integrated": false
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "origin": "user-proposed initial TinyAI selection",
+      "created_at": "2026-12-03"
     },
     {
       "id": "TAI-013",
@@ -284,7 +320,348 @@
       "source_rights_note": "Apache-2.0 repository; Speech Commands training data CC BY; check attribution and model distribution obligations before bundling.",
       "source_bytes_verified": true,
       "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47076556342",
-      "upstream_test_path": "tensorflow/lite/micro/examples/micro_speech/micro_speech_test.cc"
+      "upstream_test_path": "tensorflow/lite/micro/examples/micro_speech/micro_speech_test.cc",
+      "catalog_status": "candidate",
+      "origin": "user-proposed initial TinyAI selection",
+      "created_at": "2026-12-03"
+    },
+    {
+      "id": "TAI-014",
+      "name": "YOLOv8n INT8",
+      "category": "vision-object-detection",
+      "source_url": "https://docs.ultralytics.com/models/yolov8/",
+      "license": "AGPL-3.0-or-enterprise",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "License gate; exact INT8 output to select",
+      "app_candidates": [
+        "Android Omni Cleaner",
+        "FrameLab"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "user-proposed initial TinyAI selection",
+      "kind": "family_or_variant_candidate"
+    },
+    {
+      "id": "TAI-015",
+      "name": "MediaPipe Hand Landmarker",
+      "category": "vision-hand-landmarks",
+      "source_url": "https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker",
+      "license": "unknown",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "Several models/asset variants; total size must be measured",
+      "app_candidates": [
+        "FrameLab",
+        "gesture utilities"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "user-proposed initial TinyAI selection",
+      "kind": "family_or_variant_candidate"
+    },
+    {
+      "id": "TAI-016",
+      "name": "TinyStories 1M quantized",
+      "category": "text-generation-experimental",
+      "source_url": "https://huggingface.co/roneneldan",
+      "license": "unknown",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "Requires a named actual GGUF quantization checkpoint; experiments only",
+      "app_candidates": [
+        "Laboratory"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "user-proposed initial TinyAI selection",
+      "kind": "family_or_variant_candidate"
+    },
+    {
+      "id": "TAI-017",
+      "name": "TinyStories 3M quantized",
+      "category": "text-generation-experimental",
+      "source_url": "https://huggingface.co/roneneldan",
+      "license": "unknown",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "Requires a named actual GGUF quantization checkpoint; experiments only",
+      "app_candidates": [
+        "Laboratory"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "user-proposed initial TinyAI selection",
+      "kind": "family_or_variant_candidate"
+    },
+    {
+      "id": "TAI-018",
+      "name": "XGBoost task-specific micro predictor",
+      "category": "tabular-anomaly",
+      "source_url": "https://xgboost.readthedocs.io/",
+      "license": "training-required",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "Framework is not a pretrained model",
+      "app_candidates": [
+        "Battery Guard",
+        "TrailPath"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "user-proposed initial TinyAI selection",
+      "kind": "family_or_variant_candidate"
+    },
+    {
+      "id": "TAI-019",
+      "name": "LightGBM task-specific micro predictor",
+      "category": "tabular-anomaly",
+      "source_url": "https://lightgbm.readthedocs.io/",
+      "license": "training-required",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "Framework is not a pretrained model",
+      "app_candidates": [
+        "Battery Guard",
+        "CashMate AI"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "user-proposed initial TinyAI selection",
+      "kind": "family_or_variant_candidate"
+    },
+    {
+      "id": "TAI-020",
+      "name": "TinyML autoencoder quantized INT8",
+      "category": "sensor-anomaly",
+      "source_url": "https://ai.google.dev/edge/litert/microcontrollers/overview",
+      "license": "training-required",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "Must be trained to defined sensor input and failure labels",
+      "app_candidates": [
+        "Battery Guard",
+        "TrailPath"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "user-proposed initial TinyAI selection",
+      "kind": "family_or_variant_candidate"
+    },
+    {
+      "id": "TAI-021",
+      "name": "Custom keyword spotter INT8",
+      "category": "audio-keyword",
+      "source_url": "https://ai.google.dev/edge/litert/microcontrollers/overview",
+      "license": "training-required",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "Specify actual words, languages, feature extraction and source model",
+      "app_candidates": [
+        "Notes-Ecosistema"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "user-proposed initial TinyAI selection",
+      "kind": "family_or_variant_candidate"
+    },
+    {
+      "id": "TAI-022",
+      "name": "TinyML fall detector",
+      "category": "sensor-motion",
+      "source_url": "https://ai.google.dev/edge/litert/microcontrollers/overview",
+      "license": "training-required",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "Fall detection is safety relevant; no certification without measured false negatives",
+      "app_candidates": [
+        "TrailPath"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "user-proposed initial TinyAI selection",
+      "kind": "family_or_variant_candidate"
+    },
+    {
+      "id": "TAI-023",
+      "name": "TinyML motion/gesture classifier",
+      "category": "sensor-motion",
+      "source_url": "https://ai.google.dev/edge/litert/microcontrollers/overview",
+      "license": "training-required",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "Train/validate for specific device sampling frequency",
+      "app_candidates": [
+        "TrailPath",
+        "gesture utilities"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "user-proposed initial TinyAI selection",
+      "kind": "family_or_variant_candidate"
+    },
+    {
+      "id": "TAI-024",
+      "name": "Ultra-pruned NMT / neural dictionary",
+      "category": "text-translation",
+      "source_url": "https://github.com/google/sentencepiece",
+      "license": "unverified",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "No confirmed ready-to-use <10 MB neural translator; research-only",
+      "app_candidates": [
+        "World Days",
+        "Cooking Anime"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "user-proposed initial TinyAI selection",
+      "kind": "family_or_variant_candidate"
+    },
+    {
+      "id": "TAI-025",
+      "name": "fastText compressed sentiment classifier",
+      "category": "text-classification",
+      "source_url": "https://fasttext.cc/docs/en/supervised-tutorial.html",
+      "license": "training-required",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "Separate supervised model requiring task data; not LID-176",
+      "app_candidates": [
+        "Notes-Ecosistema"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "user-proposed initial TinyAI selection",
+      "kind": "family_or_variant_candidate"
+    },
+    {
+      "id": "TAI-026",
+      "name": "fastText compressed spam classifier",
+      "category": "text-classification",
+      "source_url": "https://fasttext.cc/docs/en/supervised-tutorial.html",
+      "license": "training-required",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "Separate supervised model requiring task data; not LID-176",
+      "app_candidates": [
+        "Notes-Ecosistema"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "user-proposed initial TinyAI selection",
+      "kind": "family_or_variant_candidate"
+    },
+    {
+      "id": "TAI-027",
+      "name": "PP-OCRv4 mobile text detector",
+      "category": "ocr-detection",
+      "source_url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "license": "unknown",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "Detection-only; select real checkpoint/format and runtime",
+      "app_candidates": [
+        "PDF Pocket Tools"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "user-proposed initial TinyAI selection",
+      "kind": "family_or_variant_candidate"
+    },
+    {
+      "id": "TAI-028",
+      "name": "PP-OCRv4 mobile text recognizer",
+      "category": "ocr-recognition",
+      "source_url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "license": "unknown",
+      "license_status": "review_required",
+      "evidence_level": "E0",
+      "size_note": "Recognition-only; dictionary and tokenizer mandatory in total size",
+      "app_candidates": [
+        "PDF Pocket Tools",
+        "Notes-Ecosistema"
+      ],
+      "pack_verified_bytes": null,
+      "pack_sha256": null,
+      "inference_tested": false,
+      "device_tested": false,
+      "consumer_integrated": false,
+      "catalog_status": "candidate",
+      "created_at": "2026-12-03",
+      "origin": "user-proposed initial TinyAI selection",
+      "kind": "family_or_variant_candidate"
     }
   ]
 }

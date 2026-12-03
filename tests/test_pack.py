@@ -35,7 +35,7 @@ class TinyAITest(unittest.TestCase):
     def test_catalog_accepts_candidate_not_certification(self):
         catalog = json.loads((ROOT / "registry" / "MODELS.json").read_text())
         self.assertEqual(validate(catalog), [])
-        self.assertEqual(len(catalog["models"]), 13)
+        self.assertGreaterEqual(len(catalog["models"]), 28)
         self.assertFalse(any(m["evidence_level"] in ("E3", "E4", "E5") for m in catalog["models"]))
 
     def test_synthetic_fixture_verify_and_activate(self):

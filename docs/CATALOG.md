@@ -1,0 +1,40 @@
+# Catalogo personale TinyAI
+
+> Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
+
+**Totale: 28 voci.** E0: 26 · E1: 0 · E2: 2 · E3+: 0.
+
+| ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
+|---|---|---|---|---|---|
+| TAI-001 | [fastText LID-176 compressed](https://fasttext.cc/docs/en/language-identification.html) | text-language | E2 | candidate | Notes-Ecosistema, World Days, Cooking Anime |
+| TAI-002 | [Silero VAD ONNX](https://github.com/snakers4/silero-vad) | audio-vad | E0 | candidate | Notes-Ecosistema, Anna's Diary |
+| TAI-003 | [MobileNetV3 Small INT8](https://ai.google.dev/edge/litert) | vision-classification | E0 | candidate | Android Omni Cleaner, FrameLab |
+| TAI-004 | [Model2Vec potion-base-2M](https://huggingface.co/minishlab/potion-base-2M) | text-embedding | E0 | candidate | Notes-Ecosistema |
+| TAI-005 | [MediaPipe Face Detection](https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector) | vision-face | E0 | candidate | Android Omni Cleaner, FrameLab |
+| TAI-006 | [microWakeWord](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E0 | candidate | Notes-Ecosistema |
+| TAI-007 | [YAMNet INT8](https://www.tensorflow.org/hub/tutorials/yamnet) | audio-classification | E0 | candidate | Notes-Ecosistema |
+| TAI-008 | [MobileNetV2 INT8](https://ai.google.dev/edge/litert) | vision-classification | E0 | candidate | Art Drift, FrameLab |
+| TAI-009 | [PP-OCRv4 mobile detection + recognition](https://github.com/PaddlePaddle/PaddleOCR) | ocr | E0 | candidate | Notes-Ecosistema, PDF Pocket Tools |
+| TAI-010 | [YOLO11n INT8](https://docs.ultralytics.com/models/yolo11/) | vision-object-detection | E0 | candidate | Android Omni Cleaner, FrameLab |
+| TAI-011 | [TinyStories 1M/3M quantized](https://huggingface.co/roneneldan/TinyStories-1M) | text-generation-experimental | E0 | candidate | Laboratory |
+| TAI-012 | [XGBoost/LightGBM task-specific small predictor](https://xgboost.readthedocs.io/) | tabular-anomaly | E0 | candidate | Battery Guard, TrailPath |
+| TAI-013 | [TFLM Micro Speech yes/no (two-stage)](https://github.com/tensorflow/tflite-micro/tree/4952ab5ce4a291ec56a8e427b45756590601d4d0/tensorflow/lite/micro/examples/micro_speech) | audio-keyword | E2 | candidate | Notes-Ecosistema, TinyAI Lab |
+| TAI-014 | [YOLOv8n INT8](https://docs.ultralytics.com/models/yolov8/) | vision-object-detection | E0 | candidate | Android Omni Cleaner, FrameLab |
+| TAI-015 | [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) | vision-hand-landmarks | E0 | candidate | FrameLab, gesture utilities |
+| TAI-016 | [TinyStories 1M quantized](https://huggingface.co/roneneldan) | text-generation-experimental | E0 | candidate | Laboratory |
+| TAI-017 | [TinyStories 3M quantized](https://huggingface.co/roneneldan) | text-generation-experimental | E0 | candidate | Laboratory |
+| TAI-018 | [XGBoost task-specific micro predictor](https://xgboost.readthedocs.io/) | tabular-anomaly | E0 | candidate | Battery Guard, TrailPath |
+| TAI-019 | [LightGBM task-specific micro predictor](https://lightgbm.readthedocs.io/) | tabular-anomaly | E0 | candidate | Battery Guard, CashMate AI |
+| TAI-020 | [TinyML autoencoder quantized INT8](https://ai.google.dev/edge/litert/microcontrollers/overview) | sensor-anomaly | E0 | candidate | Battery Guard, TrailPath |
+| TAI-021 | [Custom keyword spotter INT8](https://ai.google.dev/edge/litert/microcontrollers/overview) | audio-keyword | E0 | candidate | Notes-Ecosistema |
+| TAI-022 | [TinyML fall detector](https://ai.google.dev/edge/litert/microcontrollers/overview) | sensor-motion | E0 | candidate | TrailPath |
+| TAI-023 | [TinyML motion/gesture classifier](https://ai.google.dev/edge/litert/microcontrollers/overview) | sensor-motion | E0 | candidate | TrailPath, gesture utilities |
+| TAI-024 | [Ultra-pruned NMT / neural dictionary](https://github.com/google/sentencepiece) | text-translation | E0 | candidate | World Days, Cooking Anime |
+| TAI-025 | [fastText compressed sentiment classifier](https://fasttext.cc/docs/en/supervised-tutorial.html) | text-classification | E0 | candidate | Notes-Ecosistema |
+| TAI-026 | [fastText compressed spam classifier](https://fasttext.cc/docs/en/supervised-tutorial.html) | text-classification | E0 | candidate | Notes-Ecosistema |
+| TAI-027 | [PP-OCRv4 mobile text detector](https://github.com/PaddlePaddle/PaddleOCR) | ocr-detection | E0 | candidate | PDF Pocket Tools |
+| TAI-028 | [PP-OCRv4 mobile text recognizer](https://github.com/PaddlePaddle/PaddleOCR) | ocr-recognition | E0 | candidate | PDF Pocket Tools, Notes-Ecosistema |
+
+Le dimensioni e le licenze effettive sono registrate nel file [MODELS.json](../registry/MODELS.json). Le famiglie senza artefatto verificato non sono conteggiate come modelli pronti.
+
+Per aggiungere nuovi modelli: [proposta su GitHub](../.github/ISSUE_TEMPLATE/proponi-modello.yml) oppure [CLI di inserimento](CATALOG_POLICY.md). I modelli rifiutati, sospesi o sostituiti rimangono in catalogo.

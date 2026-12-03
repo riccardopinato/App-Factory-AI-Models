@@ -17,3 +17,5 @@
 - Keep source commit, verified binary, native runtime and actual consumer evidence separately in every record.
 
 - [x] P0 / Phase 2 (fastText exploratory pilot) — Actually download `lid.176.ftz`, measure 938,013 B, record SHA-256 and execute English/Italian/French/Spanish sample inference in Linux CI; pin digest in later CI. Still **not** an Android or Flutter implementation.
+
+- [x] P0 / Personal library — Imported 15 previously proposed or split families (28 total); append-only intake and immutable evidence gates; human-readable generated index.

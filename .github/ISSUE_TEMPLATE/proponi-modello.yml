@@ -1,0 +1,41 @@
+name: "Proponi un modello TinyAI"
+description: "Registra una proposta di modello o famiglia, anche non verificata."
+title: "[TinyAI] "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: "Nome del modello o della famiglia"
+      placeholder: "Es. TinyClassifier INT8"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: "Link alla fonte"
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Categoria"
+      options:
+        - Vision
+        - Audio / Wake word
+        - Classificazione testo
+        - Embedding
+        - OCR / Documenti
+        - Sensori / Predizione
+        - Traduzione
+        - Micro LLM sperimentale
+        - Altro
+  - type: textarea
+    id: details
+    attributes:
+      label: "Cosa dovrebbe fare e in quali app?"
+      description: "Basta un'idea. Non occorrono benchmark."
+  - type: textarea
+    id: limitations
+    attributes:
+      label: "Dimensioni, licenza o limiti noti (facoltativo)"
