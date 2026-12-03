@@ -15,7 +15,8 @@ MODEL_SHA="cd7cc22fa946e5d146a7b98d496853e1923e22828d3972d579973f27f91bb105"
 MODEL_BYTES=2894840
 # Exact example photo URL in the original TensorFlow MoveNet tutorial.
 PERSON_URL="https://images.pexels.com/photos/4384679/pexels-photo-4384679.jpeg"
-PERSON_SHA=None # Discovery-only until separately observed and pinned.
+PERSON_SHA="4dbdf2f342597a2415c96e82052217e083e61d72500c711b2cd0eebaeb8a58c6"
+PERSON_BYTES=725960
 
 
 def fetch(url,cap):
@@ -58,8 +59,8 @@ def main():
         raise ValueError("model SHA/size drift")
     photo=fetch(PERSON_URL,4_000_000)
     photo_sha=hashlib.sha256(photo).hexdigest()
-    if PERSON_SHA and photo_sha!=PERSON_SHA:
-        raise ValueError("source fitness photo SHA changed")
+    if photo_sha!=PERSON_SHA or len(photo)!=PERSON_BYTES:
+        raise ValueError("source fitness photo SHA or bytes changed")
     raw=cv2.imdecode(np.frombuffer(photo,dtype=np.uint8),cv2.IMREAD_COLOR)
     if raw is None or min(raw.shape[:2])<180:
         raise ValueError("original photo decoding failed")
@@ -105,8 +106,15 @@ def main():
        "scope":"original TF tutorial fitness photo, mirror and synthetic blank; 17 actual model keypoints, no annotated reference coordinates or mAP",
        "android_tested":False,"commercial_release_reviewed":False}
     print(json.dumps(report,sort_keys=True),flush=True)
-    if np.count_nonzero(yes[:,2]>=0.3)<5:
+    if np.count_nonzero(yes[:,2]>=0.3)<15:
         raise AssertionError("real person fixture produces too few confident points")
+    if np.count_nonzero(blank[:,2]>=0.5)!=0:
+        raise AssertionError("blank must have no confident pose points")
+    if len(consistent)<10 or max(consistent)>0.08:
+        raise AssertionError("mirror keypoint consistency regression")
+    for shoulder,hip,ankle in ((5,11,15),(6,12,16)):
+        if not (yes[shoulder,0]<yes[hip,0]<yes[ankle,0]):
+            raise AssertionError("physically implausible shoulder-hip-ankle ordering")
     print("MOVENET_REAL_POSE_DISCOVERY_PASS_PIN_FIXTURE_BEFORE_E3" if PERSON_SHA is None else "MOVENET_SOURCE_LOCKED_REAL_POSE_PASS",flush=True)
 
 
