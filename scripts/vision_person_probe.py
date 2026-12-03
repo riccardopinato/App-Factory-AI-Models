@@ -47,7 +47,6 @@ def main():
     from PIL import Image
     import numpy as np
     from tflite_runtime.interpreter import Interpreter
-    fixtures={name: original_fixture(name) for name in FIXTURES}
     try:
         runtime=Interpreter(model_path=str(model),num_threads=1)
         runtime.allocate_tensors()
@@ -60,13 +59,14 @@ def main():
             "result":"HOLD_RUNTIME_INCOMPATIBLE_NOT_INFERENCE",
             "model_id":"TAI-033","source_sha":COMMIT,
             "model_bytes":len(data),"model_sha256":digest,
-            "fixtures_sha256":{k:hashlib.sha256(v).hexdigest() for k,v in fixtures.items()},
+            "fixture_validation":"NOT_REACHED — runtime rejects model before image fixture evaluation",
             "runtime":"Linux tflite_runtime 2.14.0",
             "exception_type":type(exc).__name__,
             "reason":"quantized_dimension invalid in standard TFLite runtime; investigate native TFLM backend",
             "android_tested":False,"person_inference_verified":False,
         },sort_keys=True))
         return
+    fixtures={name: original_fixture(name) for name in FIXTURES}
     inputs=runtime.get_input_details();outputs=runtime.get_output_details()
     if len(inputs)!=1 or len(outputs)!=1:
         raise ValueError("unexpected TFLM person detector contract")
