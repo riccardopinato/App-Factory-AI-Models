@@ -30,3 +30,23 @@ La CI impedisce eliminazioni o riscritture silenziose di ID, checksum e livelli 
 ## Censimento iniziale, 3 dicembre 2026
 
 La selezione di 13 voci è stata estesa a **28** separando famiglie prima accorpate: YOLOv8n, MediaPipe Hand Landmarker, TinyStories 1M/3M, XGBoost, LightGBM, autoencoder, modelli per sensori/gesti/cadute, NMT ultrasottile, fastText sentiment/spam e due componenti distinti di PP-OCRv4. **Tutti i 15 ingressi nuovi sono E0**, non binari prelevati o certificati.
+
+## Gate di redistribuzione commerciale — Fast Track IA 4.6
+
+La presenza di test E3 non equivale al diritto di includere pesi di terzi in app monetizzate. **Una voce passa a `adopted` o `consumer_integrated:true` soltanto con un record `commercial_rights` esplicito, vincolato al pacchetto completo (SHA-256), dopo revisione reale degli obblighi sui pesi e sugli asset necessari.** Il controllo non rende automaticamente legale l'uso del modello: verifica l'esistenza e la coerenza del record, non il suo contenuto giuridico.
+
+Record ammesso:
+```json
+{
+  "commercial_rights": {
+    "review_status": "approved_for_recorded_scope",
+    "approved_pack_sha256": "<sha256 verified pack>",
+    "license_evidence_url": "https://publisher.example/weights-license",
+    "use_scope": "Specific proprietary Android consumer distribution and related asset conditions",
+    "reviewed_at": "2026-12-03",
+    "reviewer_note": "Document who performed the review, what was checked, restrictions, and how third-party attribution is fulfilled"
+  }
+}
+```
+
+Per gli E0–E3 in ricerca, E4 device di laboratorio e voci HOLD il record non è obbligatorio. Un modello senza chiarimento licenza resta catalogato e testabile in laboratorio (se l'utilizzo per test è consentito), ma **non** promosso come pronto per la distribuzione commerciale. Il report di review non è certificazione legale automatica e non autorizza API IA a pagamento.
