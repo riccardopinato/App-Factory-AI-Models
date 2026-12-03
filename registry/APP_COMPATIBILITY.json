@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "policy": "candidate mappings only, never automatic integration",
+  "pilots": [
+    {
+      "app": "Notes-Ecosistema",
+      "model_ids": [
+        "TAI-004",
+        "TAI-001"
+      ],
+      "status": "proposed",
+      "gate": "Italian retrieval benchmark, complete pack under limit, licensing, consumer test"
+    },
+    {
+      "app": "Android Omni Cleaner",
+      "model_ids": [
+        "TAI-003",
+        "TAI-005"
+      ],
+      "status": "proposed",
+      "gate": "photos privacy, model labels, quantized inference and RAM on Android"
+    },
+    {
+      "app": "Art Drift",
+      "model_ids": [
+        "TAI-008"
+      ],
+      "status": "proposed",
+      "gate": "artwork-domain accuracy, provenance, source image rights"
+    }
+  ]
+}
