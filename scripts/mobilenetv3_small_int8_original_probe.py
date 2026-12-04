@@ -62,12 +62,19 @@ def run(output):
     if shape not in ((1,224,224,3),(1,3,224,224)):
         raise ValueError(f"unapproved MobileNet input shape {shape}")
     is_nchw=(shape==(1,3,224,224))
-    if inp["dtype"] not in (np.int8,np.uint8):
-        raise ValueError("named INT8 checkpoint has no full quantized image input")
+    # Arm publisher explicitly declares float32 image I/O, quantized INT8
+    # internal layers, INT8 class-logit output. This is not full-INT8 I/O.
+    if inp["dtype"] not in (np.int8,np.uint8,np.float32):
+        raise ValueError("unknown ImageNet input dtype")
+    tensors=interpreter.get_tensor_details()
+    int8_tensors=sum(t["dtype"]==np.int8 for t in tensors)
+    if int8_tensors<12 or out["dtype"]!=np.int8:
+        raise ValueError(f"not a genuine internal INT8 / INT8-output model: {int8_tensors} quantized tensors")
     if out["shape"][-1] not in (1000,1001):
         raise ValueError("unapproved ImageNet class count")
     scale,zp=inp["quantization"]
-    if scale<=0:raise ValueError("not quantized input")
+    if inp["dtype"] != np.float32 and scale<=0:
+        raise ValueError("declared quantized input has no quantization params")
     # Original Arm donor derives from torchvision MobileNetV3Small.
     # Torchvision standard input: 0..1, channelwise ImageNet mean and std,
     # 224 centered crop after resizing shorter edge to 232. NCHW is expected.
@@ -120,6 +127,8 @@ def run(output):
       "model_id":"TAI-003","model_source_repo":REPO,"model_source_revision":revision,
       "model_file":FILE,"model_bytes":len(payload),"model_sha256":hashlib.sha256(payload).hexdigest(),
       "input_quantization":{"dtype":str(inp["dtype"]),"scale":float(scale),"zero":int(zp)},
+      "internal_int8_tensor_count": int8_tensors,
+      "full_int8_input_output": False,
       "output_quantization":{"dtype":str(out["dtype"]),"scale":float(out_scale),"zero":int(out_zero)},
       "original_photos":samples,
       "blank_negative_executed":True,
@@ -127,7 +136,7 @@ def run(output):
       "actual_int8_tflite_cpu":True,
       "quality_gate_pass":all(s["dog_class_top5"] for s in samples),
       "scope":"Two real official dog photographs, top5 ImageNet dog-class group, white control; Linux CPU",
-      "limits":"Not general ImageNet benchmark, no physical Android test, no distribution rights verdict, no E4/E5",
+      "limits":"INT8 internal graph with FLOAT32 I/O as published by Arm; not end-to-end INT8 I/O, not general ImageNet benchmark, no physical Android test, no distribution rights verdict, no E4/E5",
       "E3_promoted":False
     }
     output.parent.mkdir(parents=True,exist_ok=True)
