@@ -17,7 +17,7 @@ class GoogleOriginalFullRangeSourceContract(unittest.TestCase):
   self.assertIn("2c3728e6da56f21e21a320433396fb06d40d9088f2247c05e5635a688d45dfe1",s)
   self.assertIn("SOURCE_BYTES=676746",s)
   self.assertIn("MediaPipe",s) if False else None
-  self.assertIn("FaceDetector.create_from_options(options)",s)
+  self.assertIn("FaceDetection(model_selection=1",s)
   self.assertIn("positive==1 and false_white==0 and false_black==0",s)
   self.assertIn('"commercial_rights_approved":False',s)
 if __name__=="__main__":unittest.main()
