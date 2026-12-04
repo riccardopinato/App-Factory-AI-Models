@@ -1,9 +1,13 @@
 """Real-speech independent evaluation metric regression."""
 import unittest
-import numpy as np
-from scripts.rnnoise_real_speech_quality import match_latency, si_sdr_db
+try:
+    import numpy as np
+    from scripts.rnnoise_real_speech_quality import match_latency, si_sdr_db
+except ImportError:
+    np = None
 
 
+@unittest.skipIf(np is None, "optional numpy/scipy only installed in the real-inference lane")
 class RNNoiseRecordedSpeechQualityTests(unittest.TestCase):
     def test_quality_delta_detects_improvement(self):
         clean=np.sin(np.linspace(0,100,4800))
