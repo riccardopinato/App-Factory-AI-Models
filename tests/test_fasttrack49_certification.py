@@ -17,10 +17,10 @@ class FastTrack49CertificationTests(unittest.TestCase):
         report = build(self.registry, self.lock)
         self.assertEqual(report["total"], 52)
         self.assertEqual(report["counts"],
-                         {"E0": 20, "E1": 0, "E2": 1, "E3": 31, "E4": 0, "E5": 0})
-        self.assertEqual(check_lane(report, "quality"), 31)
+                         {"E0": 19, "E1": 0, "E2": 1, "E3": 32, "E4": 0, "E5": 0})
+        self.assertEqual(check_lane(report, "quality"), 32)
         self.assertEqual(check_lane(report, "source"), 1)
-        self.assertEqual(check_lane(report, "candidate"), 20)
+        self.assertEqual(check_lane(report, "candidate"), 19)
         self.assertEqual(check_lane(report, "release"), 52)
 
     def test_no_new_model_may_enter_during_freeze(self):
@@ -86,9 +86,11 @@ class FastTrack49CertificationTests(unittest.TestCase):
     def test_registered_source_and_testing_are_distinct(self):
         rnnoise = next(m for m in self.registry["models"] if m["id"] == "TAI-038")
         result = record(rnnoise)
-        self.assertEqual(result["stage"], "E0")
-        self.assertFalse(result["pack_under_limit_verified"])
-        self.assertIn("verify_complete_pack_under_10000000_bytes", result["gaps"])
+        self.assertEqual(result["stage"], "E3")
+        self.assertTrue(result["pack_under_limit_verified"])
+        self.assertTrue(result["linux_inference_observed"])
+        self.assertEqual(result["pack_bytes"], 7339208)
+        self.assertIn("diverse_real_audio_with_positive_negative_false_accept_reject", result["gaps"])
         self.assertFalse(result["commercial_rights_approved"])
 
 
