@@ -17,10 +17,10 @@ class FastTrack49CertificationTests(unittest.TestCase):
         report = build(self.registry, self.lock)
         self.assertEqual(report["total"], 52)
         self.assertEqual(report["counts"],
-                         {"E0": 17, "E1": 0, "E2": 1, "E3": 34, "E4": 0, "E5": 0})
-        self.assertEqual(check_lane(report, "quality"), 34)
+                         {"E0": 16, "E1": 0, "E2": 1, "E3": 35, "E4": 0, "E5": 0})
+        self.assertEqual(check_lane(report, "quality"), 35)
         self.assertEqual(check_lane(report, "source"), 1)
-        self.assertEqual(check_lane(report, "candidate"), 17)
+        self.assertEqual(check_lane(report, "candidate"), 16)
         self.assertEqual(check_lane(report, "release"), 52)
 
     def test_no_new_model_may_enter_during_freeze(self):
