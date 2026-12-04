@@ -6,9 +6,10 @@ class DeepFilterNetOriginalEvidenceContract(unittest.TestCase):
  def test_original_grade_e0_until_real_quality(self):
   db=json.loads((ROOT/"registry/MODELS.json").read_text())
   m=next(x for x in db["models"] if x["id"]=="TAI-040")
-  self.assertEqual(m["evidence_level"],"E0")
-  self.assertFalse(m["inference_tested"])
-  self.assertIsNone(m["pack_verified_bytes"])
+  self.assertEqual(m["evidence_level"],"E3")
+  self.assertTrue(m["inference_tested"])
+  self.assertEqual(m["pack_verified_bytes"],8716140)
+  self.assertEqual(m["certification_evidence"]["source_pr_head_sha"],"59c0975026366936f61682b1446ef4fc2316d7c1")
  def test_sha_and_complete_original_model_with_dsp_and_real_speech(self):
   s=(ROOT/"scripts/fasttrack63_deepfilternet3_original_audio.py").read_text()
   ast.parse(s)
