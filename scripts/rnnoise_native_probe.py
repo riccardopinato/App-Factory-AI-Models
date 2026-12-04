@@ -77,8 +77,7 @@ def run(build_dir, output):
             subprocess.run([str(demo), str(src), str(dst)],
                            cwd=repo, check=True, timeout=50)
             enhanced = dst.read_bytes()
-            if len(enhanced) != len(raw) or len(enhanced) % (FRAME_SIZE*2):
-                raise ValueError(f"{mode}: wrong output format/length")
+            # Official examples/rnnoise_demo.c discards the first 480-sample\n            # frame (warm-up), then writes exactly N-1 frames.\n            expected_bytes = len(raw) - FRAME_SIZE * 2\n            if len(enhanced) != expected_bytes or len(enhanced) % (FRAME_SIZE*2):\n                raise ValueError(f"{mode}: wrong output length {len(enhanced)}, expected {expected_bytes}")
             if enhanced == raw:
                 raise ValueError(f"{mode}: passthrough instead of denoising")
             a, b = stats(raw), stats(enhanced)
