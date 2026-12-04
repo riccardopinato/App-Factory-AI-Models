@@ -59,30 +59,43 @@ def run(output):
     inp=interpreter.get_input_details()[0]
     out=interpreter.get_output_details()[0]
     shape=tuple(inp["shape"])
-    if shape!=(1,224,224,3):
+    if shape not in ((1,224,224,3),(1,3,224,224)):
         raise ValueError(f"unapproved MobileNet input shape {shape}")
+    is_nchw=(shape==(1,3,224,224))
     if inp["dtype"] not in (np.int8,np.uint8):
         raise ValueError("named INT8 checkpoint has no full quantized image input")
     if out["shape"][-1] not in (1000,1001):
         raise ValueError("unapproved ImageNet class count")
     scale,zp=inp["quantization"]
     if scale<=0:raise ValueError("not quantized input")
-    # Fixed quantization interpretation from TFLite metadata, never tune to photos.
+    # Original Arm donor derives from torchvision MobileNetV3Small.
+    # Torchvision standard input: 0..1, channelwise ImageNet mean and std,
+    # 224 centered crop after resizing shorter edge to 232. NCHW is expected.
     def prepare(rgb):
-        if scale >=.1:
+        if is_nchw:
+            mean=np.array([.485,.456,.406],dtype=np.float32)
+            std=np.array([.229,.224,.225],dtype=np.float32)
+            val=(rgb/255.0-mean)/std
+            val=np.transpose(val,(2,0,1))
+            normalization="torchvision_imagenet_norm_nchw"
+        elif scale>=.1:
             val=rgb
-            normalization="raw_0_255"
+            normalization="raw_0_255_nhwc"
         else:
             val=(rgb/127.5)-1.0
-            normalization="mobilenet_minus1_plus1"
+            normalization="mobilenet_minus1_plus1_nhwc"
+        if inp["dtype"]==np.float32:
+            # Float interface to an internally INT8 optimized graph is NOT
+            # claimed as end-to-end INT8 I/O.
+            return val[np.newaxis,...].astype(np.float32),normalization
         q=np.round(val/scale+zp)
         bounds=(-128,127) if inp["dtype"]==np.int8 else (0,255)
-        return np.clip(q,*bounds).astype(inp["dtype"]),normalization
+        return np.clip(q,*bounds).astype(inp["dtype"])[np.newaxis,...],normalization
     samples=[]
     for url in IMAGE_URLS:
         rgb,photo_sha=decode(url)
         model_input,norm=prepare(rgb)
-        interpreter.set_tensor(inp["index"],model_input[np.newaxis,...])
+        interpreter.set_tensor(inp["index"],model_input)
         interpreter.invoke()
         scores=interpreter.get_tensor(out["index"]).reshape(-1).astype(np.float64)
         out_scale,out_zero=out["quantization"]
@@ -99,7 +112,7 @@ def run(output):
                         "dog_class_top5":any(DOG_IMAGENET_RANGE[0]<=x-offset<=DOG_IMAGENET_RANGE[1] for x in top)})
     blank=np.full((224,224,3),255,dtype=np.float32)
     inp_blank,_=prepare(blank)
-    interpreter.set_tensor(inp["index"],inp_blank[None]);interpreter.invoke()
+    interpreter.set_tensor(inp["index"],inp_blank);interpreter.invoke()
     bs=interpreter.get_tensor(out["index"])
     if not np.all(np.isfinite(bs)):
         raise ValueError("blank negative model output invalid")
