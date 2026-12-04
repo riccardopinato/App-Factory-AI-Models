@@ -1,0 +1,46 @@
+name: TinyAI FastTrack 6.2 original YOLO11n + YOLOv8n INT8 CPU
+on:
+  pull_request:
+    paths:
+      - "scripts/fasttrack62_yolo_int8_original.py"
+      - ".github/workflows/fasttrack62-yolo-original-int8.yml"
+      - "tests/test_fasttrack62_original_yolo.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-nano-int8:
+    name: ${{ matrix.model }} publisher original INT8 export + COCO8 independent labels
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        model: [TAI-010, TAI-014]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install original reproducible pinned Ultralytics YOLO INT8 LiteRT CPU toolchain
+        run: |
+          python3 -m pip install --user --upgrade pip
+          python3 -m pip install --user 'ultralytics==8.4.215' 'tensorflow-cpu==2.17.1' 'tflite-runtime==2.14.0'
+      - name: Validate source and stage contract independently from model execution
+        run: python3 -m unittest discover -s tests -p test_fasttrack62_original_yolo.py -v
+      - name: Perform source original checkpoint to static INT8 export and independently labeled COCO8 validation
+        run: python3 -m scripts.fasttrack62_yolo_int8_original --model ${{ matrix.model }} --output build/fasttrack62/${{ matrix.model }}.json
+        env:
+          YOLO_CONFIG_DIR: ${{ runner.temp }}/ultralytics-config
+          OMP_NUM_THREADS: "2"
+          TF_NUM_INTRAOP_THREADS: "2"
+          TF_NUM_INTEROP_THREADS: "2"
+      - name: Preserve original model SHA256, exported INT8 pack SHA256 and real COCO8 metrics per model
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack62-${{ matrix.model }}-original-int8
+          path: build/fasttrack62/${{ matrix.model }}.json
+          retention-days: 30
+          if-no-files-found: warn
