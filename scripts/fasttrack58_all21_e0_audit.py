@@ -40,9 +40,9 @@ def main():
  cohort={m["id"]:m for m in db["models"] if m["id"] in SCOPE}
  if set(cohort)!=set(SCOPE):raise ValueError("Frozen original 21-model cohort drift")
  current={id:m for id,m in cohort.items() if m["evidence_level"]=="E0"}
- if {id for id,m in cohort.items() if m["evidence_level"]=="E3"}!={"TAI-019","TAI-038","TAI-003","TAI-044","TAI-039","TAI-040"}:
-  raise ValueError("Only independently source-proven TAI-019, TAI-038, TAI-003, TAI-044, TAI-039 and TAI-040 E3 supported; no bulk auto-promotion")
- if len(current)!=15:raise ValueError("Expected 15 remaining E0 after independent DeepFilterNet3 E3")
+ if {id for id,m in cohort.items() if m["evidence_level"]=="E3"}!={"TAI-019","TAI-038","TAI-003","TAI-044","TAI-039","TAI-040","TAI-010","TAI-014"}:
+  raise ValueError("Only independently source-proven TAI-019, TAI-038, TAI-003, TAI-044, TAI-039, TAI-040, TAI-010 and TAI-014 E3 supported; no bulk auto-promotion")
+ if len(current)!=13:raise ValueError("Expected 13 remaining E0 after independent YOLO11n/YOLOv8n INT8 E3")
  selected=sorted(SCOPE) if args.model=="all" else [args.model]
  results=[]
  for id in selected:
@@ -52,7 +52,7 @@ def main():
     "original_registry_status":m.get("intake_status","UNCLASSIFIED"),
     "admission_gate":gate,"observed_evidence_level":m["evidence_level"],
     "full_source_pack_verified":bool(m.get("pack_verified_bytes")),
-    "exact_model_quality_verified":id in ("TAI-019","TAI-038","TAI-003","TAI-044","TAI-039","TAI-040") and m["evidence_level"]=="E3",
+    "exact_model_quality_verified":id in ("TAI-019","TAI-038","TAI-003","TAI-044","TAI-039","TAI-040","TAI-010","TAI-014") and m["evidence_level"]=="E3",
     "promotion_authorized":id in ("TAI-019","TAI-038") and m["evidence_level"]=="E3"}
   if id in ("TAI-019","TAI-038"):
    result["source_cerfified_task_scope"]=m.get("certification_scope")
@@ -71,6 +71,6 @@ def main():
  out=Path("build/fasttrack58")/("ALL_21_E0.json" if args.model=="all" else f"{args.model}.json")
  out.parent.mkdir(parents=True,exist_ok=True)
  out.write_text(json.dumps({"scope":"ALL_21_E0_REGISTRY_AUDIT","models":results,
-   "original_cohort_size":21,"remaining_E0_count":15,"certified_E3_in_cohort":6,"all_21_are_E3":False},indent=2,sort_keys=True)+"\n")
+   "original_cohort_size":21,"remaining_E0_count":13,"certified_E3_in_cohort":8,"all_21_are_E3":False},indent=2,sort_keys=True)+"\n")
  print(json.dumps({"checked":len(results),"model":args.model,"blockers":{k:sum(r["blocker_class"]==k for r in results) for k in sorted(set(r["blocker_class"] for r in results))}},sort_keys=True))
 if __name__=="__main__":main()
