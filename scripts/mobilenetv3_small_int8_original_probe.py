@@ -14,8 +14,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageOps
 
-REPO = "litert-community/MobileNet-v3-small"
-FILE = "mobilenet_v3_small_int8_channelwise.tflite"
+REPO = "Arm/mobilenet-v3-small-int8-litert"
+FILE = "mobilenet_v3_small_android_litert_optimized.tflite"
 LIMIT = 10_000_000
 IMAGE_URLS = (
   "https://raw.githubusercontent.com/pytorch/hub/master/images/dog.jpg",
