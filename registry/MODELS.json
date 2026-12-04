@@ -2375,7 +2375,7 @@
       "kind": "unverified_user_proposal",
       "source_repo": "breizhn/DTLN",
       "source_commit": "1de1f15a8b5b7e1c44905618ff2ef70ca8277fbc",
-      "source_type": "github_commit_sha",
+      "source_type": "publisher_sha256",
       "source_assets": [
         {
           "path": "pretrained_model/model_quant_1.tflite",
@@ -2427,7 +2427,9 @@
         "fixed_dsp_delay_samples": 384,
         "android_tested": false,
         "commercial_rights_approved": false
-      }
+      },
+      "source_artifact_url": "https://raw.githubusercontent.com/breizhn/DTLN/1de1f15a8b5b7e1c44905618ff2ef70ca8277fbc/pretrained_model/model_quant_1.tflite",
+      "source_sha256": "5008c2121dbbf3fedd2a475985dac261a10a1fffc97fbacce6a6da1dc8c7ebf6"
     },
     {
       "id": "TAI-040",
