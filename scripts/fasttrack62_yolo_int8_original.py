@@ -37,9 +37,13 @@ def run(model_id,out):
     source_bytes=source.stat().st_size
     # The publisher COCO8 official YAML has four TRAIN and four VAL images.
     # Quantization calibration uses train only. Original VAL is never used for PTQ.
-    exported=model.export(format="litert",quantize=8,data="coco8.yaml",
+    exported=model.export(format="tflite",int8=True,data="coco8.yaml",
                           split="train",imgsz=320,batch=1,device="cpu")
     path=Path(exported)
+    if path.is_dir():
+        files=list(path.rglob("*full_integer_quant.tflite"))
+        if len(files)!=1:raise ValueError(f"expected exactly one original YOLO INT8 model in {path}, got {files}")
+        path=files[0]
     if not path.is_file() or path.suffix!=".tflite":
         raise ValueError(f"original LiteRT INT8 export missing: {path}")
     size=path.stat().st_size
@@ -73,7 +77,7 @@ def run(model_id,out):
        "original_litert_checkpoint_bytes":size,
        "original_internal_quantized_tensor_count":int8_count,
        "input_dtype":str(inputs[0]["dtype"]),"output_dtype":str(outputs[0]["dtype"]),
-       "quantization":"Publisher YOLO original weights, LiteRT static INT8 quantize=8",
+       "quantization":"Publisher YOLO original weights, TensorFlow TFLite static INT8 int8=True",
        "original_calibration":"COCO8 original TRAIN 4 images, imgsz 320",
        "original_quality_holdout":"COCO8 original VAL 4 distinct labeled images, not training or calibration",
        "map50":round(m50,6),"map50_95":round(m,6),
