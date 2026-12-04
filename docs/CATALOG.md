@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 52 voci.** E0: 18 · E1: 0 · E2: 1 · E3+: 33.
+**Totale: 52 voci.** E0: 17 · E1: 0 · E2: 1 · E3+: 34.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -49,7 +49,7 @@
 | TAI-041 | [eSpeak NG offline speech synthesis engine](https://github.com/espeak-ng/espeak-ng) | speech-tts-non-neural | E3 | candidate | Notes-Ecosistema, World Days |
 | TAI-042 | [Piper TTS x_low quantized candidate](https://github.com/rhasspy/piper) | speech-tts | E0 | hold | Notes-Ecosistema, World Days |
 | TAI-043 | [MediaPipe Selfie Segmentation](https://github.com/google-ai-edge/mediapipe) | vision-segmentation | E3 | candidate | FrameLab, Android Omni Cleaner |
-| TAI-044 | [DeepLabV3 MobileNetV2 INT8 segmentation](https://www.tensorflow.org/lite/examples/segmentation/overview) | vision-segmentation | E0 | candidate | FrameLab |
+| TAI-044 | [DeepLabV3 MobileNetV2 INT8 segmentation](https://huggingface.co/nxp/deeplabv3-imx) | vision-segmentation | E3 | candidate | FrameLab |
 | TAI-045 | [FSRCNN x3 pretrained TensorFlow frozen graph](https://github.com/Saafke/FSRCNN_Tensorflow) | vision-super-resolution | E3 | candidate | FrameLab, Android Omni Cleaner |
 | TAI-046 | [ESPCN x3 pretrained TensorFlow frozen graph](https://github.com/fannymonori/TF-ESPCN) | vision-super-resolution | E3 | candidate | FrameLab, Android Omni Cleaner |
 | TAI-047 | [MoveNet Lightning INT8 pose estimation](https://www.tensorflow.org/hub/tutorials/movenet) | vision-pose-estimation | E3 | candidate | FrameLab, Trailpath |
