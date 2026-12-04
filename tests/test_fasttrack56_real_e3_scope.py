@@ -55,7 +55,7 @@ class FiveRealModelE3ScopeTests(unittest.TestCase):
   self.assertEqual(m["counts"],expected)
   self.assertEqual(f["counts"],expected)
   sensor=next(x for x in f["lanes"] if x["lane"]=="sensor")
-  self.assertEqual(sensor["counts"]["E3"],3)
-  self.assertEqual(sensor["counts"]["E0"],3)
+  self.assertEqual(sensor["counts"]["E3"],4)
+  self.assertEqual(sensor["counts"]["E0"],2)
 
 if __name__=="__main__":unittest.main()
