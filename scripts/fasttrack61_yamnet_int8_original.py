@@ -118,7 +118,8 @@ def run(output):
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
     print(json.dumps({k:report[k] for k in ("id","hf_revision","full_original_pack_bytes","quality_gate_pass","scores")},sort_keys=True))
-    if not gate:raise ValueError("REAL INT8 YAMNet cat-vs-silence metric failed; remain E0")
+    if not gate:
+        print("TAI-007_HOLD: original INT8 CPU inference exists but Cat-versus-silence quality failed. Do NOT promote E3.",flush=True)
 
 
 if __name__=="__main__":
