@@ -1,0 +1,50 @@
+name: TinyAI TAI-038 original RNNoise independent recorded speech quality
+on:
+  pull_request:
+    paths:
+      - "scripts/rnnoise_real_speech_quality.py"
+      - "scripts/rnnoise_native_probe.py"
+      - "tests/test_rnnoise_real_speech_quality.py"
+      - ".github/workflows/tinyai-rnnoise-real-speech.yml"
+      - "registry/MODELS.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-real-speech:
+    name: TAI-038 publisher RNNoise vs 8 real speaker heldouts x 2 noise conditions
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install original Xiph build and bounded speech-scoring dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends autoconf automake libtool pkg-config build-essential
+          python3 -m pip install --user numpy==1.26.4 scipy==1.14.1
+      - name: Exact unmodified publisher commit and model version
+        run: |
+          git clone https://github.com/xiph/rnnoise.git build/rnnoise
+          git -C build/rnnoise checkout --detach 70f1d256acd4b34a572f999a05c87bf00b67730d
+          test "$(git -C build/rnnoise rev-parse HEAD)" = 70f1d256acd4b34a572f999a05c87bf00b67730d
+          test "$(cat build/rnnoise/model_version)" = 0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37
+      - name: Download SHA256 verified original publisher weights and build C runtime
+        run: |
+          cd build/rnnoise
+          ./autogen.sh
+          ./configure
+          make -j2
+          ./dump_weights_blob
+      - name: Run real speaker independent SI-SDR benchmark, no synthetic speech substitution
+        run: python3 -m scripts.rnnoise_real_speech_quality --build-dir build/rnnoise --output build/rnnoise-evidence/TAI-038-real-speech.json
+      - name: Preserve actual raw quality evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tai038-real-recorded-speech-metrics
+          path: build/rnnoise-evidence/TAI-038-real-speech.json
+          retention-days: 30
+          if-no-files-found: warn
