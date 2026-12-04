@@ -37,19 +37,28 @@ def main():
  parser.add_argument("--model",choices=list(SCOPE)+["all"],default="all")
  args=parser.parse_args()
  db=json.loads((ROOT/"registry/MODELS.json").read_text())
- current={m["id"]:m for m in db["models"] if m["evidence_level"]=="E0"}
- if set(current)!=set(SCOPE):raise ValueError("Frozen 21 E0 drift; update admission routing BEFORE running")
- selected=sorted(current) if args.model=="all" else [args.model]
+ cohort={m["id"]:m for m in db["models"] if m["id"] in SCOPE}
+ if set(cohort)!=set(SCOPE):raise ValueError("Frozen original 21-model cohort drift")
+ current={id:m for id,m in cohort.items() if m["evidence_level"]=="E0"}
+ if {id for id,m in cohort.items() if m["evidence_level"]=="E3"}!={"TAI-019"}:
+  raise ValueError("Only TAI-019 new source-trained E3 is supported by this cohort, do not auto-promote")
+ if len(current)!=20:raise ValueError("Expected 20 remaining E0 only")
+ selected=sorted(SCOPE) if args.model=="all" else [args.model]
  results=[]
  for id in selected:
   kind,gate,lane=SCOPE[id]
-  m=current[id]
+  m=cohort[id]
   result={"id":id,"name":m["name"],"lane":lane,"blocker_class":kind,
     "original_registry_status":m.get("intake_status","UNCLASSIFIED"),
-    "admission_gate":gate,"observed_evidence_level":"E0",
+    "admission_gate":gate,"observed_evidence_level":m["evidence_level"],
     "full_source_pack_verified":bool(m.get("pack_verified_bytes")),
     "exact_model_quality_verified":False,
-    "promotion_authorized":False}
+    "promotion_authorized":id=="TAI-019" and m["evidence_level"]=="E3"}
+  if id=="TAI-019":
+   result["source_cerfified_task_scope"]=m.get("certification_scope")
+   result["checkpoint_sha256"]=m.get("pack_sha256")
+   result["verified_checkpoint_bytes"]=m.get("pack_verified_bytes")
+   result["evidence_run"]=m.get("source_ci_run")
   if id=="TAI-020":
    prior=m.get("fasttrack56_real_quality_trial",{})
    if prior.get("anomaly_recall",1)>=0.85:raise ValueError("unexpected anomaly gate change")
@@ -62,6 +71,6 @@ def main():
  out=Path("build/fasttrack58")/("ALL_21_E0.json" if args.model=="all" else f"{args.model}.json")
  out.parent.mkdir(parents=True,exist_ok=True)
  out.write_text(json.dumps({"scope":"ALL_21_E0_REGISTRY_AUDIT","models":results,
-   "E0_count":len(results),"new_E3_by_inventory":0,"all_21_are_E3":False},indent=2,sort_keys=True)+"\n")
+   "original_cohort_size":21,"remaining_E0_count":20,"certified_E3_in_cohort":1,"all_21_are_E3":False},indent=2,sort_keys=True)+"\n")
  print(json.dumps({"checked":len(results),"model":args.model,"blockers":{k:sum(r["blocker_class"]==k for r in results) for k in sorted(set(r["blocker_class"] for r in results))}},sort_keys=True))
 if __name__=="__main__":main()
