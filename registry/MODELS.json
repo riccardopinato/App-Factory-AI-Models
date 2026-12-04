@@ -2254,7 +2254,7 @@
       "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "hold",
+      "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "User proposal 2026-12-03: eight sub-10MB AI categories; unverified model family",
       "kind": "unverified_user_proposal",
