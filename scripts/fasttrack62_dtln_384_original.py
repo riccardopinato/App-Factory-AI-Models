@@ -62,8 +62,9 @@ def main():
         if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=digest:
             raise ValueError("original DTLN INT8 model SHA mismatch")
     pack=sum(p.stat().st_size for p in original_files)
-    # Model pack digest binds both publisher weight files and their order.\n    payload=[p.read_bytes() for p in original_files]
-    package_digest=hashlib.sha256(b"DTLN_2STAGE_PACK_V1\\x00"+payload[0]+payload[1]).hexdigest()
+    # Model pack digest binds both publisher weight files and their order.
+    payload=[p.read_bytes() for p in original_files]
+    package_digest=hashlib.sha256(b"DTLN_2STAGE_PACK_V1|"+payload[0]+payload[1]).hexdigest()
     if pack<=0 or pack>=10_000_000:raise ValueError("complete two-model DTLN exceeds weights limit")
     interpreters=[Interpreter(model_path=str(p),num_threads=1) for p in original_files]
     for x in interpreters:x.allocate_tensors()
