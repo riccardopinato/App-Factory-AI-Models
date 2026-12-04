@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 52 voci.** E0: 21 · E1: 0 · E2: 1 · E3+: 30.
+**Totale: 52 voci.** E0: 20 · E1: 0 · E2: 1 · E3+: 31.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -24,7 +24,7 @@
 | TAI-016 | [TinyStories 1M quantized](https://huggingface.co/roneneldan) | text-generation-experimental | E3 | candidate | Laboratory |
 | TAI-017 | [TinyStories 3M quantized](https://huggingface.co/roneneldan) | text-generation-experimental | E3 | candidate | Laboratory |
 | TAI-018 | [XGBoost task-specific micro predictor](https://xgboost.readthedocs.io/) | tabular-anomaly | E3 | candidate | Battery Guard, TrailPath |
-| TAI-019 | [LightGBM task-specific micro predictor](https://lightgbm.readthedocs.io/) | tabular-anomaly | E0 | hold | Battery Guard, CashMate AI |
+| TAI-019 | [LightGBM task-specific micro predictor](https://lightgbm.readthedocs.io/) | tabular-anomaly | E3 | candidate | Battery Guard, CashMate AI |
 | TAI-020 | [TinyML autoencoder quantized INT8](https://ai.google.dev/edge/litert/microcontrollers/overview) | sensor-anomaly | E0 | hold | Battery Guard, TrailPath |
 | TAI-021 | [Custom keyword spotter INT8](https://ai.google.dev/edge/litert/microcontrollers/overview) | audio-keyword | E3 | candidate | Notes-Ecosistema |
 | TAI-022 | [TinyML fall detector](https://ai.google.dev/edge/litert/microcontrollers/overview) | sensor-motion | E0 | hold | TrailPath |
