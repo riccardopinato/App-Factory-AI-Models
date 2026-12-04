@@ -31,7 +31,7 @@ jobs:
       - name: Validate source registry
         run: python3 scripts/validate_registry.py
       - name: Check that the E0 batch cannot self-certify
-        run: python3 -m unittest tests.test_e0_campaign_batches -v
+        run: python3 -m unittest discover -s tests -p 'test_e0_campaign_batches.py' -v
       - name: Inspect exact 10 candidate IDs and produce a structured HOLD/evidence ledger
         run: |
           python3 -m scripts.e0_campaign_batches --batch ${{ matrix.batch }} --output reports-out/e0-batch-${{ matrix.batch }}.json
