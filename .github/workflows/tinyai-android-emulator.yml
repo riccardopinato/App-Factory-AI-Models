@@ -20,7 +20,7 @@ jobs:
           channel: stable
           cache: true
       - name: Validate fail-closed log evaluator
-        run: python3 -m unittest tests.test_android_emulator_inference -v
+        run: python3 -m unittest discover -s tests -p test_android_emulator_inference.py -v
       - name: Download SHA-pinned official Micro Speech source pack
         run: python3 -m scripts.fetch_source_pack --model-id TAI-013 --output-dir build/source-tai013
       - name: Build isolated Android x86_64 RELEASE APK with callable Kotlin bridge
