@@ -1,0 +1,41 @@
+name: TinyAI FastTrack 6.3 DeepFilterNet3 original 48kHz noise suppression evidence
+on:
+  pull_request:
+    paths:
+      - "scripts/fasttrack63_deepfilternet3_original_audio.py"
+      - ".github/workflows/fasttrack63-deepfilternet3-original-audio.yml"
+      - "tests/test_fasttrack63_deepfilternet_source_contract.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deepfilternet3-exact-source-speech:
+    name: TAI-040 original SHA-pinned native full DSP and clean-reference SI-SDR
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install original DeepFilterNet 0.5.6 native Python DSP and evaluation libraries
+        run: |
+          python3 -m pip install --user --index-url https://download.pytorch.org/whl/cpu 'torch==2.4.1' 'torchaudio==2.4.1'
+          python3 -m pip install --user --index-url https://pypi.org/simple 'numpy==1.26.4' 'scipy==1.14.1' 'deepfilternet==0.5.6' 'soundfile==0.13.1'
+          python3 -c "from df.enhance import init_df, enhance; import torch; print('torch',torch.__version__)"
+      - name: Assert fail-closed original model + lab speech proof contract
+        run: python3 -m unittest discover -s tests -p test_fasttrack63_deepfilternet_source_contract.py -v
+      - name: Execute original source+model real audio denoising with clean-reference SI-SDR
+        run: python3 -m scripts.fasttrack63_deepfilternet3_original_audio
+        env:
+          OMP_NUM_THREADS: "2"
+          OPENBLAS_NUM_THREADS: "2"
+          MKL_NUM_THREADS: "2"
+      - name: Save independent exact checkpoint sizes, source SHAs and quality evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tai040-original-deepfilternet3-model-and-real-voice
+          path: build/fasttrack63/TAI-040/proof.json
+          retention-days: 30
+          if-no-files-found: warn
