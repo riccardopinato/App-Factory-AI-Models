@@ -48,7 +48,14 @@ def download_and_extract():
     checks=[{"path":str(p.relative_to(model_path)),"bytes":p.stat().st_size,
              "sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(model_files)]
     model_ready=pack_bytes<MAX_MODEL_BYTES
-    return model_path,archive,body,model_ready,pack_bytes,checks
+    # Stable model-pack digest binds every actual original checkpoint and
+    # configuration member, not only the compressed upstream archive.
+    manifest=hashlib.sha256(b"DEEPFILTERNET3_PACK_V1|")
+    for x in checks:
+        manifest.update(x["path"].encode("utf-8")+b"\\x00")
+        manifest.update(bytes.fromhex(x["sha256"]))
+        manifest.update(str(x["bytes"]).encode("ascii")+b"\\n")
+    return model_path,archive,body,model_ready,pack_bytes,checks,manifest.hexdigest()
 
 
 def si_sdr(y,s):
@@ -62,7 +69,7 @@ def si_sdr(y,s):
 
 
 def run():
-    model_path,zip_path,source,under_limit,model_bytes,checks=download_and_extract()
+    model_path,zip_path,source,under_limit,model_bytes,checks,pack_sha=download_and_extract()
     from df.enhance import init_df,enhance
     import torch
 
@@ -108,6 +115,7 @@ def run():
        "original_native_model_path":str(model_path),
        "actual_native_model_files":checks,
        "original_complete_checkpoint_bytes":model_bytes,
+       "original_complete_checkpoint_pack_sha256":pack_sha,
        "complete_checkpoint_under_10mb":bool(under_limit),
        "original_native_cpu_inference":True,
        "original_real_recorded_voice_files":2,
@@ -121,7 +129,7 @@ def run():
     }
     output=ROOT/"proof.json"
     output.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
-    print(json.dumps({k:report[k] for k in ("id","original_publisher_archive_bytes","original_complete_checkpoint_bytes","complete_checkpoint_under_10mb","positive_si_sdr_improvements","quality_gate_pass","real_audio_tests")},sort_keys=True),flush=True)
+    print(json.dumps({k:report[k] for k in ("id","original_publisher_archive_bytes","original_complete_checkpoint_bytes","original_complete_checkpoint_pack_sha256","actual_native_model_files","complete_checkpoint_under_10mb","positive_si_sdr_improvements","quality_gate_pass","real_audio_tests")},sort_keys=True),flush=True)
     if not report["quality_gate_pass"]:
         print("TAI-040_HOLD: exact original model pack or genuine denoising quality gate failed, no E3",flush=True)
 
