@@ -5,10 +5,10 @@
   "factory_baseline": "44bdca48b0c27ee4692780ff666102dac2221b2b",
   "catalog_total": 52,
   "counts": {
-    "E0": 12,
+    "E0": 11,
     "E1": 0,
     "E2": 1,
-    "E3": 39,
+    "E3": 40,
     "E4": 0,
     "E5": 0
   },
@@ -337,10 +337,10 @@
       "lane": "audio",
       "model_count": 17,
       "counts": {
-        "E0": 5,
+        "E0": 4,
         "E1": 0,
         "E2": 1,
-        "E3": 11,
+        "E3": 12,
         "E4": 0,
         "E5": 0
       },
@@ -367,17 +367,15 @@
         {
           "id": "TAI-006",
           "category": "audio-keyword",
-          "stage": "E0",
-          "status": "candidate",
-          "source_pinned": false,
-          "pack_under_limit_verified": false,
+          "stage": "E3",
+          "status": "hold",
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
           "android_device_tested": false,
           "commercial_rights_approved": false,
-          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
           "blockers": [
-            "pin_exact_checkpoint_and_source_hash",
-            "verify_complete_pack_under_10000000_bytes",
-            "execute_original_source_functional_inference",
+            "diverse_real_audio_with_positive_negative_false_accept_reject",
             "real_ARM64_Android_device_benchmark",
             "exact_pack_commercial_rights_review",
             "consumer_app_integration_and_evidence"

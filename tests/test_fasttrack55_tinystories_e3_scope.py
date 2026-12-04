@@ -30,7 +30,7 @@ class TinyStoriesQuantizedSourceTests(unittest.TestCase):
  def test_frozen_stage_counts_after_two_promotions(self):
   m=json.loads((ROOT/"reports/FASTTRACK49_CERTIFICATION_MATRIX.json").read_text())
   f=json.loads((ROOT/"reports/FASTTRACK50_FUNCTIONAL_LANES.json").read_text())
-  count={"E0": 12,"E1":0,"E2":1,"E3": 39,"E4":0,"E5":0}
+  count={"E0": 11,"E1":0,"E2":1,"E3": 40,"E4":0,"E5":0}
   self.assertEqual(m["total"],52)
   self.assertEqual(m["counts"],count)
   self.assertEqual(f["counts"],count)

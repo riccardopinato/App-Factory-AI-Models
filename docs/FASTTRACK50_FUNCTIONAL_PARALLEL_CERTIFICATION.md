@@ -7,12 +7,12 @@
 | Famiglia | Totale | E0 | E1 | E2 | E3 | E4/E5 | Prossimi esperimenti |
 |---|---:|---:|---:|---:|---:|---:|---|
 | Vision (immagini/visione) | 17 | 1 | 0 | 0 | 16 | 0 | Correzione checkpoint E0 e benchmark etichettati per rilevamento, pose, maschere, SR |
-| Audio e voce | 17 | 5 | 0 | **1** | 11 | 0 | **TAI-030 VAD HOLD**: voce/rumore/silenzio con frontend originale; gli altri E3 su corpus indipendenti |
+| Audio e voce | 17 | 4 | 0 | **1** | 12 | 0 | **TAI-030 VAD HOLD**: voce/rumore/silenzio con frontend originale; gli altri E3 su corpus indipendenti |
 | Testo e NLP | 5 | 1 | 0 | 0 | 4 | 0 | Accuratezza lingue su frasi brevi e confronto semantico italiano |
 | OCR/documenti | 4 | 2 | 0 | 0 | 2 | 0 | Dataset documenti annotati, scoring riconoscitore e detector |
 | Generazione di testo | 3 | 1 | 0 | 0 | 2 | 0 | TAI-016 e TAI-017: prove E3 Linux INT8 limitate a tre prompt, prossimo test su dataset indipendenti |
 | Sensori/dati tabellari | 6 | 3 | 0 | 0 | 3 | 0 | Dataset per manutenzione/anomalie, training data leakage, target/app specifici |
-| **Totale** | **52** | **12** | **0** | **1** | **39** | **0** | |
+| **Totale** | **52** | **11** | **0** | **1** | **40** | **0** | |
 
 `registry/MODELS.json` resta l'unica source of truth degli stadi. Il nuovo [registro derivato delle corsie](../reports/FASTTRACK50_FUNCTIONAL_LANES.json) viene rigenerato da `scripts/fasttrack50_functional_lanes.py` e verifica l'assegnazione **esatta una volta** di tutti i 52 ID. Le corsie non sono rami Git permanenti: sono unità di lavoro, PR indipendenti per le modifiche reali e job CI separati (niente sei copie divergenti di un catalogo).
 
@@ -97,3 +97,7 @@ TAI-010 e TAI-014 E0→E3 tecnico Linux solo su checkpoint originali e quattro i
 ## FastTrack 6.6 — E3 Google BlazeFace full-range sparse
 
 TAI-005 E0→E3 tecnico Linux **solo dopo scelta di checkpoint distinto TAI-035 short-range**, SHA ufficiale 676.746 B, vero runtime MediaPipe full-range legacy 0.10.21, 1 fotografia publisher con 1 volto e 2 controlli bianchi/neri con 0 rilevamenti. [Run fonte PASS](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47347072761). Assenza benchmark volti diversi, Android E4/E5 o diritti commerciali. [Report](FASTTRACK66_FULL_RANGE_FACE_E3.md).
+
+## FastTrack 6.7 — E3 ESPHome microWakeWord Choo Choo Homie sperimentale
+
+TAI-006 è ora una variante **indipendente** dal gruppo di E3 029–032: vero checkpoint originale ESPHome experimental Choo Choo Homie, hash pesi+manifest, **62.562B**, 2/3 utterance TTS espeak-ng riconosciute e 0/5 falsi positivi in originali C 40-band e TFLite stateful Linux CPU. [CI sorgente PASS](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47349188778). **HOLD** applicativo esplicito perché il produttore dichiara modelli experimental minimamente addestrati e non supportati; non valida voci umane, falsi trigger/ora, wake word commerciale, Android E4 o E5. [Rapporto](FASTTRACK67_MICROWAKE_EXPERIMENTAL_E3.md).

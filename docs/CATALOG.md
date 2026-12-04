@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 52 voci.** E0: 12 · E1: 0 · E2: 1 · E3+: 39.
+**Totale: 52 voci.** E0: 11 · E1: 0 · E2: 1 · E3+: 40.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -11,7 +11,7 @@
 | TAI-003 | [MobileNetV3 Small INT8](https://huggingface.co/Arm/mobilenet-v3-small-int8-litert/tree/0b9acaaed20112352ee720ad002653930fe98c8b) | vision-classification | E3 | candidate | Android Omni Cleaner, FrameLab |
 | TAI-004 | [Model2Vec potion-base-2M](https://huggingface.co/minishlab/potion-base-2M) | text-embedding | E3 | candidate | Notes-Ecosistema |
 | TAI-005 | [MediaPipe BlazeFace sparse full-range float16 Face Detection](https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_full_range/float16/latest/blaze_face_full_range_sparse.tflite) | vision-face | E3 | candidate | Android Omni Cleaner, FrameLab |
-| TAI-006 | [microWakeWord](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E0 | candidate | Notes-Ecosistema |
+| TAI-006 | [microWakeWord V2 experimental — Choo Choo Homie](https://github.com/esphome/micro-wake-word-models/tree/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/experiments) | audio-keyword | E3 | hold | Notes-Ecosistema |
 | TAI-007 | [YAMNet INT8](https://www.tensorflow.org/hub/tutorials/yamnet) | audio-classification | E0 | candidate | Notes-Ecosistema |
 | TAI-008 | [MobileNetV2 INT8](https://github.com/google-coral/edgetpu) | vision-classification | E3 | candidate | Art Drift, FrameLab |
 | TAI-009 | [PP-OCRv4 mobile detection + recognition](https://github.com/PaddlePaddle/PaddleOCR) | ocr | E0 | hold | Notes-Ecosistema, PDF Pocket Tools |

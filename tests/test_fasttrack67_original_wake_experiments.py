@@ -5,8 +5,10 @@ class OriginalExperimentalWakeContract(unittest.TestCase):
  def test_generic_family_stays_E0_until_actual_independent_quality_pass(self):
   db=json.loads((ROOT/"registry/MODELS.json").read_text())
   current=next(m for m in db["models"] if m["id"]=="TAI-006")
-  self.assertEqual(current["evidence_level"],"E0")
-  self.assertFalse(current["inference_tested"])
+  self.assertEqual(current["evidence_level"],"E3")
+  self.assertTrue(current["inference_tested"])
+  self.assertEqual(current["pack_verified_bytes"],62562)
+  self.assertEqual(current["catalog_status"],"hold")
   for id in ("TAI-029","TAI-030","TAI-031","TAI-032"):
    self.assertNotEqual(current["id"],id)
  def test_exact_publisher_models_original_c_frontend_anti_duplicate(self):
