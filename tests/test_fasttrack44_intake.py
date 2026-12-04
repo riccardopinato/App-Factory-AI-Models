@@ -43,10 +43,13 @@ class FastTrack44TriageTests(unittest.TestCase):
         self.assertEqual(model_by_id["TAI-015"]["evidence_level"],"E3")
     def test_no_fake_certification(self):
         db=json.loads((ROOT/"registry/MODELS.json").read_text())
-        for mid in ("TAI-019",):
-            m=next(x for x in db["models"] if x["id"]==mid)
-            self.assertEqual(m["evidence_level"],"E0")
-            self.assertEqual(m["catalog_status"],"hold")
+        # TAI-019 is now a source-trained, source-hash-pinned E3 only for
+        # original UCI-186 red/white wine inference on Linux CPU.
+        m=next(x for x in db["models"] if x["id"]=="TAI-019")
+        self.assertEqual(m["evidence_level"],"E3")
+        self.assertEqual(m["catalog_status"],"candidate")
+        self.assertIn("red-vs-white",m["certification_scope"])
+        self.assertFalse(m["device_tested"])
         xgb=next(x for x in db["models"] if x["id"]=="TAI-018")
         self.assertEqual(xgb["evidence_level"],"E3")
         self.assertIn("red-vs-white",xgb["certification_scope"])
