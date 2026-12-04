@@ -1,0 +1,76 @@
+name: TinyAI FastTrack 5.8 — 21 E0 full audit + five concurrent admission experiments
+on:
+  pull_request:
+    paths:
+      - 'scripts/fasttrack58_*.py'
+      - '.github/workflows/fasttrack58-all21-e0.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fasttrack58-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  all21:
+    name: Audit every E0 before any grade change
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.11'
+      - name: Validate source-based real 21 E0 blocker routing
+        run: |
+          python3 -m scripts.fasttrack58_all21_e0_audit --model all
+          python3 -m scripts.validate_registry
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fasttrack58-all21-concrete-gates
+          path: build/fasttrack58/ALL_21_E0.json
+          retention-days: 30
+  candidates:
+    name: Model admission /${{ matrix.model }}
+    strategy:
+      max-parallel: 5
+      fail-fast: false
+      matrix:
+        model: [TAI-019, TAI-003, TAI-007, TAI-044, TAI-049]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.11'
+      - name: Real publisher-sourced model training and independent heldout inference, OR fail-closed original asset preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ matrix.model }}" == "TAI-019" ]]; then
+            python3 -m pip install --user 'numpy==1.26.4' 'scikit-learn==1.5.2' 'lightgbm==4.6.0'
+            python3 -m scripts.fasttrack58_019_lightgbm_real
+          else
+            python3 -m scripts.fasttrack58_exact_asset_admission --model "${{ matrix.model }}"
+          fi
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fasttrack58-${{ matrix.model }}-independent-evidence
+          path: |
+            build/fasttrack58/${{ matrix.model }}.json
+            build/fasttrack58/${{ matrix.model }}/report.json
+            build/fasttrack58/${{ matrix.model }}/seed-17.txt
+          if-no-files-found: warn
+          retention-days: 30
+  batch-gate:
+    if: always()
+    needs: [all21,candidates]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require 21-E0 audit and all 5 independent admission experiments to finish
+        env:
+          AUDIT: ${{ needs.all21.result }}
+          CANDIDATES: ${{ needs.candidates.result }}
+        run: |
+          test "$AUDIT" = success
+          test "$CANDIDATES" = success
