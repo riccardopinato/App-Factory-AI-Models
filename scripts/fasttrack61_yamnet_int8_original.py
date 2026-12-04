@@ -37,9 +37,9 @@ def mel_patch(wave):
     # Google YAMNet frontend: 25ms Hann STFT, 10ms hop, 64 mel bands,
     # 125..7500Hz and log offset .001, output first 96-frame patch.
     sr=16000
-    _,freqs,power=stft(wave,fs=sr,nperseg=400,noverlap=240,nfft=512,
+    freqs,_,spectrum=stft(wave,fs=sr,nperseg=400,noverlap=240,nfft=512,
                        boundary=None,padded=False)
-    spect=np.abs(power).T
+    spect=np.abs(spectrum).T
     # TF/Slaney-independent standard HTK mel triangles. Frontend fidelity
     # must be validated by semantic positive vs negative before E3.
     def hz_mel(x):return 1127.0*np.log1p(x/700.0)
