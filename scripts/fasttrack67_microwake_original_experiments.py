@@ -5,7 +5,7 @@ Official pinned ESPHome checkpoint, manifest and original C audio frontend.
 Original publisher labels experiment models minimally trained / unsupported.
 Lab positive clips are explicitly synthesized here using espeak-ng (NOT human).
 """
-import argparse,hashlib,json,subprocess,tempfile,wave
+import argparse,hashlib,io,json,math,subprocess,tempfile,wave
 from pathlib import Path
 import numpy as np
 from scripts.fasttrack49_wake_original_frontend import (
@@ -38,7 +38,15 @@ def speak(phrase,speed,voice):
   subprocess.run(["espeak-ng","-v",voice,"-s",str(speed),"-a","150",
                   "-w",str(path),phrase],check=True,capture_output=True,timeout=25)
   raw=path.read_bytes()
- pcm=pcm_from_wav(raw)
+ with wave.open(io.BytesIO(raw),"rb") as wav:
+  rate=wav.getframerate()
+  if wav.getnchannels()!=1 or wav.getsampwidth()!=2 or rate not in (16000,22050,24000,48000):
+   raise ValueError(f"unapproved espeak PCM rate/format: {rate}")
+  pcm=np.frombuffer(wav.readframes(wav.getnframes()),dtype="<i2").copy()
+ if rate!=16000:
+  from scipy.signal import resample_poly
+  g=math.gcd(rate,16000)
+  pcm=np.clip(np.rint(resample_poly(pcm.astype(np.float64),16000//g,rate//g)),-32768,32767).astype("<i2")
  pcm=np.concatenate([np.zeros(1600,dtype=np.int16),pcm,np.zeros(6400,dtype=np.int16)])
  return pcm,hashlib.sha256(raw).hexdigest()
 
