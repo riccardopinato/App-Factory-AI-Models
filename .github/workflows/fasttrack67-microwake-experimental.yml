@@ -1,0 +1,42 @@
+name: TinyAI FastTrack 6.7 four original microWakeWord experimental wake models
+on:
+  pull_request:
+    paths:
+      - "scripts/fasttrack67_microwake_original_experiments.py"
+      - ".github/workflows/fasttrack67-microwake-experimental.yml"
+      - "tests/test_fasttrack67_original_wake_experiments.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-experimental-audio:
+    name: TAI-006 / ${{ matrix.variant }} original C frontend and TFLite model
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        variant: [hey_home_assistant, okay_computer, choo_choo_homie, hey_peppa_pig]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install original C microfrontend and speech synth source
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends espeak-ng
+          python3 -m pip install --user --index-url https://pypi.org/simple 'numpy==1.26.4' 'tflite-runtime==2.14.0' 'pymicro-features==2.0.2' 'scipy==1.14.1'
+      - name: Verify original source commit and frozen family duplicate guard
+        run: python3 -m unittest discover -s tests -p test_fasttrack67_original_wake_experiments.py -v
+      - name: Run publisher original TFLite v2 graph against synthesized wake positives and original recorded negative controls
+        run: python3 -m scripts.fasttrack67_microwake_original_experiments --variant ${{ matrix.variant }}
+      - name: Archive original model integrity, real streaming inference and quality
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tai006-original-experimental-${{ matrix.variant }}
+          path: build/fasttrack67/${{ matrix.variant }}.json
+          retention-days: 30
+          if-no-files-found: warn
