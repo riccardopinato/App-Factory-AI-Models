@@ -2265,8 +2265,6 @@
       "source_rights_note": "Xiph source COPYING BSD-family notice; original model weights archive redistribution status not independently approved for monetized apps. HOLD.",
       "upstream_test_path": "scripts/rnnoise_real_speech_quality.py",
       "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47327305192",
-      "intake_status": "E3_XIPH_LINUX_NATIVE_REAL_SPEECH_CONSTRAINED",
-      "intake_reason": "Publisher immutable C source and model_version SHA256; exact original model weights + runtime under 10MB; real CPU denoising with 8 independent recorded speakers, two synthetic added noises each, positive quality gain 15/16, median +12.4445 dB. Narrow laboratory E3 only.",
       "source_type": "publisher_sha256",
       "source_sha256": "0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37",
       "source_artifact_url": "https://media.xiph.org/rnnoise/models/rnnoise_data-0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37.tar.gz",
