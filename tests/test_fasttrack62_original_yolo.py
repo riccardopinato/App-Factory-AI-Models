@@ -17,7 +17,7 @@ class OriginalNanoYOLOGates(unittest.TestCase):
     def test_source_has_disjoint_coco8_calibration_and_validation(self):
         code=(ROOT/"scripts/fasttrack62_yolo_int8_original.py").read_text()
         ast.parse(code)
-        for word in ('"coco8.yaml"','"train"','"val"','"map50"','"map"','"source_and_runtime_verified"'):
+        for word in ('"coco8.yaml"','"train"','"val"','"map50"','"map50_95"','"source_and_runtime_verified"'):
             self.assertIn(word,code)
         self.assertIn('"commercial_use_approved":False',code)
         self.assertIn('"promotion_authorized":False',code)
