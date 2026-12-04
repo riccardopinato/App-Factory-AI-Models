@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image
 import mediapipe as mp
 
-SOURCE_URL="https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_full_range_sparse/float16/1/blaze_face_full_range_sparse.tflite"
+SOURCE_URL="https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_full_range/float16/latest/blaze_face_full_range_sparse.tflite"
 SOURCE_SHA="2c3728e6da56f21e21a320433396fb06d40d9088f2247c05e5635a688d45dfe1"
 SOURCE_BYTES=676746
 PORTRAIT_URL="https://storage.googleapis.com/mediapipe-assets/portrait.jpg"
