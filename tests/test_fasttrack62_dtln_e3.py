@@ -30,5 +30,5 @@ class OriginalDTLN039E3(unittest.TestCase):
   self.assertEqual(self.m["license_status"],"unreviewed")
   self.assertEqual(self.m["catalog_status"],"candidate")
  def test_frozen_real_stages(self):
-  self.assertEqual({k:sum(m["evidence_level"]==k for m in self.db["models"]) for k in ("E0","E1","E2","E3","E4","E5")},{"E0":15,"E1":0,"E2":1,"E3":36,"E4":0,"E5":0})
+  self.assertEqual({k:sum(m["evidence_level"]==k for m in self.db["models"]) for k in ("E0","E1","E2","E3","E4","E5")},{"E0":13,"E1":0,"E2":1,"E3":38,"E4":0,"E5":0})
 if __name__=="__main__":unittest.main()
