@@ -110,6 +110,23 @@ def run(build_dir, destination):
     blob = repo / "weights_blob.bin"
     if not blob.is_file() or blob.stat().st_size < 1:
         raise ValueError("no original loadable weights blob")
+    # Count the actual x86_64 Linux runtime + embedded trained original model.
+    # The demo links Xiph's generated model into librnnoise; blob is a
+    # separately exported reproducibility proof, conservatively counted too.
+    lib=repo / ".libs/librnnoise.so"
+    binary=repo / "examples/.libs/rnnoise_demo"
+    if not lib.is_file() or not binary.is_file():
+        raise ValueError("the complete original native dynamic runtime is missing")
+    assets=[
+      {"path":"weights_blob.bin","bytes":blob.stat().st_size,"sha256":sha(blob)},
+      {"path":".libs/librnnoise.so","bytes":lib.stat().st_size,"sha256":sha(lib)},
+      {"path":"examples/.libs/rnnoise_demo","bytes":binary.stat().st_size,"sha256":sha(binary)}
+    ]
+    complete_bytes=sum(a["bytes"] for a in assets)
+    if not 0<complete_bytes<10_000_000:
+        raise ValueError(f"complete source model+Linux runtime pack violates 10MB cap: {complete_bytes}")
+    # Reproducible inventory SHA, not fake concatenated model-asset SHA.
+    pack_manifest_sha=hashlib.sha256(json.dumps(assets,sort_keys=True,separators=(",",":")).encode()).hexdigest()
     clips, dataset_bytes = source_clips()
     dest = destination.parent
     dest.mkdir(parents=True, exist_ok=True)
@@ -164,6 +181,9 @@ def run(build_dir, destination):
         "rnnoise_model_archive_sha256": MODEL_ARCHIVE_SHA,
         "weights_blob_bytes": blob.stat().st_size,
         "weights_blob_sha256": sha(blob),
+        "exact_linux_pack_assets": assets,
+        "complete_linux_pack_bytes": complete_bytes,
+        "complete_linux_pack_manifest_sha256": pack_manifest_sha,
         "google_source_archive_sha256": GOOGLE_SHA,
         "google_source_archive_bytes": dataset_bytes,
         "distinct_real_speakers": 8, "samples": len(records),
@@ -172,7 +192,7 @@ def run(build_dir, destination):
         "min_si_sdr_delta_db": min(deltas),
         "quality_gate_pass": bool(gate),
         "speech_tested": True,
-        "pack_model_and_runtime_verified_under_10mb": False,
+        "pack_model_and_runtime_verified_under_10mb": True,
         "ready_to_promote_E3": False,
         "limitations": "Linux native test 16 utterance/noise pairs; not Android, natural environmental noise, general speech or approved commercial use",
         "records": records
@@ -180,7 +200,8 @@ def run(build_dir, destination):
     destination.write_text(json.dumps(output,indent=2,sort_keys=True)+"\n")
     print(json.dumps({k:output[k] for k in (
        "model_id","distinct_real_speakers","samples","median_si_sdr_delta_db",
-       "positive_si_sdr_delta","quality_gate_pass","weights_blob_bytes")},sort_keys=True))
+       "positive_si_sdr_delta","quality_gate_pass","weights_blob_bytes",
+       "weights_blob_sha256","complete_linux_pack_bytes","complete_linux_pack_manifest_sha256")},sort_keys=True))
 
 
 def main():
