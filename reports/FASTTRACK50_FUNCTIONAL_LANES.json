@@ -5,10 +5,10 @@
   "factory_baseline": "44bdca48b0c27ee4692780ff666102dac2221b2b",
   "catalog_total": 52,
   "counts": {
-    "E0": 16,
+    "E0": 15,
     "E1": 0,
     "E2": 1,
-    "E3": 35,
+    "E3": 36,
     "E4": 0,
     "E5": 0
   },
@@ -343,10 +343,10 @@
       "lane": "audio",
       "model_count": 17,
       "counts": {
-        "E0": 6,
+        "E0": 5,
         "E1": 0,
         "E2": 1,
-        "E3": 10,
+        "E3": 11,
         "E4": 0,
         "E5": 0
       },
@@ -564,17 +564,16 @@
         {
           "id": "TAI-040",
           "category": "audio-denoising",
-          "stage": "E0",
+          "stage": "E3",
           "status": "candidate",
-          "source_pinned": false,
-          "pack_under_limit_verified": false,
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
           "android_device_tested": false,
           "commercial_rights_approved": false,
-          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "next_gate": "DIVERSE_NATURAL_NOISE_AND_FULL_RUNTIME_ANDROID_PACK_NOT_E4",
           "blockers": [
-            "pin_exact_checkpoint_and_source_hash",
-            "verify_complete_pack_under_10000000_bytes",
-            "execute_original_source_functional_inference",
+            "diverse_original_independent_naturally_noisy_speech_corpus",
+            "complete_android_runtime_pack_size",
             "real_ARM64_Android_device_benchmark",
             "exact_pack_commercial_rights_review",
             "consumer_app_integration_and_evidence"
