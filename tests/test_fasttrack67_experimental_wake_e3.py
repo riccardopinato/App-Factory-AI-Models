@@ -30,7 +30,7 @@ class ExperimentalOriginalWakeE3(unittest.TestCase):
   x=self.m;e=x["certification_evidence"]
   self.assertEqual(x["catalog_status"],"hold")
   self.assertEqual(e["publisher_support_status"],"EXPERIMENTAL_UNSUPPORTED")
-  self.assertIn("synthetic",x["certification_limits"])
+  self.assertIn("espeak-ng artificially synthesized",x["certification_limits"])
   self.assertIn("E3 only:",x["certification_scope"])
   self.assertFalse(x["device_tested"])
   self.assertFalse(x["consumer_integrated"])
