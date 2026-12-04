@@ -2243,15 +2243,15 @@
       "source_url": "https://github.com/xiph/rnnoise",
       "license": "unknown",
       "license_status": "unreviewed",
-      "evidence_level": "E0",
-      "size_note": "Wave 2: official Xiph source commit and model_version SHA256 pinned, but original compressed transport archive is >50MB (CI bounded read); not an eligible model-pack measurement. No unpacked compact weights, inference, E1 or commercial rights verified.",
+      "evidence_level": "E3",
+      "size_note": "E3 narrowly scoped Linux original Xiph RNNoise C engine: 8 real Google Speech Commands speakers x 2 noisy-mix conditions, 15/16 positive SI-SDR improvements; median +12.4445 dB. Original exact publisher SHA and source C build, 3,544,320B exported native weights. Complete conservative Linux proof-pack includes .so, executable and separately exported weights: 7,339,208B, SHA256 of verified manifest da37ae05... . Synthetic added noise; no natural noisy corpus, device, OEM, app or commercial license clearance.",
       "app_candidates": [
         "Notes-Ecosistema",
         "FrameLab"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 7339208,
+      "pack_sha256": "da37ae05b70cf8842b0449cea06d7595e1d77b1d21f52f50d17fb824b25579cc",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "hold",
@@ -2263,8 +2263,44 @@
       "rnnoise_official_archive_url": "https://media.xiph.org/rnnoise/models/rnnoise_data-0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37.tar.gz",
       "rnnoise_official_archive_expected_sha256": "0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37",
       "source_rights_note": "Xiph source COPYING BSD-family notice; original model weights archive redistribution status not independently approved for monetized apps. HOLD.",
-      "upstream_test_path": "scripts/rnnoise_source_discovery.py",
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47117357168"
+      "upstream_test_path": "scripts/rnnoise_real_speech_quality.py",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47327305192",
+      "intake_status": "E3_XIPH_LINUX_NATIVE_REAL_SPEECH_CONSTRAINED",
+      "intake_reason": "Publisher immutable C source and model_version SHA256; exact original model weights + runtime under 10MB; real CPU denoising with 8 independent recorded speakers, two synthetic added noises each, positive quality gain 15/16, median +12.4445 dB. Narrow laboratory E3 only.",
+      "source_type": "publisher_sha256",
+      "source_sha256": "0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37",
+      "source_artifact_url": "https://media.xiph.org/rnnoise/models/rnnoise_data-0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37.tar.gz",
+      "source_assets": [
+        {
+          "path": "weights_blob.bin (C-source-exported original RNNoise model)",
+          "bytes": 3544320,
+          "sha256": "1ad07b428be34c74d9678d05b3c387b73ccf0e6203a1a5f9ce58689b30b303c8"
+        }
+      ],
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47327305192",
+      "model_asset_kind": "publisher_original_RNNoise_C_native_weight_blob_plus_compiled_linux_DSP_runtime",
+      "test_scope": "Original publisher SHA-locked source/weights C native Linux denoising; eight distinct original Google 16kHz real recorded speech speakers, SHA-pinned Google 2026 mini Speech Commands source, each mixed with seeded white and low frequency noise and resampled 48kHz PCM16; real native frame run output with DSP startup/waveform alignment; independent clean-reference SI-SDR 15 positive of 16, median +12.4445 dB; original model+Linux binary+.so measured 7,339,208 B.",
+      "certification_scope": "E3 only: original Xiph RNNoise native C denoiser and weight files, SHA-256 authenticated publisher archive, compiled Linux CPU; eight genuine independent recorded source speakers with two deterministic synthetically-added noise conditions each; SI-SDR enhancement positive on 15/16, median +12.4445dB, complete conservative Linux model and runtime manifest 7,339,208B strictly below 10,000,000.",
+      "certification_limits": "Controlled synthetically-added noise, eight English original talkers and 16 laboratory measurements only, not a naturally noisy real-world corpus or a guarantee of speech enhancement in all conditions. DSP latency up to 15ms aligned using clean reference for scoring. Linux x86_64 compiled runtime, not Android ARM64, other OS/ABI, all dynamic system dependencies, live mic/audio latency, subjective MOS, memory, or power consumption. Original archive is much larger than the compact runtime and is build-time source, not shipped. No commercial redistribution rights decision or consumer E4/E5.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47327305192",
+        "source_pr_head_sha": "710a673e32dda143f9e08f148804a9ff90948328",
+        "test_artifact_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47327305192",
+        "method": "Cloned publisher Xiph rnnoise at Git commit 70f1d256acd4b34a572f999a05c87bf00b67730d; verified model_version and exact downloaded archive sha256; compiled original C and emitted loadable weights blob; ran native sample-frame denoiser on 8 different original Google speaker WAVs mixed with 2 seeded synthetic noise sources each, 16 independent paired SI-SDR scores; measured conservative runtime source pack.",
+        "original_model_source_commit": "70f1d256acd4b34a572f999a05c87bf00b67730d",
+        "original_model_archive_sha256": "0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37",
+        "source_dataset_sha256": "49650f2341b26d886b46b3f4fb8fed59e30300b17550f1ee4a768b3106cf93a0",
+        "distinct_real_speakers": 8,
+        "paired_quality_tests": 16,
+        "positive_si_sdr_improvements": 15,
+        "median_si_sdr_gain_db": 12.4445,
+        "verified_linux_pack_bytes": 7339208,
+        "verified_pack_manifest_sha256": "da37ae05b70cf8842b0449cea06d7595e1d77b1d21f52f50d17fb824b25579cc",
+        "exported_original_weights_bytes": 3544320,
+        "exported_original_weights_sha256": "1ad07b428be34c74d9678d05b3c387b73ccf0e6203a1a5f9ce58689b30b303c8",
+        "android_tested": false,
+        "commercial_rights_approved": false
+      }
     },
     {
       "id": "TAI-039",
