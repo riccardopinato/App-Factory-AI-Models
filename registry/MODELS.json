@@ -2358,21 +2358,78 @@
       "source_url": "https://github.com/breizhn/DTLN",
       "license": "unknown",
       "license_status": "unreviewed",
-      "evidence_level": "E0",
-      "size_note": "P1; INT8 candidate not a verified publisher checkpoint; 80KB-2MB claim unverified.",
+      "evidence_level": "E3",
+      "size_note": "E3 Linux narrow authentic publisher DTLN two-stage quantized weights 377,776+649,456=1,027,232 B; SHA-256 ordered pack manifest e9cbb98d...; 2 SHA-locked source-spoken command WAVs each tested with 3 seeded Gaussian-noise additions; original recurrent CPU DSP 512 frame/128 hop, original 384 sample overlap-add lag fixed; clean-reference SI-SDR improves in 6/6 cases by +4.36210 to +16.84833 dB. No natural-noise corpus, Android, redistribution rights, E4/E5.",
       "app_candidates": [
         "Notes-Ecosistema",
         "FrameLab"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 1027232,
+      "pack_sha256": "e9cbb98d621dea24ecb7d5927b6464656e09438ed708f034e2a22709f5384fe1",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "User proposal 2026-12-03: eight sub-10MB AI categories; unverified model family",
-      "kind": "unverified_user_proposal"
+      "kind": "unverified_user_proposal",
+      "source_repo": "breizhn/DTLN",
+      "source_commit": "1de1f15a8b5b7e1c44905618ff2ef70ca8277fbc",
+      "source_type": "publisher_sha256",
+      "source_assets": [
+        {
+          "path": "pretrained_model/model_quant_1.tflite",
+          "bytes": 377776,
+          "sha256": "5008c2121dbbf3fedd2a475985dac261a10a1fffc97fbacce6a6da1dc8c7ebf6"
+        },
+        {
+          "path": "pretrained_model/model_quant_2.tflite",
+          "bytes": 649456,
+          "sha256": "a8a18eebb642d589ae006c554d2d1c09ac1c300e45caf1f19c766d3391b762b4"
+        }
+      ],
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47339029076",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47339029076",
+      "upstream_test_path": "scripts/fasttrack62_dtln_384_original.py",
+      "model_asset_kind": "publisher_original_DTLN_two_stage_quantized_TFLite_weights",
+      "test_scope": "Two Google original SHA-pinned recorded YES and NO source WAVs (16kHz mono original), each with three seeded synthetic Gaussian noise levels 0.02/0.04/0.08; actual original two-stage recurrent TFLite INT8-weight model Linux CPU processing; original 512/128 DSP output aligned by architecture-only fixed 384 samples, without test-output optimized lag; SI-SDR improvement 6/6 positive (4.36210,6.36253,9.07894,11.76394,14.22934,16.84833 dB); exact two-stage model pack 1,027,232B, original checkpoint SHA256s verified.",
+      "certification_scope": "E3 only: publisher DTLN SHA-pinned original INT8-weight two-stage audio enhancement, both original streaming stateful graphs executed Linux CPU; clean-reference SI-SDR improves in 6/6 real prerecorded source-word / seeded-added-noise conditions, gain +4.36 to +16.85 dB; exact complete model-weight pack 1,027,232B, SHA256 ordered two-binary digest.",
+      "certification_limits": "Only two short original voice recordings with added Gaussian noise, six laboratory tests, not independent large speaker corpus, naturally noisy outdoor recordings, Italian, subjective speech MOS, general speech quality, commercial rights, ARM64 mobile, app integration, full native runtime libraries or E4/E5. The 1,027,232B figure includes both original quantized model weight files but excludes the native TFLite runtime; no assertion of fully INT8 signal/state I/O.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47339029076",
+        "source_pr_head_sha": "8168171d3309a8857422d4afb28d0ad7cc20322c",
+        "method": "Verified original breizhn/DTLN source commit and two exact original quantized weights SHA; executed publisher two-stage recurrent streaming CPU 512 frame/128 hop DSP; fixed analytically determined overlap-add latency 384 samples before scoring, no test-set delay optimization; two original SHA-locked recorded Google command WAVs with three reproducible synthetic noise levels each; 6/6 independently scored positive SI-SDR improvements; measured and hashed both weights.",
+        "publisher_source_commit": "1de1f15a8b5b7e1c44905618ff2ef70ca8277fbc",
+        "pack_manifest_sha256": "e9cbb98d621dea24ecb7d5927b6464656e09438ed708f034e2a22709f5384fe1",
+        "original_model_sha256s": [
+          "5008c2121dbbf3fedd2a475985dac261a10a1fffc97fbacce6a6da1dc8c7ebf6",
+          "a8a18eebb642d589ae006c554d2d1c09ac1c300e45caf1f19c766d3391b762b4"
+        ],
+        "original_model_bytes": [
+          377776,
+          649456
+        ],
+        "original_source_wav_sha256s": [
+          "b40e137a9d25bbdf135e03fa0f6bff4696d0bfc203aef8bc73b27c9428ba5a92",
+          "21e2b640385e4a751d480a87ae5a1633a6ff00e838b0e2ad48b22f8034e946d8"
+        ],
+        "original_speech_count": 2,
+        "paired_noise_conditions": 6,
+        "positive_si_sdr_gains": 6,
+        "si_sdr_gain_db": [
+          4.3621,
+          6.36253,
+          9.07894,
+          11.76394,
+          14.22934,
+          16.84833
+        ],
+        "fixed_dsp_delay_samples": 384,
+        "android_tested": false,
+        "commercial_rights_approved": false
+      },
+      "source_artifact_url": "https://raw.githubusercontent.com/breizhn/DTLN/1de1f15a8b5b7e1c44905618ff2ef70ca8277fbc/pretrained_model/model_quant_1.tflite",
+      "source_sha256": "5008c2121dbbf3fedd2a475985dac261a10a1fffc97fbacce6a6da1dc8c7ebf6"
     },
     {
       "id": "TAI-040",
