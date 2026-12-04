@@ -30,4 +30,4 @@ La licenza del codice di origine non autorizza automaticamente il riuso commerci
 - [Run diagnostico iniziale](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47326965541)
 - [Run definitivo CI con dimensione pack e misure](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47327305192)
 
-**Risultato conteggio (coorte congelata 52): 19 E0, 0 E1, 1 E2, 32 E3, 0 E4/E5.** Nessun altro modello è stato promosso dalla sola presenza del workflow.
+**Conteggio immediatamente dopo questo singolo E3: 19 E0, 0 E1, 1 E2, 32 E3.** Il successivo E3 TAI-003 porta il conteggio corrente a **18 E0, 1 E2, 33 E3**. Nessun altro modello è stato promosso dalla sola presenza del workflow.
