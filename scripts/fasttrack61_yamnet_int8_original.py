@@ -75,7 +75,7 @@ def run(output):
     shape=tuple(inp["shape"])
     if inp["dtype"] not in (np.int8,np.uint8) or inp["quantization"][0]<=0:
         raise ValueError("not genuine quantized YAMNet INT8 input")
-    if len(shape)!=4 or 96 not in shape or 64 not in shape:
+    if len(shape) not in (3,4) or 96 not in shape or 64 not in shape:
         raise ValueError(f"unexpected mel-patch input {shape}")
     if out["shape"][-1]!=521 or out["dtype"] not in (np.int8,np.uint8):
         raise ValueError("not genuine quantized YAMNet class output")
@@ -86,7 +86,8 @@ def run(output):
         qscale,qzero=inp["quantization"]
         x=np.round(patch/qscale+qzero)
         x=np.clip(x,-128,127).astype(np.int8) if inp["dtype"]==np.int8 else np.clip(x,0,255).astype(np.uint8)
-        if shape==(1,96,64,1):x=x[None,:,:,None]
+        if shape==(1,96,64):x=x[None,:,:]
+        elif shape==(1,96,64,1):x=x[None,:,:,None]
         elif shape==(1,1,96,64):x=x[None,None,:,:]
         else:raise ValueError(f"unknown mel patch layout {shape}")
         interp.set_tensor(inp["index"],x);interp.invoke()
