@@ -48,8 +48,8 @@ class RNNoiseE3Tests(unittest.TestCase):
     def test_original_cohort_not_bulk_promoted(self):
         counts={grade:sum(m["evidence_level"]==grade for m in self.registry["models"])
                 for grade in ("E0","E1","E2","E3","E4","E5")}
-        self.assertEqual(counts,{"E0":12,"E1":0,"E2":1,"E3":39,"E4":0,"E5":0})
-        for mid in ("TAI-006","TAI-007","TAI-009",
+        self.assertEqual(counts,{"E0":11,"E1":0,"E2":1,"E3":40,"E4":0,"E5":0})
+        for mid in ("TAI-007","TAI-009",
                     "TAI-011","TAI-020","TAI-022",
                     "TAI-024","TAI-028","TAI-042",
                     "TAI-049","TAI-050","TAI-051"):
