@@ -8,8 +8,10 @@ class DTLN039SourceContract(unittest.TestCase):
     def test_strict_original_E0_not_forced_certified(self):
         data=json.loads((ROOT/"registry/MODELS.json").read_text())
         model=next(x for x in data["models"] if x["id"]=="TAI-039")
-        self.assertEqual(model["evidence_level"],"E0")
-        self.assertFalse(model["inference_tested"])
+        self.assertEqual(model["evidence_level"],"E3")
+        self.assertTrue(model["inference_tested"])
+        self.assertEqual(model["pack_verified_bytes"],1027232)
+        self.assertEqual(model["certification_evidence"]["source_pr_head_sha"],"8168171d3309a8857422d4afb28d0ad7cc20322c")
 
     def test_fixed_source_architecture_latency_and_no_test_search(self):
         code=(ROOT/"scripts/fasttrack62_dtln_384_original.py").read_text()
