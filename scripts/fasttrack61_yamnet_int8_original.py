@@ -108,7 +108,7 @@ def run(output):
       "full_original_pack_bytes":size,
       "source_wav_sha256":SOURCE_SHA,"source_wav_bytes":source_bytes,
       "original_cat_and_silence_cpu_inference":True,
-      "input_shape":list(shape),"input_dtype":str(inp["dtype"]),
+      "input_shape":[int(x) for x in shape],"input_dtype":str(inp["dtype"]),
       "output_dtype":str(out["dtype"]),"scores":scores,
       "quality_gate_pass":bool(gate),
       "frontend_accuracy_held_out":False,
