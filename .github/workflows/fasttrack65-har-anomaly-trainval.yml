@@ -1,0 +1,47 @@
+name: TinyAI FastTrack 6.5 original HAR anomaly INT8 subject-disjoint training-only calibration
+on:
+  pull_request:
+    paths:
+      - "scripts/fasttrack65_har_anomaly_trainval.py"
+      - ".github/workflows/fasttrack65-har-anomaly-trainval.yml"
+      - "tests/test_fasttrack65_har_trainval_contract.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  true-unsupervised-anomaly-int8:
+    name: TAI-020 original UCI subject-disjoint ${{ matrix.variant }} INT8 autoencoder
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        variant: [compact, wide]
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install original UCI HAR source model training and independent INT8 CPU inference
+        run: python3 -m pip install --user --index-url https://pypi.org/simple 'numpy==1.26.4' 'scikit-learn==1.5.2' 'tensorflow-cpu==2.15.1' 'scipy==1.14.1'
+      - name: Verify subject-disjoint train-only threshold and anti-leakage contract
+        run: python3 -m unittest discover -s tests -p test_fasttrack65_har_trainval_contract.py -v
+      - name: Train unsupervised original HAR walking only and score held-out nine source subjects
+        run: python3 -m scripts.fasttrack65_har_anomaly_trainval --variant ${{ matrix.variant }}
+        env:
+          TF_NUM_INTEROP_THREADS: "2"
+          TF_NUM_INTRAOP_THREADS: "2"
+          OMP_NUM_THREADS: "2"
+          OPENBLAS_NUM_THREADS: "2"
+      - name: Archive separate original source/pack and untouched official heldout subject scores
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tai020-original-uci-har-${{ matrix.variant }}-int8
+          path: |
+            build/fasttrack65/${{ matrix.variant }}/report.json
+            build/fasttrack65/${{ matrix.variant }}/model_int8.tflite
+            build/fasttrack65/${{ matrix.variant }}/preprocess.json
+          retention-days: 30
+          if-no-files-found: warn
