@@ -299,20 +299,20 @@
     },
     {
       "id": "TAI-005",
-      "name": "MediaPipe Face Detection",
+      "name": "MediaPipe BlazeFace sparse full-range float16 Face Detection",
       "category": "vision-face",
-      "source_url": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector",
+      "source_url": "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_full_range/float16/latest/blaze_face_full_range_sparse.tflite",
       "license": "unknown",
       "license_status": "unreviewed",
-      "evidence_level": "E0",
-      "size_note": "exact variant + all assets + redistribution review",
+      "evidence_level": "E3",
+      "size_note": "E3 strict scoped Linux MediaPipe original BlazeFace sparse full-range float16 676746-byte original Google checksum verified in both official Google GCS and mediapipe 0.10.21 built-in wheel. Original legacy full-range CPU graph detects 1 face from SHA256-authenticated original Google 1024x820 portrait (confidence .914595), 0 on all white, 0 on all black. Distinct from TAI-035 short-range model SHA b4578f... No physical Android, demographic accuracy, redistribution rights, E4/E5.",
       "app_candidates": [
         "Android Omni Cleaner",
         "FrameLab"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 676746,
+      "pack_sha256": "2c3728e6da56f21e21a320433396fb06d40d9088f2247c05e5635a688d45dfe1",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
@@ -323,7 +323,46 @@
       "intake_reviewed_at": "2026-12-03",
       "related_model_ids": [
         "TAI-035"
-      ]
+      ],
+      "aliases": [
+        "MediaPipe Face Detection"
+      ],
+      "source_type": "publisher_sha256",
+      "source_sha256": "2c3728e6da56f21e21a320433396fb06d40d9088f2247c05e5635a688d45dfe1",
+      "source_artifact_url": "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_full_range/float16/latest/blaze_face_full_range_sparse.tflite",
+      "source_assets": [
+        {
+          "path": "face_detection_full_range_sparse.tflite",
+          "bytes": 676746,
+          "sha256": "2c3728e6da56f21e21a320433396fb06d40d9088f2247c05e5635a688d45dfe1"
+        }
+      ],
+      "model_asset_kind": "original_Google_MediaPipe_BLAZEFACE_FULL_RANGE_sparse_float16_independent_of_SHORT_RANGE_TAI035",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47347072761",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47347072761",
+      "upstream_test_path": "scripts/fasttrack66_full_range_sparse_face.py",
+      "test_scope": "One genuine original Google portrait.jpg 1024x820 SHA a6f11ef..., 1 labeled face detected with score .9145947, two fixed synthetic solid-white and solid-black 256x256 no-face examples each 0; original MediaPipe legacy FaceDetection(model_selection=1) full-range sparse graph CPU, actual bundled TFLite exactly byte-identified with official Google GCS sparse full-range asset sha256 2c3728e6..., model 676746B. Distinct from E3 TAI-035 short-range sha256 b4578f... .",
+      "certification_scope": "E3 only: distinct original Google MediaPipe BlazeFace Sparse Full Range float16 face detector, exact source checksum 2c3728e6... for 676746B binary, executed original full-range detector CPU on one publisher SHA-pinned photographic face positive and two synthetic no-face negative controls. Original short-range TAI-035 remains independent.",
+      "certification_limits": "One source-labeled portrait plus two synthetically empty images only; cannot claim precision/recall on diverse people, distance categories, skin tones, masks, real negative photos, video/camera realtime, identity authentication, commercial rights, ARM64 Android phone compatibility, E4 or E5. Whole MediaPipe runtime and app packaging excluded from model binary size. Original sparse full range must be loaded via correct full-range legacy graph; MediaPipe Tasks short-range graph cannot decode its anchors.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47347072761",
+        "source_pr_head_sha": "eae339eab5845abbd907041b25e9bf43e766f6bd",
+        "method": "Download exact Google GCS original sparse full-range source and verify SHA256; inspect independent original Mediapipe wheel 0.10.21 built-in 676746-byte same SHA model; execute legacy full-range FaceDetection(model_selection=1) real CPU inference original Google SHA-pinned portrait plus 2 synthetic empty controls, capture face confidence, independent of short-range TAI035.",
+        "original_gcs_sha256": "2c3728e6da56f21e21a320433396fb06d40d9088f2247c05e5635a688d45dfe1",
+        "original_wheel_model_sha256": "2c3728e6da56f21e21a320433396fb06d40d9088f2247c05e5635a688d45dfe1",
+        "original_model_bytes": 676746,
+        "executed_model_matches_gcs": true,
+        "executed_mediapipe_version": "0.10.21",
+        "portrait_source_sha256": "a6f11efaa834706db23f275b6115058fa87fc7f14362681e6abe14e82749de3e",
+        "actual_face_count": 1,
+        "face_score": 0.9145947098731995,
+        "white_blank_false_faces": 0,
+        "black_blank_false_faces": 0,
+        "existing_distinct_short_range_TAI035_SHA256": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f",
+        "quality_gate_pass": true,
+        "android_tested": false,
+        "commercial_rights_approved": false
+      }
     },
     {
       "id": "TAI-006",

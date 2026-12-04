@@ -35,7 +35,7 @@ class DeepFilterNet3E3Evidence(unittest.TestCase):
   self.assertEqual(x["catalog_status"],"candidate")
  def test_only_one_new_promoted(self):
   counts={k:sum(m["evidence_level"]==k for m in self.db["models"]) for k in ("E0","E1","E2","E3","E4","E5")}
-  self.assertEqual(counts,{"E0":13,"E1":0,"E2":1,"E3":38,"E4":0,"E5":0})
+  self.assertEqual(counts,{"E0":12,"E1":0,"E2":1,"E3":39,"E4":0,"E5":0})
   self.assertEqual(next(x for x in self.db["models"] if x["id"]=="TAI-010")["evidence_level"],"E3")
   self.assertEqual(next(x for x in self.db["models"] if x["id"]=="TAI-014")["evidence_level"],"E3")
 if __name__=="__main__":unittest.main()

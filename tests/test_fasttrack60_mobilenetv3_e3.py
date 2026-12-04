@@ -44,7 +44,7 @@ class ArmMobileNetE3Tests(unittest.TestCase):
     def test_only_two_actual_promotions_in_original_remaining_20(self):
         grades={level:sum(m["evidence_level"]==level for m in self.db["models"])
                 for level in ("E0","E1","E2","E3","E4","E5")}
-        self.assertEqual(grades,{"E0":13,"E1":0,"E2":1,"E3":38,"E4":0,"E5":0})
+        self.assertEqual(grades,{"E0":12,"E1":0,"E2":1,"E3":39,"E4":0,"E5":0})
 
 if __name__=="__main__":
     unittest.main()
