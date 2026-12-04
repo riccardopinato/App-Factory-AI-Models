@@ -76,6 +76,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-path",required=True)
     parser.add_argument("--build-dir",default="build/arm64-cpu-benchmark")
+    parser.add_argument("--target-abi", choices=["android-arm64", "android-x64"], default="android-arm64")
     args=parser.parse_args()
     model=Path(args.model_path).resolve()
     data=model.read_bytes()
@@ -91,11 +92,12 @@ def main():
     if "minSdk = flutter.minSdkVersion" not in config:
         raise ValueError("unrecognized Flutter Android minSdk syntax")
     gradle.write_text(config.replace("minSdk = flutter.minSdkVersion","minSdk = 26"),encoding="utf-8")
-    command=["flutter","build","apk","--release","--target-platform","android-arm64","--split-per-abi"]
+    command=["flutter","build","apk","--release","--target-platform",args.target_abi,"--split-per-abi"]
     execute(command,app)
-    apk=app/"build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"
+    apk_name = "app-arm64-v8a-release.apk" if args.target_abi == "android-arm64" else "app-x86_64-release.apk"
+    apk=app/"build/app/outputs/flutter-apk"/apk_name
     baseline=details(apk)
-    shutil.copy2(apk,root/"baseline-arm64-release.apk")
+    shutil.copy2(apk,root/("baseline-"+args.target_abi+"-release.apk"))
     gradle.write_text(gradle.read_text(encoding="utf-8")+
                       '\ndependencies {\n    implementation("'+CPU_RUNTIME+'")\n}\n',encoding="utf-8")
     activity=app/"android/app/src/main/kotlin/com/example/tinyai_smoke/MainActivity.kt"
@@ -104,12 +106,62 @@ def main():
     asset=app/"android/app/src/main/assets/micro_speech_quantized.tflite"
     asset.parent.mkdir(parents=True,exist_ok=True)
     asset.write_bytes(data)
+    # Only the ML variant invokes the bridge. The baseline above stays unchanged.
+    # This app logs an unambiguous machine-readable result after a real Android launch.
+    # Synthetic all-zero tensor input is a graph smoke, never a keyword-accuracy test.
+    dart=app/"lib/main.dart"
+    dart.write_text("""import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+void main() => runApp(const TinyAiProbe());
+
+class TinyAiProbe extends StatefulWidget {
+  const TinyAiProbe({super.key});
+  @override
+  State<TinyAiProbe> createState() => _TinyAiProbeState();
+}
+
+class _TinyAiProbeState extends State<TinyAiProbe> {
+  String status = 'STARTING';
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      const bridge = MethodChannel('tinyai_cpu_probe');
+      try {
+        final sw = Stopwatch()..start();
+        final result = await bridge.invokeMapMethod<String, dynamic>('infer')
+            .timeout(const Duration(seconds: 15));
+        sw.stop();
+        final input = result?['inputBytes'];
+        final output = result?['outputBytes'];
+        final model = result?['modelBytes'];
+        if (input is! int || input <= 0 ||
+            output is! int || output <= 0 || model != 18800) {
+          throw StateError('invalid native response: $result');
+        }
+        final marker = 'TINYAI_ANDROID_INFER_OK input=$input output=$output model=$model latencyMs=${sw.elapsedMilliseconds}';
+        debugPrint(marker);
+        if (mounted) setState(() => status = marker);
+      } catch (e) {
+        final marker = 'TINYAI_ANDROID_INFER_FAIL $e';
+        debugPrint(marker);
+        if (mounted) setState(() => status = marker);
+      }
+    });
+  }
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    home: Scaffold(body: Center(child: Text(status, textDirection: TextDirection.ltr))),
+  );
+}
+""",encoding="utf-8")
     execute(command,app)
     variant=details(apk)
     delta=variant["bytes"]-baseline["bytes"]
     if delta<=MODEL_BYTES:
         raise ValueError("runtime not present or release shrinker eliminated dependency")
-    report={"result":"ARM64_RELEASE_APKS_BUILT_NOT_HARDWARE_INFERENCE",
+    report={"result":"RELEASE_APKS_BUILT_NOT_HARDWARE_INFERENCE","target_abi":args.target_abi,
             "model_id":"TAI-013","model_bytes":MODEL_BYTES,"model_sha256":MODEL_SHA,
             "runtime":CPU_RUNTIME,"baseline":baseline,"cpu_runtime_plus_model":variant,
             "delta_bytes":delta,"delta_excluding_model_bytes":delta-MODEL_BYTES,

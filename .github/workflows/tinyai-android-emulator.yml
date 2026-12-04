@@ -1,0 +1,59 @@
+name: TinyAI Android emulator CPU inference gate
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/measure_arm64_runtime.py'
+      - 'scripts/check_android_emulator_inference.py'
+      - 'scripts/run_android_emulator_inference.sh'
+      - 'tests/test_android_emulator_inference.py'
+      - '.github/workflows/tinyai-android-emulator.yml'
+permissions:
+  contents: read
+jobs:
+  emulator-cpu-inference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          cache: true
+      - name: Validate fail-closed log evaluator
+        run: python3 -m unittest discover -s tests -p test_android_emulator_inference.py -v
+      - name: Download SHA-pinned official Micro Speech source pack
+        run: python3 -m scripts.fetch_source_pack --model-id TAI-013 --output-dir build/source-tai013
+      - name: Build isolated Android x86_64 RELEASE APK with callable Kotlin bridge
+        run: |
+          python3 -m scripts.measure_arm64_runtime \
+            --model-path build/source-tai013/assets/micro_speech_quantized.tflite \
+            --target-abi android-x64 \
+            --build-dir build/android-x64-emulator
+      - name: Enable KVM access for Android Emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Boot verified Android emulator and execute the compiled app
+        uses: reactivecircus/android-emulator-runner@1dcd0090116d15e7c562f8db72807de5e036a4ed # v2.34.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
+          disable-animations: true
+          script: bash scripts/run_android_emulator_inference.sh
+      - name: Persist measurement and evidence without redistributing model or APK
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tinyai-android-emulator-evidence
+          path: |
+            build/android-x64-emulator/report.json
+            build/android-x64-emulator/emulator-inference-report.json
+            build/android-x64-emulator/emulator-boot.log
+            build/android-x64-emulator/emulator-logcat.txt
+          retention-days: 14
+          if-no-files-found: warn
