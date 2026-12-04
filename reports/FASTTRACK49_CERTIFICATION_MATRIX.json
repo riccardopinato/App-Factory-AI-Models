@@ -423,7 +423,7 @@
       "commercial_rights_approved": false,
       "consumer_integrated": false,
       "gaps": [
-        "independent_external_wine_dataset_generalization",
+        "independent_representative_positive_negative_quality_benchmark",
         "real_ARM64_Android_device_benchmark",
         "exact_pack_commercial_rights_review",
         "consumer_app_integration_and_evidence"
