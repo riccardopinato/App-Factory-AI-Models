@@ -3,19 +3,73 @@ on:
   pull_request:
     paths:
       - 'scripts/fasttrack56_*.py'
+      - 'scripts/fasttrack57_select_models.py'
+      - 'tests/test_fasttrack57_incremental_selector.py'
+      - 'registry/MODELS.json'
       - '.github/workflows/fasttrack56-five-real-models.yml'
       - 'docs/FASTTRACK56_FIVE_REAL_MODELS.md'
   workflow_dispatch:
+    inputs:
+      models:
+        description: "all or comma-separated TAI-012,TAI-018,TAI-020,TAI-021,TAI-023"
+        type: string
+        required: false
+        default: all
+concurrency:
+  group: fasttrack56-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
+  select:
+    name: Cheap diff planner + 9 selector regression tests
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.choose.outputs.matrix }}
+      count: ${{ steps.choose.outputs.count }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.11'
+      - name: Validate incremental routing independently of expensive training
+        run: python3 -m unittest -v tests.test_fasttrack57_incremental_selector
+      - name: Resolve actual PR diff or explicit manual selection
+        id: choose
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          MANUAL_MODELS: ${{ inputs.models }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT" == pull_request ]]; then
+            [[ -n "$BASE_SHA" && -n "$HEAD_SHA" ]] || exit 3
+            git cat-file -e "$BASE_SHA^{commit}"
+            git cat-file -e "$HEAD_SHA^{commit}"
+            git diff --name-only "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/changed.txt"
+            python3 -m scripts.fasttrack57_select_models \
+              --event pull_request \
+              --changed-files-file "$RUNNER_TEMP/changed.txt" \
+              --github-output "$GITHUB_OUTPUT"
+          else
+            python3 -m scripts.fasttrack57_select_models \
+              --event workflow_dispatch \
+              --manual-models "${MANUAL_MODELS:-all}" \
+              --github-output "$GITHUB_OUTPUT"
+          fi
+          echo "Selected source-dependent models, NOT evidence-certified" >> "$GITHUB_STEP_SUMMARY"
   original-model-training:
-    name: Five parallel original model quality gates / ${{ matrix.model }}
+    name: Original model quality gate / ${{ matrix.model }}
+    needs: [select]
+    if: needs.select.outputs.count != '0'
     strategy:
       fail-fast: false
       max-parallel: 5
-      matrix:
-        model: [TAI-012, TAI-018, TAI-020, TAI-021, TAI-023]
+      matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -56,11 +110,22 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
   batch-gate:
-    needs: [original-model-training]
+    needs: [select, original-model-training]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: All 5 independent training experiments must complete without errors
+      - name: Only affected independent jobs must PASS; documented no-op accepted
         env:
           MATRIX_RESULT: ${{ needs.original-model-training.result }}
-        run: test "$MATRIX_RESULT" = success
+          SELECTED_COUNT: ${{ needs.select.outputs.count }}
+          PLANNER_RESULT: ${{ needs.select.result }}
+        run: |
+          set -euo pipefail
+          test "$PLANNER_RESULT" = success
+          if [[ "$SELECTED_COUNT" == 0 ]]; then
+            echo "No model source changes: zero model retrainings, central catalog audit remains responsible for model evidence"
+            test "$MATRIX_RESULT" = skipped
+          else
+            echo "$SELECTED_COUNT model-specific source gates selected"
+            test "$MATRIX_RESULT" = success
+          fi
