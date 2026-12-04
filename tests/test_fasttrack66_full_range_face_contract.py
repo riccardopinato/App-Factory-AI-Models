@@ -6,10 +6,10 @@ class GoogleOriginalFullRangeSourceContract(unittest.TestCase):
   db=json.loads((ROOT/"registry/MODELS.json").read_text())
   x=next(m for m in db["models"] if m["id"]=="TAI-005")
   other=next(m for m in db["models"] if m["id"]=="TAI-035")
-  self.assertEqual(x["evidence_level"],"E0")
+  self.assertEqual(x["evidence_level"],"E3")
   self.assertEqual(other["evidence_level"],"E3")
-  self.assertIsNone(x["pack_verified_bytes"])
-  self.assertFalse(x["inference_tested"])
+  self.assertEqual(x["pack_verified_bytes"],676746)
+  self.assertTrue(x["inference_tested"])
  def test_actual_different_publisher_full_range_no_short_range_asset_reuse(self):
   s=(ROOT/"scripts/fasttrack66_full_range_sparse_face.py").read_text()
   ast.parse(s)
