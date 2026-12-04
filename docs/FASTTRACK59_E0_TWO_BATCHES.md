@@ -65,3 +65,32 @@ Sources: [FastTrack 5.8 E0 review](FASTTRACK58_ALL21_E0_RESULTS.md)
 and [Golden Single-Donor Capability Admission](https://github.com/riccardopinato/App-Factory-Core/blob/814302aedbe1c2de8b7890b7a901ecb7211ef47e/golden/governance/GOLDEN_SINGLE_DONOR_CAPABILITY_ADMISSION_v1.txt).
 
 **Actual promotions from this branch at creation: 0.**
+
+## Wave 5.9b — TAI-038 original native RNNoise inference experiment
+
+The batch-2 candidate TAI-038 now has an independent *functional*
+GitHub Actions lane `rnnoise-original-native-inference`:
+
+- clone original `xiph/rnnoise` at fixed
+  `70f1d256acd4b34a572f999a05c87bf00b67730d`;
+- `autogen.sh` fetches publisher model archive whose SHA-256 must equal
+  `0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37`;
+- native Autotools C compilation, emit independently readable
+  `weights_blob.bin`, record its actual byte length and digest;
+- **execute** upstream `examples/rnnoise_demo` on reproducible 48-kHz
+  PCM16 samples with mixed harmonic/noise signal and a noise-only negative,
+  assert exact output length and non-identical output, capture RMS/peak/hash;
+- retain CI result `tai-038-native-inference-diagnostic` as JSON artifact.
+
+The scripted input is SYNTHETIC. This can demonstrate original native
+graph/DSP execution, *if and only if the workflow actually passes*; it
+cannot establish enhancement on human speech, perceptual fidelity, enough
+independent positive/negative data, the full runtime package size, commercial
+redistribution or Android behavior. Accordingly TAI-038 remains E0/HOLD
+until evidence for all required E3 gates exists.
+
+Technical sources:
+- [Xiph original README](https://github.com/xiph/rnnoise/blob/70f1d256acd4b34a572f999a05c87bf00b67730d/README)
+- [Pinned model_version](https://github.com/xiph/rnnoise/blob/70f1d256acd4b34a572f999a05c87bf00b67730d/model_version)
+- [Original loadable weights writer](https://github.com/xiph/rnnoise/blob/70f1d256acd4b34a572f999a05c87bf00b67730d/src/write_weights.c)
+
