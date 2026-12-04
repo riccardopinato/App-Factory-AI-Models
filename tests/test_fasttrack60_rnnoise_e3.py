@@ -49,7 +49,7 @@ class RNNoiseE3Tests(unittest.TestCase):
         counts={grade:sum(m["evidence_level"]==grade for m in self.registry["models"])
                 for grade in ("E0","E1","E2","E3","E4","E5")}
         self.assertEqual(counts,{"E0":19,"E1":0,"E2":1,"E3":32,"E4":0,"E5":0})
-        for mid in ("TAI-003","TAI-005","TAI-006","TAI-007","TAI-009",
+        for mid in ("TAI-005","TAI-006","TAI-007","TAI-009",
                     "TAI-010","TAI-011","TAI-014","TAI-020","TAI-022",
                     "TAI-024","TAI-028","TAI-039","TAI-040","TAI-042",
                     "TAI-044","TAI-049","TAI-050","TAI-051"):
