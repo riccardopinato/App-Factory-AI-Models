@@ -10,9 +10,12 @@ class FastTrack50RealCampaigns(unittest.TestCase):
         self.assertEqual(set(LANES), {"vision","audio","text","ocr","generative","sensor"})
 
     def test_exact_candidates_are_E0_or_VAD_E2(self):
-        for mid in ("TAI-028","TAI-018"):
+        for mid in ("TAI-028",):
             self.assertEqual(model_row(mid)["evidence_level"],"E0")
         self.assertEqual(model_row("TAI-025")["evidence_level"],"E3")
+        for mid in ("TAI-012","TAI-018","TAI-021","TAI-023"):
+            self.assertEqual(model_row(mid)["evidence_level"],"E3")
+        self.assertEqual(model_row("TAI-020")["evidence_level"],"E0")
         self.assertEqual(model_row("TAI-016")["evidence_level"],"E3")
         self.assertEqual(model_row("TAI-017")["evidence_level"],"E3")
         self.assertEqual(model_row("TAI-030")["evidence_level"],"E2")
