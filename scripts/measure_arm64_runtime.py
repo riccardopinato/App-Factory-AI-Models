@@ -76,6 +76,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-path",required=True)
     parser.add_argument("--build-dir",default="build/arm64-cpu-benchmark")
+    parser.add_argument("--target-abi", choices=["android-arm64", "android-x64"], default="android-arm64")
     args=parser.parse_args()
     model=Path(args.model_path).resolve()
     data=model.read_bytes()
@@ -91,11 +92,12 @@ def main():
     if "minSdk = flutter.minSdkVersion" not in config:
         raise ValueError("unrecognized Flutter Android minSdk syntax")
     gradle.write_text(config.replace("minSdk = flutter.minSdkVersion","minSdk = 26"),encoding="utf-8")
-    command=["flutter","build","apk","--release","--target-platform","android-arm64","--split-per-abi"]
+    command=["flutter","build","apk","--release","--target-platform",args.target_abi,"--split-per-abi"]
     execute(command,app)
-    apk=app/"build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"
+    apk_name = "app-arm64-v8a-release.apk" if args.target_abi == "android-arm64" else "app-x86_64-release.apk"
+    apk=app/"build/app/outputs/flutter-apk"/apk_name
     baseline=details(apk)
-    shutil.copy2(apk,root/"baseline-arm64-release.apk")
+    shutil.copy2(apk,root/("baseline-"+args.target_abi+"-release.apk"))
     gradle.write_text(gradle.read_text(encoding="utf-8")+
                       '\ndependencies {\n    implementation("'+CPU_RUNTIME+'")\n}\n',encoding="utf-8")
     activity=app/"android/app/src/main/kotlin/com/example/tinyai_smoke/MainActivity.kt"
@@ -159,7 +161,7 @@ class _TinyAiProbeState extends State<TinyAiProbe> {
     delta=variant["bytes"]-baseline["bytes"]
     if delta<=MODEL_BYTES:
         raise ValueError("runtime not present or release shrinker eliminated dependency")
-    report={"result":"ARM64_RELEASE_APKS_BUILT_NOT_HARDWARE_INFERENCE",
+    report={"result":"RELEASE_APKS_BUILT_NOT_HARDWARE_INFERENCE","target_abi":args.target_abi,
             "model_id":"TAI-013","model_bytes":MODEL_BYTES,"model_sha256":MODEL_SHA,
             "runtime":CPU_RUNTIME,"baseline":baseline,"cpu_runtime_plus_model":variant,
             "delta_bytes":delta,"delta_excluding_model_bytes":delta-MODEL_BYTES,
