@@ -1,0 +1,38 @@
+name: TinyAI FastTrack 6.7 TAI-007 exact Google YAMNet mel frontend vs distinct INT8 model
+on:
+  pull_request:
+    paths:
+      - "scripts/fasttrack67_yamnet_exact_google_frontend.py"
+      - ".github/workflows/fasttrack67-yamnet-exact-google.yml"
+      - "tests/test_fasttrack67_yamnet_exact_source.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-google-mel-source-real-cat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install original TensorFlow Google mel frontend and distinct INT8 TFLite runtime
+        run: |
+          python3 -m pip install --user --index-url https://pypi.org/simple 'numpy==1.26.4' 'tensorflow-cpu==2.15.1' 'tflite-runtime==2.14.0' 'scipy==1.14.1' 'huggingface_hub==0.36.0'
+      - name: Source and unchanged E0 grade contract
+        run: python3 -m unittest discover -s tests -p test_fasttrack67_yamnet_exact_source.py -v
+      - name: Original published Google signal frontend, quantized YAMNet and real recorded cat-versus-words
+        run: python3 -m scripts.fasttrack67_yamnet_exact_google_frontend
+        env:
+          TF_NUM_INTRAOP_THREADS: "2"
+          TF_NUM_INTEROP_THREADS: "2"
+          OMP_NUM_THREADS: "2"
+      - name: Preserve exact original source SHA+model and real recorded classification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tai007-original-int8-google-exact-mel-real-audio
+          path: build/fasttrack67-yamnet/exact_google_mel.json
+          retention-days: 30
+          if-no-files-found: warn
