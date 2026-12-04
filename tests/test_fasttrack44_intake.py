@@ -18,12 +18,17 @@ class FastTrack44TriageTests(unittest.TestCase):
             "TAI-016": "SOURCE_PINNED_LAB_INT8_E3_NARROW_LINUX_CPU",
             "TAI-017": "SOURCE_PINNED_LAB_INT8_E3_NARROW_LINUX_CPU",
             "TAI-027": "EXACT_SOURCE_PACK_E3_SINGLE_REAL_DEMO_DB_DETECTION_ONLY",
+            "TAI-019": "SOURCE_PINNED_LAB_LIGHTGBM_E3_NARROW_LINUX_CPU",
         }
         for row in triage["records"]:
             obj=model_by_id[row["id"]]
             if row["id"] in wave48_progress:
                 self.assertEqual(obj["intake_status"],wave48_progress[row["id"]])
-                if row["id"] == "TAI-027":
+                if row["id"] == "TAI-019":
+                    self.assertEqual(obj["evidence_level"],"E3")
+                    self.assertEqual(obj["pack_verified_bytes"],100485)
+                    self.assertIn("red-vs-white",obj["certification_scope"])
+                elif row["id"] == "TAI-027":
                     self.assertEqual(obj["evidence_level"],"E3")
                     self.assertEqual(obj["pack_verified_bytes"],4_923_617)
                     self.assertIn("certification_evidence",obj)
