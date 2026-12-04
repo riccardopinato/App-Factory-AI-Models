@@ -20,7 +20,7 @@ jobs:
           python-version: '3.11'
       - name: Install original DeepFilterNet 0.5.6 native Python DSP and evaluation libraries
         run: |
-          python3 -m pip install --user --index-url https://download.pytorch.org/whl/cpu 'torch==2.4.1'
+          python3 -m pip install --user --index-url https://download.pytorch.org/whl/cpu 'torch==2.4.1' 'torchaudio==2.4.1'
           python3 -m pip install --user --index-url https://pypi.org/simple 'numpy==1.26.4' 'scipy==1.14.1' 'deepfilternet==0.5.6' 'soundfile==0.13.1'
           python3 -c "from df.enhance import init_df, enhance; import torch; print('torch',torch.__version__)"
       - name: Assert fail-closed original model + lab speech proof contract
