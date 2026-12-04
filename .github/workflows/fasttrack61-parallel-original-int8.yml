@@ -1,0 +1,48 @@
+name: TinyAI FastTrack 6.1 original two-model parallel E3 experiments
+on:
+  pull_request:
+    paths:
+      - "scripts/fasttrack61_*.py"
+      - ".github/workflows/fasttrack61-parallel-original-int8.yml"
+      - "tests/test_fasttrack61_proof_contracts.py"
+      - "registry/MODELS.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-e3-experiment:
+    name: Exact source + original functional quality ${{ matrix.model }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        model: [TAI-007, TAI-044]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install original TFLite interpreter and image/audio evidence deps
+        run: |
+          python3 -m pip install --user 'numpy==1.26.4' 'scipy==1.14.1' 'pillow==11.3.0' 'tflite-runtime==2.14.0' 'huggingface_hub==0.36.0'
+      - name: Validate fail-closed real-source quality contract
+        run: python3 -m unittest discover -s tests -p test_fasttrack61_proof_contracts.py -v
+      - name: Perform independently scored original-source inference
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ matrix.model }}" == "TAI-007" ]]; then
+            python3 -m scripts.fasttrack61_yamnet_int8_original --output build/fasttrack61/TAI-007.json
+          else
+            python3 -m scripts.fasttrack61_deeplabv3_voc_int8 --output build/fasttrack61/TAI-044.json
+          fi
+      - name: Preserve source hashes, positive/negative output scores, VOC pixel IoU
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fasttrack61-${{ matrix.model }}-original-inference
+          path: build/fasttrack61/${{ matrix.model }}.json
+          retention-days: 30
+          if-no-files-found: warn
