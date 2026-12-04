@@ -44,5 +44,5 @@ class OriginalYOLOINT8TechnicalE3(unittest.TestCase):
     self.assertFalse(x["consumer_integrated"])
  def test_only_genuine_two_new_e3(self):
   count={k:sum(m["evidence_level"]==k for m in self.db["models"]) for k in ("E0","E1","E2","E3","E4","E5")}
-  self.assertEqual(count,{"E0":12,"E1":0,"E2":1,"E3":39,"E4":0,"E5":0})
+  self.assertEqual(count,{"E0":11,"E1":0,"E2":1,"E3":40,"E4":0,"E5":0})
 if __name__=="__main__":unittest.main()
