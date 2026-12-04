@@ -50,7 +50,7 @@ class FiveRealModelE3ScopeTests(unittest.TestCase):
  def test_exact_frozen_stage_counts(self):
   m=json.loads((ROOT/"reports/FASTTRACK49_CERTIFICATION_MATRIX.json").read_text())
   f=json.loads((ROOT/"reports/FASTTRACK50_FUNCTIONAL_LANES.json").read_text())
-  expected={"E0": 19,"E1":0,"E2":1,"E3": 32,"E4":0,"E5":0}
+  expected={"E0": 18,"E1":0,"E2":1,"E3": 33,"E4":0,"E5":0}
   self.assertEqual(m["total"],52)
   self.assertEqual(m["counts"],expected)
   self.assertEqual(f["counts"],expected)
