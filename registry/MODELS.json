@@ -2438,21 +2438,70 @@
       "source_url": "https://github.com/Rikorose/DeepFilterNet",
       "license": "unknown",
       "license_status": "unreviewed",
-      "evidence_level": "E0",
-      "size_note": "P2; lite edition/checkpoint under 10MB unverified, package includes DSP assets.",
+      "evidence_level": "E3",
+      "size_note": "E3 Linux narrow original DeepFilterNet3 upstream SHA-pinned ZIP 7,986,207B and authenticated unpacked exact original model+config 8,716,140B <10MB; real full 48kHz DSP PyTorch/libDF CPU inference on 2 original recorded 16kHz voices resampled 48kHz ×3 seeded noises: 6/6 strictly positive SI-SDR gains +7.38157 to +19.64827dB. No natural-noise corpus, full native runtime under10MB, rights review, E4/E5.",
       "app_candidates": [
         "Notes-Ecosistema",
         "FrameLab"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 8716140,
+      "pack_sha256": "30e797b66034facaa1b2ae771d8a636d20e534ca9605f99c381caa4cf7678251",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "User proposal 2026-12-03: eight sub-10MB AI categories; unverified model family",
-      "kind": "unverified_user_proposal"
+      "kind": "unverified_user_proposal",
+      "source_repo": "Rikorose/DeepFilterNet",
+      "source_commit": "d375b2d8309e0935d165700c91da9de862a99c31",
+      "source_type": "publisher_sha256",
+      "source_artifact_url": "https://raw.githubusercontent.com/Rikorose/DeepFilterNet/d375b2d8309e0935d165700c91da9de862a99c31/models/DeepFilterNet3.zip",
+      "source_sha256": "49c52edc8947ae1f9bf50d81530beaf3a2c3245aeaf34b6f31ff535cd22284d2",
+      "source_assets": [
+        {
+          "path": "checkpoints/model_120.ckpt.best",
+          "bytes": 8714073,
+          "sha256": "23b92884f63ccf54bb026014604625ab231657b6480df65db4095c4c171e6003"
+        },
+        {
+          "path": "config.ini",
+          "bytes": 2067,
+          "sha256": "415eb925d44990d938fb739f514aa3662c1ec0ea836cff044fa1291b82cb4290"
+        }
+      ],
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47342910382",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47342910382",
+      "upstream_test_path": "scripts/fasttrack63_deepfilternet3_original_audio.py",
+      "model_asset_kind": "publisher_original_DeepFilterNet3_PyTorch_native_checkpoint_config_and_full_libDF_DSP",
+      "test_scope": "Original Rikorose DeepFilterNet3 PyTorch native model and source commit exact, SHA256 publisher 7,986,207B archive verified; all extracted native model assets checked SHA+bytes (checkpoint 8,714,073B, config 2,067B); original libDF full STFT+DNN+ISTFT CPU path df.enhance.init_df and enhance; two SHA256-pinned genuine recorded Google YES/NO command voices resampled 16k→48k, each with 3 seeded Gaussian noise levels, 6 paired clean-reference time-aligned SI-SDR cases; output hashes recorded.",
+      "certification_scope": "E3 only: exact upstream DeepFilterNet3 publisher-authenticated 8,716,140B complete native checkpoint and model config; original native 48kHz CPU DeepFilterNet/libDF full speech enhancement inference, positive clean-reference SI-SDR in 6/6 controlled added-noise tests over two different original real speech recordings; gains from +7.38dB to +19.65dB. Strict Linux research donor scope.",
+      "certification_limits": "Two short original prerecorded word WAVs only, 3 seeded artificial added white noises each, not diverse independent natural environmental noise corpus, language/device/domain generalization, MOS, acoustic live microphone quality, Android ARM64, power/latency/consumer app, or commercial-weight/recording rights. 8,716,140 B includes all model assets and config, but not installed native Torch+torchaudio+libDF DSP runtime; full APK/runtime 10MB compliance NOT demonstrated. No E4/E5.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47342910382",
+        "source_pr_head_sha": "59c0975026366936f61682b1446ef4fc2316d7c1",
+        "method": "SHA256 pinned original Rikorose commit archive, safe extract and exact checksums for both original native model assets, Python deepfilternet 0.5.6 native reference PyTorch/libDF 48kHz DSP inference, two genuine checksum-pinned recorded Google speech files resampled to 48k and mixed with three seeded synthetic noises per file; independent clean SI-SDR with fixed equal-time boundary scoring; no data-selected delay or output-dependent filtering.",
+        "publisher_source_commit": "d375b2d8309e0935d165700c91da9de862a99c31",
+        "publisher_zip_sha256": "49c52edc8947ae1f9bf50d81530beaf3a2c3245aeaf34b6f31ff535cd22284d2",
+        "publisher_zip_bytes": 7986207,
+        "complete_model_pack_manifest_sha256": "30e797b66034facaa1b2ae771d8a636d20e534ca9605f99c381caa4cf7678251",
+        "native_checkpoint_bytes": 8714073,
+        "native_checkpoint_sha256": "23b92884f63ccf54bb026014604625ab231657b6480df65db4095c4c171e6003",
+        "model_config_sha256": "415eb925d44990d938fb739f514aa3662c1ec0ea836cff044fa1291b82cb4290",
+        "genuine_speakers": 2,
+        "paired_noise_conditions": 6,
+        "positive_si_sdr_gains": 6,
+        "si_sdr_gain_db": [
+          7.38157,
+          9.8545,
+          12.28266,
+          12.51143,
+          16.05778,
+          19.64827
+        ],
+        "android_tested": false,
+        "commercial_rights_approved": false
+      }
     },
     {
       "id": "TAI-041",
