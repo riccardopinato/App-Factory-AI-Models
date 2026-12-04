@@ -2,7 +2,7 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 52 voci.** E0: 16 · E1: 0 · E2: 1 · E3+: 35.
+**Totale: 52 voci.** E0: 15 · E1: 0 · E2: 1 · E3+: 36.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
@@ -45,7 +45,7 @@
 | TAI-037 | [PP-OCRv4 English-only mobile recognizer](https://github.com/PaddlePaddle/PaddleOCR) | ocr-recognition | E3 | candidate | PDF Pocket Tools, Notes-Ecosistema |
 | TAI-038 | [RNNoise](https://github.com/xiph/rnnoise) | audio-denoising | E3 | candidate | Notes-Ecosistema, FrameLab |
 | TAI-039 | [DTLN quantized speech enhancement](https://github.com/breizhn/DTLN) | audio-denoising | E3 | candidate | Notes-Ecosistema, FrameLab |
-| TAI-040 | [DeepFilterNet lite candidate](https://github.com/Rikorose/DeepFilterNet) | audio-denoising | E0 | candidate | Notes-Ecosistema, FrameLab |
+| TAI-040 | [DeepFilterNet lite candidate](https://github.com/Rikorose/DeepFilterNet) | audio-denoising | E3 | candidate | Notes-Ecosistema, FrameLab |
 | TAI-041 | [eSpeak NG offline speech synthesis engine](https://github.com/espeak-ng/espeak-ng) | speech-tts-non-neural | E3 | candidate | Notes-Ecosistema, World Days |
 | TAI-042 | [Piper TTS x_low quantized candidate](https://github.com/rhasspy/piper) | speech-tts | E0 | hold | Notes-Ecosistema, World Days |
 | TAI-043 | [MediaPipe Selfie Segmentation](https://github.com/google-ai-edge/mediapipe) | vision-segmentation | E3 | candidate | FrameLab, Android Omni Cleaner |
