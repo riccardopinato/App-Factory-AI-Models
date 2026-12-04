@@ -2,9 +2,9 @@
 
 Catalogo permanente per modelli ultraleggeri: **meno di 10.000.000 byte** per pesi e asset necessari. Il runtime nativo e il delta APK sono conteggiati separatamente.
 
-## Catalogo al 3 dicembre 2026
+## Catalogo verificato al 4 dicembre 2026
 
-**52 voci correnti**: 20 E0, 0 E1, 1 E2 HOLD, **31 E3** limitati a verifiche Linux CPU. **E4/E5: zero**. Il precedente conteggio a 37 voci appartiene alla fase storica Fast Track 4.8, non allo stato attuale.
+**52 voci correnti**: 19 E0, 0 E1, 1 E2 HOLD, **32 E3** limitati a verifiche Linux CPU. **E4/E5: zero**. Il precedente conteggio a 37 voci appartiene alla fase storica Fast Track 4.8, non allo stato attuale.
 
 - [Catalogo navigabile](docs/CATALOG.md) e [registro canonico con SHA-256](registry/MODELS.json).
 - [Fast Track IA 4.3 — verifica incrementale e nuovi modelli Google](docs/FASTTRACK43_INCREMENTAL.md).
@@ -63,4 +63,6 @@ Il runtime Flutter sperimentale precedentemente misurato aggiungeva circa 43,56 
 
 **FastTrack 5.6 (4 real E3 Linux donors, one PR):** TAI-012 XGBoost UCI banknote 76,953 B; TAI-018 XGBoost UCI red/white wine 79,617 B; TAI-021 original Google GO/STOP audio TFLite INT8+frontend 33,931 B, 500 real heldout WAV from unseen speakers, F1 0.941; TAI-023 UCI HAR 6-class activity INT8+preprocessing 46,375 B, 2,947 holdout from unseen subjects, macro F1 0.931. TAI-020 autoencoder HOLD due anomaly recall 0.833 < 0.85. [Original model CI](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308). None is a ready Battery Guard/TrailPath, licensed commercial or Android E4 model.
 
-**FastTrack 5.8:** TAI-019 LightGBM E3 **solo UCI 186 rosso/bianco**, 100.485 B, cinque holdout F1 ≥0,9951 e ROC AUC ≥0,9974, [prove originali](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47306134700). Rimanenti 20 E0; le famiglie duplicative e i modelli senza checkpoint originale, licenza o benchmark non diventano E3 automaticamente. [Audit originale 21 candidati](docs/FASTTRACK58_ALL21_E0_RESULTS.md).
+**FastTrack 5.8:** TAI-019 LightGBM E3 **solo UCI 186 rosso/bianco**, 100.485 B, cinque holdout F1 ≥0,9951 e ROC AUC ≥0,9974, [prove originali](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47306134700). Rimanenti 19 E0 dopo l'E3 circoscritto di RNNoise; le famiglie duplicative e i modelli senza checkpoint originale, licenza o benchmark non diventano E3 automaticamente. [Audit originale 21 candidati](docs/FASTTRACK58_ALL21_E0_RESULTS.md).
+
+**FastTrack 6.0 — TAI-038 RNNoise certificato E3 Linux limitato:** [benchmark su 8 voci registrate × 2 rumori per voce](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47327305192), 15/16 guadagni SI-SDR positivi, mediana +12,4445 dB. Pesi originali 3.544.320 B; pacchetto Linux conservativo pesi+libreria+eseguibile 7.339.208 B. Non equivale a prova Android, qualità del rumore ambientale naturale, diritti commerciali o E4/E5. [Rapporto di certificazione](docs/FASTTRACK60_RNNOISE_E3.md).
