@@ -37,7 +37,7 @@ def scores(noisy,denoised,clean):
     # Discard 512 clean input samples / matching 384-lag processed samples.
     # This alignment is determined ONLY by original 512/128 architecture,
     # never by maximizing a real-fixture metric.
-    start=512;end=len(clean)-512
+    start=512;end=len(clean)-512-DELAY
     if end-start<10000:raise ValueError("too little valid independent original audio")
     reference=clean[start:end]
     base=noisy[start:end]
