@@ -366,22 +366,22 @@
     },
     {
       "id": "TAI-006",
-      "name": "microWakeWord",
+      "name": "microWakeWord V2 experimental — Choo Choo Homie",
       "category": "audio-keyword",
-      "source_url": "https://github.com/esphome/micro-wake-word-models",
-      "license": "varies-by-model",
-      "license_status": "review_required",
-      "evidence_level": "E0",
-      "size_note": "licence and acoustic features vary by checkpoint",
+      "source_url": "https://github.com/esphome/micro-wake-word-models/tree/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/experiments",
+      "license": "Apache-2.0",
+      "license_status": "source_and_model_weights_apache_2_verified",
+      "evidence_level": "E3",
+      "size_note": "E3 *experimental narrowly scoped* official ESPHome Choo Choo Homie v2 62,112-byte TFLite +450-byte JSON pack=62,562B SHA-pinned, source commit pinned, native pymicro-features 2.0.2 C + streaming original stateful TFLite. 2/3 original espeak-ng synthetic English voice utterances detected; zero false alarms across 3 source-pinned TFLM recorded YES/NO/SILENCE and 2 synthesized other wake-word utterances. ESPHome upstream explicitly warns this is minimally trained and unsupported, catalog HOLD; not human recordings, FAR/hour, Android E4, E5.",
       "app_candidates": [
         "Notes-Ecosistema"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 62562,
+      "pack_sha256": "18806d0361b6dfefebc20d07e82adb767190948804776de2bf42ba658c874cbb",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "candidate",
+      "catalog_status": "hold",
       "origin": "user-proposed initial TinyAI selection",
       "created_at": "2026-12-03",
       "intake_status": "FAMILY_CHILD_EVIDENCE_EXISTS",
@@ -392,7 +392,66 @@
         "TAI-030",
         "TAI-031",
         "TAI-032"
-      ]
+      ],
+      "aliases": [
+        "microWakeWord"
+      ],
+      "source_repo": "esphome/micro-wake-word-models",
+      "source_commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225",
+      "source_type": "publisher_sha256",
+      "source_artifact_url": "https://raw.githubusercontent.com/esphome/micro-wake-word-models/40ff33f57f8fc6ad71a75ef085abbf742495b225/models/v2/experiments/choo_choo_homie.tflite",
+      "source_sha256": "02dcdc62eea8293071975c718661b7e36131a77cbfd1eb57b8e01059ae7a302b",
+      "source_assets": [
+        {
+          "path": "models/v2/experiments/choo_choo_homie.tflite",
+          "bytes": 62112,
+          "sha256": "02dcdc62eea8293071975c718661b7e36131a77cbfd1eb57b8e01059ae7a302b"
+        },
+        {
+          "path": "models/v2/experiments/choo_choo_homie.json",
+          "bytes": 450,
+          "sha256": "4080f426e7c531f62d171312d6cabc9888a2d4cb5e06d48109c3004bb691681a"
+        }
+      ],
+      "model_asset_kind": "publisher_original_ESPHome_experimental_microWakeWord_V2_ChooChooHomie_stateful_TFLite_plus_JSON",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47349188778",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47349188778",
+      "upstream_test_path": "scripts/fasttrack67_microwake_original_experiments.py",
+      "test_scope": "Authentic ESPHome experimental source-pinned and SHA256-verified 62112B Choo Choo Homie TFLite +450B manifest, publisher threshold 0.97 and sliding window 5; exact original C microfrontend 16kHz mono 40-band and stateful TFLite graph. Three deterministically generated espeak-ng synthetic phrases (speeds130/165/195, en-US/en-GB/en-US) detect 2/3. Three original source SHA-pinned TFLM YES/NO/SILENCE real recordings and two synthesized competing wake words all reject (0/5 false triggers).",
+      "certification_scope": "E3 only: original distinct ESPHome publisher experimental microWakeWord V2 Choo Choo Homie exact model+manifest 62,562B <10MB, Linux CPU original C-based microfrontend and stateful TFLite inference, 2/3 synthetic spoken positive phrase samples accepted and 5/5 negative controls rejected using unchanged source manifest threshold. Publisher model is explicitly unsupported; status HOLD for adoption.",
+      "certification_limits": "Experimental model minimally trained/tested and explicitly unsupported by publisher. Two of three espeak-ng artificially synthesized utterances accepted, not independent human-speaker positive test; five short negative fixtures only, not false accept/hour, unknown accents/speaker quality, microphones, natural environmental noise, latency, Android ARM64, runtime+APK size, app integration or E4/E5. Wake phrase may entail third-party name or marks; repository Apache-2.0 does not imply trademark endorsement.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47349188778",
+        "source_pr_head_sha": "d62328cea654e698fb0079c12d9042542a9c510a",
+        "method": "Four distinct original ESPHome experiments tested independently on 4 concurrent Actions jobs. Choo Choo Homie original TFLite+JSON exact immutable source SHA256+bytes; authentic original MicroFrontend C 16kHz 40-band, three-step stateful quantized TFLite original publisher cutoff 0.97, sliding window5. 3 espeak synthetic positive recordings under different speaking rate/voice, 5 negative original recorded or synthesized controls, 2/3 positive triggers, 0/5 negative false activations. Publisher marks model experiments unsupported.",
+        "publisher_source_commit": "40ff33f57f8fc6ad71a75ef085abbf742495b225",
+        "original_model_sha256": "02dcdc62eea8293071975c718661b7e36131a77cbfd1eb57b8e01059ae7a302b",
+        "original_manifest_sha256": "4080f426e7c531f62d171312d6cabc9888a2d4cb5e06d48109c3004bb691681a",
+        "complete_pack_sha256": "18806d0361b6dfefebc20d07e82adb767190948804776de2bf42ba658c874cbb",
+        "original_model_bytes": 62112,
+        "original_manifest_bytes": 450,
+        "original_frontend": "pymicro-features==2.0.2",
+        "original_manifest_probability_cutoff": 0.97,
+        "original_manifest_sliding_window": 5,
+        "positive_synthetic_TTS_hits": 2,
+        "positive_synthetic_TTS_trials": 3,
+        "negative_false_activations": 0,
+        "negative_trials": 5,
+        "other_experimental_variants_tested": [
+          "hey_peppa_pig",
+          "hey_home_assistant",
+          "okay_computer"
+        ],
+        "other_variants_results": {
+          "hey_peppa_pig": "2/3 positive, 0/5 negative lab gate passed but no duplicate ID promotion",
+          "hey_home_assistant": "failed original narrow lab gate",
+          "okay_computer": "failed original narrow lab gate"
+        },
+        "publisher_support_status": "EXPERIMENTAL_UNSUPPORTED",
+        "quality_gate_pass": true,
+        "android_tested": false,
+        "commercial_rights_approved": false
+      }
     },
     {
       "id": "TAI-007",
