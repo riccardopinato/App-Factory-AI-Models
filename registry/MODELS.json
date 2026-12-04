@@ -2544,23 +2544,75 @@
       "id": "TAI-044",
       "name": "DeepLabV3 MobileNetV2 INT8 segmentation",
       "category": "vision-segmentation",
-      "source_url": "https://www.tensorflow.org/lite/examples/segmentation/overview",
+      "source_url": "https://huggingface.co/nxp/deeplabv3-imx",
       "license": "unknown",
       "license_status": "unreviewed",
-      "evidence_level": "E0",
-      "size_note": "P2; exact INT8 <10MB checkpoint is not established by this family label.",
+      "evidence_level": "E3",
+      "size_note": "E3 Linux narrow original NXP-described TensorFlow Hub INT8 DeepLabV3-MobileNetV2_0.5: exact quantized TFLite 1,006,324 bytes SHA256 e993b004..., actual native LiteRT CPU segmentation on four original PASCAL VOC2007 class-palette-labeled photographs; mean foreground IoU 0.283321, with four samples 0.065995, 0.150379, 0.477895, 0.439014. NOT VOC test-set benchmark or app deployment.",
       "app_candidates": [
         "FrameLab"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 1006324,
+      "pack_sha256": "e993b00474b75da6b424da30bc1e548305b397ea43a8facf20365c06165123ab",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "User proposal 2026-12-03: eight sub-10MB AI categories; unverified model family",
-      "kind": "unverified_user_proposal"
+      "kind": "unverified_user_proposal",
+      "source_repo": "nxp/deeplabv3-imx",
+      "source_commit": "0c7fa190bf31f82314319a85201e8f79d8937e94",
+      "source_type": "publisher_sha256",
+      "source_sha256": "e993b00474b75da6b424da30bc1e548305b397ea43a8facf20365c06165123ab",
+      "source_artifact_url": "https://tfhub.dev/sayakpaul/lite-model/deeplabv3-mobilenetv2_dm05-int8/1/default/2?lite-format=tflite",
+      "source_assets": [
+        {
+          "path": "original TensorFlow Hub deeplabv3_quant.tflite",
+          "bytes": 1006324,
+          "sha256": "e993b00474b75da6b424da30bc1e548305b397ea43a8facf20365c06165123ab"
+        }
+      ],
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47337563649",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47337563649",
+      "upstream_test_path": "scripts/fasttrack61_deeplabv3_voc_int8.py",
+      "model_asset_kind": "original_TFHub_prequantized_int8_deeplabv3_mobilenetv2_depth_0_5",
+      "test_scope": "Four PASCAL VOC2007 original publicly indexed training examples with genuine source JPEG and class-indexed mask PNG, each source SHA256 locked; input pixel normalized (-1,+1) into original quantized TFLite tensor 513x513x3, per-pixel score argmax 21 classes compared to mask excluding VOC void index 255; direct CPU inference, foreground mean IoU 0.283321 over four sample-level foreground class IoUs; NXP model source HF revision 0c7fa190bf31...; TensorFlow Hub original model SHA256 e993b004... 1,006,324B.",
+      "certification_scope": "E3 only: original NXP-documented TFHub DeepLabV3 MobileNetV2 0.5 INT8 21-class PASCAL semantic segmentation, SHA-256 authenticated 1,006,324B TFLite; original CPU model executed on four real VOC2007 source/mask pairs; measured mean foreground pixel IoU 0.283321 across precisely four cases, above predeclared .25 lab gate.",
+      "certification_limits": "Only FOUR VOC2007 'training examples' from official public VOC example page, not subject/sample-disjoint certified evaluation nor the official Pascal VOC full test or validation mIoU; no claim on 70.19% publisher mIoU. Two source examples yield poor foreground IoU (<0.16). One image has zero IoU on classes 9 and 16. The threshold is strictly for this narrow experiment and does NOT guarantee general segmentation quality. Original model rights and mask redistribution not cleared, no Android/ARM64/device, model labels and runtime native dependencies not included in 1,006,324B model byte count, no E4/E5.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47337563649",
+        "source_pr_head_sha": "d4c2ffae87530bc9226dc2f6668378b0947ebc05",
+        "method": "Independent original model binary obtained via the precise TensorFlow Hub source linked by immutable NXP recipe, SHA256 checked after download; official PASCAL VOC2007 example webpage fetched (SHA256-locked), original JPEG plus indexed class masks (0..20/255); 4 direct TFLite CPU segmentation invocations with bilinear RGB and nearest indexed-mask resizing, argmax 21 classes and per-class IoU. No fake GT generated.",
+        "model_source_repo": "nxp/deeplabv3-imx",
+        "model_source_revision": "0c7fa190bf31f82314319a85201e8f79d8937e94",
+        "original_tfhub_source_url": "https://tfhub.dev/sayakpaul/lite-model/deeplabv3-mobilenetv2_dm05-int8/1/default/2?lite-format=tflite",
+        "exact_model_sha256": "e993b00474b75da6b424da30bc1e548305b397ea43a8facf20365c06165123ab",
+        "model_bytes": 1006324,
+        "pascal_voc2007_example_index_sha256": "f1c214810bcd5abb3dbca66b29a8b2a7896071322026ec0c29b3d2df0daea87a",
+        "original_annotated_pair_count": 4,
+        "foreground_mean_iou": 0.283321,
+        "per_pair_foreground_mean_iou": [
+          0.065995,
+          0.150379,
+          0.477895,
+          0.439014
+        ],
+        "original_image_sha256s": [
+          "a31f00b5c587ef6e953ce8f42cfafaf2425d55e10e8f8245e48442cc5875ce82",
+          "65c5073886a45637370267fc0f137a0499c379fcd4d6fe2cc40f8f3170959767",
+          "ddf315face63280e4e536f74bfbe5cbe63f769ff628846c0cad2a35c67312d5d",
+          "d8ca55227c542ca74683ccc387aca9981841bc628fceab088f1c1758c07f5a0f"
+        ],
+        "original_mask_sha256s": [
+          "92ef1b4070db3b64bdc7a40f3b4c751856b21cc90aeff1e13c046eebec3bff38",
+          "f226bef58fedc1aaa3c0b9360766eca5afcd018f102eafc44bc40242774bd1c3",
+          "cdf48d3d7dcb626a2416d7d311126db1c6e129c1e87da714ac94ed6b4e8ce609",
+          "f94be38a76450512d6e8a8612088724eb7c6a1f7f2786f47ed333ada8ec54d4a"
+        ],
+        "android_tested": false,
+        "commercial_rights_approved": false
+      }
     },
     {
       "id": "TAI-045",
