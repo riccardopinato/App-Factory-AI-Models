@@ -977,25 +977,74 @@
       "source_url": "https://lightgbm.readthedocs.io/",
       "license": "training-required",
       "license_status": "review_required",
-      "evidence_level": "E0",
-      "size_note": "Framework is not a pretrained model",
+      "evidence_level": "E3",
+      "size_note": "E3 narrow original UCI-186 red-vs-white wine task with 11 real pre-measured lab features, selected true LightGBM model 100,485 bytes, SHA256 37bd5a20ca2602c23ed4751f8815bb2d102fc3bc4942a60283a8d14fc98ca135. Five independent train/test splits and exact reload inference, original source zip SHA pinned. Not a generic framework, Battery Guard, CashMate or TrailPath predictor.",
       "app_candidates": [
         "Battery Guard",
         "CashMate AI"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 100485,
+      "pack_sha256": "37bd5a20ca2602c23ed4751f8815bb2d102fc3bc4942a60283a8d14fc98ca135",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "hold",
+      "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "user-proposed initial TinyAI selection",
       "kind": "family_or_variant_candidate",
-      "intake_status": "TRAINING_REQUIRED",
-      "intake_reason": "LightGBM artifact needs input schema, labeled task dataset, trained file, independent accuracy/size validation.",
+      "intake_status": "SOURCE_PINNED_LAB_LIGHTGBM_E3_NARROW_LINUX_CPU",
+      "intake_reason": "Original UCI 186 publisher red/white wine source, SHA pinned. Genuine original LightGBM trained binary learner, five stratified 25% holdouts; saved + reloaded checkpoint 100,485 bytes, F1 0.995110 to 0.998369 and ROC AUC 0.997487 to 0.999596. Laboratory scope, no real app telemetry.",
       "intake_reviewed_at": "2026-12-03",
-      "decision_reason": "LightGBM artifact needs input schema, labeled task dataset, trained file, independent accuracy/size validation."
+      "decision_reason": "LightGBM artifact needs input schema, labeled task dataset, trained file, independent accuracy/size validation.",
+      "source_type": "publisher_sha256",
+      "source_sha256": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4",
+      "source_artifact_url": "https://archive.ics.uci.edu/static/public/186/wine+quality.zip",
+      "source_assets": [
+        {
+          "path": "wine+quality.zip",
+          "bytes": 91353,
+          "sha256": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4"
+        }
+      ],
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47306134700",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47306134700",
+      "upstream_test_path": "scripts/fasttrack58_019_lightgbm_real.py",
+      "model_asset_kind": "original_UCI_source_trained_LightGBM_CPU_serialized_text_booster",
+      "model_asset_sha256": "37bd5a20ca2602c23ed4751f8815bb2d102fc3bc4942a60283a8d14fc98ca135",
+      "test_scope": "6,497 original UCI-186 wine records, red/white binary labels, 11 physicochemical features, five stratified independent 75/25 partitions of the SAME dataset, 1,625 held-out rows per split, exact CPU saved/reloaded LightGBM predictions across splits.",
+      "certification_scope": "E3 only: distinct LightGBM classifier genuinely trained from publisher UCI-186 red-vs-white wine features, stored 100,485-byte original LightGBM text booster, five actual CPU original holdouts F1 min 0.995110 and AUC min 0.997487.",
+      "certification_limits": "No Battery Guard sensor data, CashMate finance predictor, general LightGBM framework, wine quality prediction or Android native inference. Overlapping stratified splits of ONE historical publisher dataset, not independent wine corpora. Dataset/model redistribution rights for commercial apps not approved. Native runtime libraries excluded from 100,485 byte pack; no Android E4, real hardware or consumer integration E5.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47306134700",
+        "source_pr_head_sha": "c0d58f00e8c9d39d0b2c81fea94c98a68c9955ed",
+        "source_training_artifact_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47306134700/artifacts/15826412016",
+        "method": "Source SHA-locked original UCI red+white wine CSV, genuine LightGBM 4.6.0 CPU train/reload on five independent seeded stratified train/holdout splits. Independent numerical scores computed after loading saved checkpoint; all original model exact reload comparisons passed.",
+        "publisher_dataset_sha256": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4",
+        "dataset_bytes": 91353,
+        "original_rows": 6497,
+        "holdout_per_split": 1625,
+        "split_count": 5,
+        "selected_seed": 17,
+        "selected_checkpoint_bytes": 100485,
+        "selected_checkpoint_sha256": "37bd5a20ca2602c23ed4751f8815bb2d102fc3bc4942a60283a8d14fc98ca135",
+        "checkpoint_artifact_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47306134700/artifacts/15826412016",
+        "f1": [
+          0.996737,
+          0.997144,
+          0.998369,
+          0.996337,
+          0.99511
+        ],
+        "roc_auc": [
+          0.999596,
+          0.999522,
+          0.999557,
+          0.998394,
+          0.997487
+        ],
+        "android_tested": false,
+        "commercial_rights_approved": false
+      }
     },
     {
       "id": "TAI-020",
