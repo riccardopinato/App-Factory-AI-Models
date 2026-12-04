@@ -67,8 +67,8 @@ def main(variant):
  (root/"model_int8.tflite").write_bytes(weights);(root/"preprocess.json").write_bytes(manifest)
  pass_gate=metrics["binary_f1"]>=.85 and metrics["anomaly_recall"]>=.85 and metrics["normal_false_alarm_rate"]<=.20 and len(weights)+len(manifest)<10_000_000
  report={"id":"TAI-020","variant":variant,"source":source,
-  "subject_train_ids":sorted(fit_ids),"subject_train_validation_ids":sorted(valid_ids),
-  "subject_test_ids":sorted(set(test_subjects)),
+  "subject_train_ids":sorted(int(x) for x in fit_ids),"subject_train_validation_ids":sorted(int(x) for x in valid_ids),
+  "subject_test_ids":sorted(int(x) for x in set(test_subjects)),
   "architecture_widths":widths,"validation_threshold_options":options,
   "chosen_threshold_from_training_subjects_only":selected,
   "holdout_test_subject_disjoint":True,"test_metrics":metrics,
