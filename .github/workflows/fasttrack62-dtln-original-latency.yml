@@ -1,0 +1,32 @@
+name: TinyAI FastTrack 6.2 original DTLN fixed two-stage DSP latency CPU
+on:
+  pull_request:
+    paths:
+      - "scripts/fasttrack62_dtln_384_original.py"
+      - ".github/workflows/fasttrack62-dtln-original-latency.yml"
+      - "tests/test_fasttrack62_dtln_source_contract.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dtln-original-real-speech:
+    name: TAI-039 authentic quantized weights + 384-sample delay, real speech SI-SDR
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user 'numpy==1.26.4' 'tflite-runtime==2.14.0' 'scipy==1.14.1'
+      - name: Static evidence provenance and no test-set delay optimization
+        run: python3 -m unittest discover -s tests -p test_fasttrack62_dtln_source_contract.py -v
+      - name: Execute actual original two-stage quantized inference with analytically correct output delay
+        run: python3 -m scripts.fasttrack62_dtln_384_original
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tai039-original-dtln-fixed-dsp-real-voice
+          path: build/fasttrack62-039/quality.json
+          retention-days: 30
+          if-no-files-found: warn
