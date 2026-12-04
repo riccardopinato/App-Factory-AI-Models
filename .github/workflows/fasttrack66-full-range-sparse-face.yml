@@ -1,0 +1,31 @@
+name: TinyAI FastTrack 6.6 exact Google BlazeFace full-range sparse original model
+on:
+  pull_request:
+    paths:
+      - "scripts/fasttrack66_full_range_sparse_face.py"
+      - ".github/workflows/fasttrack66-full-range-sparse-face.yml"
+      - "tests/test_fasttrack66_full_range_face_contract.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-google-full-range-sparse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install --user --index-url https://pypi.org/simple 'numpy==1.26.4' 'mediapipe==0.10.21' 'pillow==11.1.0'
+      - name: Assert original distinct source and E0 protection
+        run: python3 -m unittest discover -s tests -p test_fasttrack66_full_range_face_contract.py -v
+      - name: Run publisher original full-range face detector with real Google portrait and no-face images
+        run: python3 -m scripts.fasttrack66_full_range_sparse_face
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tai005-original-google-full-range-sparse-face
+          path: build/fasttrack66/full_range_sparse.json
+          retention-days: 30
+          if-no-files-found: warn
