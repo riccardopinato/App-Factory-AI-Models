@@ -2,13 +2,13 @@
 
 > Registro persistente dei modelli proposti. Una voce E0 è un'idea da verificare, non un modello scaricato o funzionante.
 
-**Totale: 52 voci.** E0: 19 · E1: 0 · E2: 1 · E3+: 32.
+**Totale: 52 voci.** E0: 18 · E1: 0 · E2: 1 · E3+: 33.
 
 | ID | Modello o famiglia | Categoria | Evidenza | Stato | App candidate |
 |---|---|---|---|---|---|
 | TAI-001 | [fastText LID-176 compressed](https://fasttext.cc/docs/en/language-identification.html) | text-language | E3 | candidate | Notes-Ecosistema, World Days, Cooking Anime |
 | TAI-002 | [Silero VAD ONNX](https://github.com/snakers4/silero-vad) | audio-vad | E3 | candidate | Notes-Ecosistema, Anna's Diary |
-| TAI-003 | [MobileNetV3 Small INT8](https://ai.google.dev/edge/litert) | vision-classification | E0 | candidate | Android Omni Cleaner, FrameLab |
+| TAI-003 | [MobileNetV3 Small INT8](https://huggingface.co/Arm/mobilenet-v3-small-int8-litert/tree/0b9acaaed20112352ee720ad002653930fe98c8b) | vision-classification | E3 | candidate | Android Omni Cleaner, FrameLab |
 | TAI-004 | [Model2Vec potion-base-2M](https://huggingface.co/minishlab/potion-base-2M) | text-embedding | E3 | candidate | Notes-Ecosistema |
 | TAI-005 | [MediaPipe Face Detection](https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector) | vision-face | E0 | candidate | Android Omni Cleaner, FrameLab |
 | TAI-006 | [microWakeWord](https://github.com/esphome/micro-wake-word-models) | audio-keyword | E0 | candidate | Notes-Ecosistema |
