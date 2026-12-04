@@ -78,7 +78,7 @@ def run(build_dir, output):
                            cwd=repo, check=True, timeout=50)
             enhanced = dst.read_bytes()
             # Official examples/rnnoise_demo.c discards the first 480-sample\n            # frame (warm-up), then writes exactly N-1 frames.\n            expected_bytes = len(raw) - FRAME_SIZE * 2\n            if len(enhanced) != expected_bytes or len(enhanced) % (FRAME_SIZE*2):\n                raise ValueError(f"{mode}: wrong output length {len(enhanced)}, expected {expected_bytes}")
-            if enhanced == raw:
+            if enhanced == raw[FRAME_SIZE*2:]:
                 raise ValueError(f"{mode}: passthrough instead of denoising")
             a, b = stats(raw), stats(enhanced)
             # Complete suppression is a valid result on noise-only input.
