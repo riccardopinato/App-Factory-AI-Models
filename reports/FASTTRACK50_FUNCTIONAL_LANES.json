@@ -980,9 +980,9 @@
           "pack_under_limit_verified": true,
           "android_device_tested": false,
           "commercial_rights_approved": false,
-          "next_gate": "EXTERNAL_DATASET_AND_ARM64_E4_NOT_CERTIFIED",
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
           "blockers": [
-            "independent_external_wine_dataset_generalization",
+            "independent_representative_positive_negative_quality_benchmark",
             "real_ARM64_Android_device_benchmark",
             "exact_pack_commercial_rights_review",
             "consumer_app_integration_and_evidence"
