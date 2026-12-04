@@ -41,3 +41,36 @@ jobs:
           name: tinyai-e0-candidate-batch-${{ matrix.batch }}
           path: reports-out/e0-batch-${{ matrix.batch }}.json
           retention-days: 30
+
+  rnnoise-original-native-inference:
+    name: TAI-038 original RNNoise C engine exact-source CPU diagnostic
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install original Xiph Autotools native build dependencies
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends autoconf automake libtool pkg-config build-essential
+      - name: Clone exact original Xiph repository commit
+        run: |
+          git clone https://github.com/xiph/rnnoise.git build/rnnoise
+          git -C build/rnnoise checkout --detach 70f1d256acd4b34a572f999a05c87bf00b67730d
+          test "$(git -C build/rnnoise rev-parse HEAD)" = 70f1d256acd4b34a572f999a05c87bf00b67730d
+          test "$(cat build/rnnoise/model_version)" = 0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37
+      - name: Download SHA256 authenticated original model and compile native test runner
+        run: |
+          cd build/rnnoise
+          ./autogen.sh
+          ./configure
+          make -j2
+          ./dump_weights_blob
+          test -s weights_blob.bin
+      - name: Run real native denoising with mixed and noise-only PCM16
+        run: python3 -m scripts.rnnoise_native_probe --build-dir build/rnnoise --output reports-out/tai-038-native-diagnostic.json
+      - name: Save actual inference metrics and original source SHA
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tai-038-native-inference-diagnostic
+          path: reports-out/tai-038-native-diagnostic.json
+          if-no-files-found: warn
+          retention-days: 30
