@@ -6,13 +6,13 @@
 
 | Famiglia | Totale | E0 | E1 | E2 | E3 | E4/E5 | Prossimi esperimenti |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Vision (immagini/visione) | 17 | 6 | 0 | 0 | 11 | 0 | Correzione checkpoint E0 e benchmark etichettati per rilevamento, pose, maschere, SR |
+| Vision (immagini/visione) | 17 | 5 | 0 | 0 | 12 | 0 | Correzione checkpoint E0 e benchmark etichettati per rilevamento, pose, maschere, SR |
 | Audio e voce | 17 | 7 | 0 | **1** | 9 | 0 | **TAI-030 VAD HOLD**: voce/rumore/silenzio con frontend originale; gli altri E3 su corpus indipendenti |
 | Testo e NLP | 5 | 1 | 0 | 0 | 4 | 0 | Accuratezza lingue su frasi brevi e confronto semantico italiano |
 | OCR/documenti | 4 | 2 | 0 | 0 | 2 | 0 | Dataset documenti annotati, scoring riconoscitore e detector |
 | Generazione di testo | 3 | 1 | 0 | 0 | 2 | 0 | TAI-016 e TAI-017: prove E3 Linux INT8 limitate a tre prompt, prossimo test su dataset indipendenti |
 | Sensori/dati tabellari | 6 | 3 | 0 | 0 | 3 | 0 | Dataset per manutenzione/anomalie, training data leakage, target/app specifici |
-| **Totale** | **52** | **19** | **0** | **1** | **32** | **0** | |
+| **Totale** | **52** | **18** | **0** | **1** | **33** | **0** | |
 
 `registry/MODELS.json` resta l'unica source of truth degli stadi. Il nuovo [registro derivato delle corsie](../reports/FASTTRACK50_FUNCTIONAL_LANES.json) viene rigenerato da `scripts/fasttrack50_functional_lanes.py` e verifica l'assegnazione **esatta una volta** di tutti i 52 ID. Le corsie non sono rami Git permanenti: sono unità di lavoro, PR indipendenti per le modifiche reali e job CI separati (niente sei copie divergenti di un catalogo).
 
@@ -73,3 +73,7 @@ Original source-labeled data: UCI 267 banknote (XGBoost TAI-012), UCI 186 wine r
 ## FastTrack 6.0 — E3 RNNoise (nuovo risultato, 04/12/2026)
 
 TAI-038 è passato E0 → E3 *solo Linux C nativo, sorgente Xiph fissata, con 8 registrazioni vocali reali e 16 confronti con rumore aggiunto sintetico*. [Run originale PASS](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47327305192). Il modello e la libreria/eseguibile misurati insieme a 7.339.208 B includono per conservatività anche i pesi esportati separatamente. Non sostituisce test Android, rumore reale non sintetico, MOS o chiarimento licenze commerciali. Vedi [certificazione E3 circoscritta](FASTTRACK60_RNNOISE_E3.md).
+
+## FastTrack 6.0 — E3 MobileNetV3 Small (nuovo risultato)
+
+TAI-003 è passato E0 → E3 *solo Linux CPU su 2 foto reali originali di cani e controllo bianco*, checkpoint Arm interno INT8 2.952.376 B, **input float32 NCHW e output INT8**. [Run originale PASS](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47328038797). No accuratezza generale di ImageNet da inferire, né Android E4, licenza commerciale o E5. Vedi [certificazione E3 circoscritta](FASTTRACK60_MOBILENETV3_INT8_E3.md).
