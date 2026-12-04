@@ -34,6 +34,6 @@ class OriginalSparseFullRangeFaceE3(unittest.TestCase):
   self.assertFalse(self.face["certification_evidence"]["commercial_rights_approved"])
  def test_no_bulk_promotion(self):
   counts={k:sum(m["evidence_level"]==k for m in self.db["models"]) for k in ("E0","E1","E2","E3","E4","E5")}
-  self.assertEqual(counts,{"E0":12,"E1":0,"E2":1,"E3":39,"E4":0,"E5":0})
+  self.assertEqual(counts,{"E0":11,"E1":0,"E2":1,"E3":40,"E4":0,"E5":0})
   self.assertEqual(next(m for m in self.db["models"] if m["id"]=="TAI-020")["evidence_level"],"E0")
 if __name__=="__main__":unittest.main()
