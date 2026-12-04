@@ -2375,8 +2375,7 @@
       "kind": "unverified_user_proposal",
       "source_repo": "breizhn/DTLN",
       "source_commit": "1de1f15a8b5b7e1c44905618ff2ef70ca8277fbc",
-      "source_type": "publisher_sha256",
-      "source_sha256": "e9cbb98d621dea24ecb7d5927b6464656e09438ed708f034e2a22709f5384fe1",
+      "source_type": "github_commit_sha",
       "source_assets": [
         {
           "path": "pretrained_model/model_quant_1.tflite",
