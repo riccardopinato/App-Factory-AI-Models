@@ -41,7 +41,24 @@ def main():
  args=parser.parse_args();id=args.model;c=CANDIDATES[id]
  db=json.loads((ROOT/"registry/MODELS.json").read_text())
  row=next(x for x in db["models"] if x["id"]==id)
- if row["evidence_level"]!="E0":raise ValueError("model no longer E0, update routing")
+ if row["evidence_level"]=="E3":
+  proof=row.get("certification_evidence") or {}
+  if not (row.get("inference_tested") and row.get("pack_verified_bytes") and proof.get("run_url") and proof.get("source_pr_head_sha")):
+   raise ValueError("registered E3 missing genuine original source and runtime proof")
+  result={"model_id":id,"original_expected_identity":c["identity"],
+          "stage":"E3","already_source_certified":True,
+          "source_head":proof["source_pr_head_sha"],"original_evidence_run":proof["run_url"],
+          "exact_checkpoint_sha256":row.get("pack_sha256"),
+          "verified_pack_bytes":row.get("pack_verified_bytes"),
+          "original_stale_URL_preflight_skipped":True,
+          "new_model_inference_performed":False,
+          "promotion_authorized_by_this_preflight":False,
+          "note":"Previous candidate HTTP URL is obsolete: rely on prior direct exact-source CI; no new model promoted by this job"}
+  out=Path("build/fasttrack58")/f"{id}.json";out.parent.mkdir(parents=True,exist_ok=True)
+  out.write_text(json.dumps(result,indent=2,sort_keys=True)+"\\n")
+  print(json.dumps(result,sort_keys=True));return
+ if row["evidence_level"]!="E0":
+  raise ValueError("only genuine E0 intake or independently certified E3 may use this route")
  result={"model_id":id,"original_expected_identity":c["identity"],"provider_candidate_url":c["url"],
   "must_differ_from_existing_E3":c["must_differ_from"],
   "required_next_quality_gate":c["gate"],"source_candidate_confirmed":False,
