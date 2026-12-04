@@ -12,7 +12,7 @@
 | OCR/documenti | 4 | 2 | 0 | 0 | 2 | 0 | Dataset documenti annotati, scoring riconoscitore e detector |
 | Generazione di testo | 3 | 1 | 0 | 0 | 2 | 0 | TAI-016 e TAI-017: prove E3 Linux INT8 limitate a tre prompt, prossimo test su dataset indipendenti |
 | Sensori/dati tabellari | 6 | 3 | 0 | 0 | 3 | 0 | Dataset per manutenzione/anomalie, training data leakage, target/app specifici |
-| **Totale** | **52** | **21** | **0** | **1** | **30** | **0** | |
+| **Totale** | **52** | **20** | **0** | **1** | **31** | **0** | |
 
 `registry/MODELS.json` resta l'unica source of truth degli stadi. Il nuovo [registro derivato delle corsie](../reports/FASTTRACK50_FUNCTIONAL_LANES.json) viene rigenerato da `scripts/fasttrack50_functional_lanes.py` e verifica l'assegnazione **esatta una volta** di tutti i 52 ID. Le corsie non sono rami Git permanenti: sono unità di lavoro, PR indipendenti per le modifiche reali e job CI separati (niente sei copie divergenti di un catalogo).
 
@@ -65,3 +65,7 @@ La [CI originale https://github.com/riccardopinato/App-Factory-AI-Models/actions
 ## Batch 09 — FastTrack 5.6: quattro E3 reali e un HOLD
 
 Original source-labeled data: UCI 267 banknote (XGBoost TAI-012), UCI 186 wine red vs white (XGBoost TAI-018), original Google Mini Speech Commands speaker-disjoint GO/STOP (TAI-021 INT8), UCI HAR subject-disjoint six real daily activities (TAI-023 fully INT8). [Training e risultati](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47231156308). E3 limitate a questi compiti con corpus singoli e assenza di originali Android o diritti commerciali. Autoencoder TAI-020 rimane E0 poiché recall 0.833129 < gate 0.85; non modificare soglia dopo aver visto il test. Il processo resta 1 PR, 5 job disgiunti, 1 audit e merge.
+
+## Batch 10 — FastTrack 5.8: TAI-019 LightGBM E3, original 21-model E0 cohort
+
+[Original publisher-source training / five holdouts CI](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47306134700): UCI 186 Wine Quality 6.497 rows; selected genuine LightGBM checkpoint 100.485 byte SHA256 `37bd5a20ca2602c23ed4751f8815bb2d102fc3bc4942a60283a8d14fc98ca135`; original archive SHA256 `3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4`. Five 1.625-row stratified holdouts, original LightGBM booster saved/reloaded and CPU inference matched; F1 0,995110–0,998369, ROC AUC 0,997487–0,999596. **Only wine red-vs-white task**, not Battery Guard, CashMate or generic framework. Remaining 20 E0 have explicit original-source/quality/rights blockers. No E4/E5.
