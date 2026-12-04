@@ -155,7 +155,7 @@ def evaluate(output):
     }
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
-    print(json.dumps({k:report[k] for k in ("id","hf_revision","model_bytes","source_annotated_image_mask_pairs","foreground_mean_iou","quality_gate_pass")},sort_keys=True))
+    print(json.dumps({k:report[k] for k in ("id","hf_revision","model_bytes","model_sha256","source_page_sha256","source_annotated_image_mask_pairs","foreground_mean_iou","quality_gate_pass","tests")},sort_keys=True))
     if not gate:raise ValueError("original VOC segmented ground truth IoU < 0.25; remain E0")
 
 
