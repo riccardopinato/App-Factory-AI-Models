@@ -62,6 +62,8 @@ def main():
         if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=digest:
             raise ValueError("original DTLN INT8 model SHA mismatch")
     pack=sum(p.stat().st_size for p in original_files)
+    # Model pack digest binds both publisher weight files and their order.\n    payload=[p.read_bytes() for p in original_files]
+    package_digest=hashlib.sha256(b"DTLN_2STAGE_PACK_V1\\x00"+payload[0]+payload[1]).hexdigest()
     if pack<=0 or pack>=10_000_000:raise ValueError("complete two-model DTLN exceeds weights limit")
     interpreters=[Interpreter(model_path=str(p),num_threads=1) for p in original_files]
     for x in interpreters:x.allocate_tensors()
@@ -89,6 +91,7 @@ def main():
        "id":"TAI-039","publisher_source_commit":SOURCE_COMMIT,
        "original_two_weight_models":[{"bytes":p.stat().st_size,"sha256":digest} for p,digest in zip(original_files,SHA)],
        "original_total_weight_bytes":pack,
+       "original_complete_two_model_pack_sha256":package_digest,
        "native_runtime":"Publisher exact two stage original model, tflite_runtime Linux CPU",
        "real_source_speech_count":2,"original_synthetic_noise_conditions_per_voice":3,
        "frame_length":512,"hop_length":128,"fixed_source_architecture_latency":DELAY,
@@ -102,7 +105,7 @@ def main():
     }
     path=ROOT/"quality.json"
     path.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
-    print(json.dumps({k:report[k] for k in ("id","original_total_weight_bytes","positive_si_sdr_gains","total_cases","quality_gate_pass","cases")},sort_keys=True),flush=True)
+    print(json.dumps({k:report[k] for k in ("id","original_total_weight_bytes","original_complete_two_model_pack_sha256","original_two_weight_models","positive_si_sdr_gains","total_cases","quality_gate_pass","cases")},sort_keys=True),flush=True)
     if not strict:print("TAI-039_HOLD quality below fixed E3 gate, no promotion",flush=True)
 
 
