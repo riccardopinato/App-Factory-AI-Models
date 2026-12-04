@@ -1,0 +1,30 @@
+name: TinyAI TAI-003 true INT8 MobileNetV3 Small original model CPU qualification
+on:
+  pull_request:
+    paths:
+      - "scripts/mobilenetv3_small_int8_original_probe.py"
+      - ".github/workflows/tinyai-mobilenetv3-int8-original.yml"
+      - "registry/MODELS.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-int8-classifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install original TFLite interpreter + pin-aware Hub source
+        run: python3 -m pip install --user 'numpy==1.26.4' 'pillow==11.3.0' 'tflite-runtime==2.14.0' 'huggingface_hub==0.36.0'
+      - name: Download exact-pinned INT8 checkpoint and run real ImageNet dog photos and white control
+        run: python3 -m scripts.mobilenetv3_small_int8_original_probe --output build/tai003-real-int8.json
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tai003-int8-original-image-proof
+          path: build/tai003-real-int8.json
+          retention-days: 30
+          if-no-files-found: warn
