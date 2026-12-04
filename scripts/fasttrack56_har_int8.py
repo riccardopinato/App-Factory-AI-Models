@@ -100,19 +100,30 @@ def main(task):
   quality=report_metrics["accuracy"]>=.86 and report_metrics["macro_f1"]>=.85
   task_scope="UCI HAR six daily activities, OFFICIAL subject-disjoint 30-person 50Hz original 561 feature vectors"
  else:
-  normal=train_labels==0
-  scaler=StandardScaler().fit(tr[normal])
-  xtr=np.clip(scaler.transform(tr[normal]),-7,7).astype(np.float32)
+  # Training and threshold choice are restricted to official UCI TRAIN
+  # subjects; the original nine TEST subjects are only evaluated once.
+  # Stratification is by subject, never by row, to prevent subject leakage.
+  source_subjects=sorted(set(train_subjects))
+  rng=np.random.default_rng(42)
+  rng.shuffle(source_subjects)
+  val_subjects=set(source_subjects[:max(3,int(len(source_subjects)*.25))])
+  fit_mask=np.array([s not in val_subjects for s in train_subjects])
+  calibration_mask=~fit_mask
+  if set(train_subjects[fit_mask])&set(train_subjects[calibration_mask]):
+   raise ValueError("train/threshold validation subjects overlap")
+  normal_fit=fit_mask&(train_labels==0)
+  scaler=StandardScaler().fit(tr[normal_fit])
+  train_x=np.clip(scaler.transform(tr[normal_fit]),-7,7).astype(np.float32)
+  calibration_x=np.clip(scaler.transform(tr[calibration_mask]),-7,7).astype(np.float32)
+  calibration_labels=(train_labels[calibration_mask]!=0)
   xte=np.clip(scaler.transform(te),-7,7).astype(np.float32)
-  # Normal training only; no test subject labels/calibration leakage.
-  rng=np.random.default_rng(42);rng.shuffle(xtr)
-  fit_count=int(len(xtr)*.8)
-  train_x=xtr[:fit_count];calibration_x=xtr[fit_count:]
-  model=tf.keras.Sequential([tf.keras.layers.Input((561,)),tf.keras.layers.Dense(32,activation="relu"),
-        tf.keras.layers.Dense(8,activation="relu"),tf.keras.layers.Dense(32,activation="relu"),
+  if min(sum(calibration_labels),sum(~calibration_labels))<25:
+   raise ValueError("insufficient calibration positives/negatives")
+  model=tf.keras.Sequential([tf.keras.layers.Input((561,)),tf.keras.layers.Dense(48,activation="relu"),
+        tf.keras.layers.Dense(12,activation="relu"),tf.keras.layers.Dense(48,activation="relu"),
         tf.keras.layers.Dense(561,activation="linear")])
-  model.compile(optimizer=tf.keras.optimizers.Adam(.002),loss="mse")
-  model.fit(train_x,train_x,epochs=20,batch_size=64,verbose=0,validation_split=.1,shuffle=True)
+  model.compile(optimizer=tf.keras.optimizers.Adam(.0015),loss="mse")
+  model.fit(train_x,train_x,epochs=26,batch_size=64,verbose=0,validation_split=.1,shuffle=True)
   def rep():
    for row in train_x[::10]:yield [row[None,:]]
   converter=tf.lite.TFLiteConverter.from_keras_model(model)
@@ -121,19 +132,40 @@ def main(task):
   converter.inference_input_type=tf.int8;converter.inference_output_type=tf.int8
   data=converter.convert()
   calibrated=collect(data,calibration_x)
-  threshold=float(np.quantile(np.mean((calibrated-calibration_x)**2,axis=1),.975))
+  calibration_error=np.mean((calibrated-calibration_x)**2,axis=1)
+  # Threshold selection sees TRAIN-split validation labels ONLY, NEVER UCI TEST.
+  # Predeclared operating region: subject-disjoint calibration FAR <= 0.18.
+  # Only then maximize F1, with deterministic tie-break towards fewer alarms.
+  candidates=np.unique(np.quantile(calibration_error[~calibration_labels],np.linspace(.80,.995,80)))
+  eligible=[]
+  for t in candidates:
+   guess=calibration_error>t
+   far=float(np.mean(guess[~calibration_labels]))
+   if far<=.18:
+    eligible.append((float(f1_score(calibration_labels,guess)), -far, float(t)))
+  if not eligible: raise ValueError("no calibratable threshold at normal FAR <= 0.18")
+  _,_,threshold=max(eligible)
+  chosen_guess=calibration_error>threshold
   reconstructed=collect(data,xte)
   anomaly=np.mean((reconstructed-xte)**2,axis=1)>threshold
   ground=test_labels!=0
   report_metrics={"normal_class":"WALKING","anomaly_definition":"ALL_FIVE_OTHER_ACTIVITY_CLASSES",
-   "threshold_quantile":.975,"threshold":round(threshold,6),
+   "threshold_policy":"subject-disjoint TRAIN subjects, calibration FAR<=0.18, max F1; UCI TEST untouched",
+   "threshold":round(threshold,6),
+   "calibration_subjects":len(val_subjects),
+   "model_training_subjects":len(set(train_subjects[fit_mask])),
+   "calibration_normal":int(sum(~calibration_labels)),
+   "calibration_anomaly":int(sum(calibration_labels)),
+   "calibration_f1":round(float(f1_score(calibration_labels,chosen_guess)),6),
+   "calibration_normal_false_alarm_rate":round(float(np.mean(chosen_guess[~calibration_labels])),6),
    "binary_f1":round(float(f1_score(ground,anomaly)),6),
    "anomaly_precision":round(float(precision_score(ground,anomaly)),6),
    "anomaly_recall":round(float(recall_score(ground,anomaly)),6),
    "normal_false_alarm_rate":round(float(np.mean(anomaly[~ground])),6),
    "test_normal":int(sum(~ground)),"test_anomaly":int(sum(ground))}
   quality=report_metrics["binary_f1"]>=.85 and report_metrics["anomaly_recall"]>=.85 and report_metrics["normal_false_alarm_rate"]<=.20
-  task_scope="UCI HAR walking-only unsupervised trained anomaly reconstruction; nonwalking activity outliers"
+  task_scope="UCI HAR walking-only trained INT8 anomaly reconstruction with subject-disjoint train calibration and untouched test subjects"
+
  file=out/"model_int8.tflite";file.write_bytes(data)
  preprocess={"mean":scaler.mean_.tolist(),"scale":scaler.scale_.tolist(),
             "feature_count":561,"task":task,"labels":ACTIVITY if task=="TAI-023" else ["WALKING","OTHER_ACTIVITY"],
