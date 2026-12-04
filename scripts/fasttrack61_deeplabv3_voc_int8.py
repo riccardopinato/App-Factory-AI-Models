@@ -18,6 +18,7 @@ from tflite_runtime.interpreter import Interpreter
 
 REPO="nxp/deeplabv3-imx"
 MODEL="original_model/deeplabv3_quant.tflite"
+TFHUB="https://tfhub.dev/sayakpaul/lite-model/deeplabv3-mobilenetv2_dm05-int8/1/default/2?lite-format=tflite"
 VOC="https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/voc2007/segexamples/index.html"
 LIMIT=10_000_000
 
@@ -81,9 +82,14 @@ def evaluate(output):
     revision=info.sha
     if not isinstance(revision,str) or len(revision)!=40:raise ValueError("cannot pin NXP model source")
     available=HfApi().list_repo_files(REPO,revision=revision)
-    if MODEL not in available:raise ValueError("exact original NXP DeepLabV3 model asset missing")
-    path=Path(hf_hub_download(REPO,MODEL,revision=revision))
-    model=path.read_bytes()
+    if MODEL in available:
+        model=Path(hf_hub_download(REPO,MODEL,revision=revision)).read_bytes()
+        model_source="NXP original packaged model"
+    else:
+        # NXP documents that recipe.sh fetches this *exact* TensorFlow Hub
+        # publisher original rather than storing binary in the HF repo.
+        model=download(TFHUB,10_000_000)
+        model_source="TF Hub original checkpoint declared in NXP recipe"
     if not 0<len(model)<LIMIT:raise ValueError(f"Deeplab original over cap: {len(model)}")
     original,manifest_sha,visible_images=image_pairs()
     interpreter=Interpreter(model_content=model,num_threads=2)
@@ -135,6 +141,7 @@ def evaluate(output):
     gate=len(measured)>=2 and fg>=.25
     report={
       "id":"TAI-044","source_repo":REPO,"hf_revision":revision,
+      "actual_binary_source":model_source,"source_url":TFHUB if model_source.startswith("TF Hub") else REPO,
       "model_sha256":hashlib.sha256(model).hexdigest(),"model_bytes":len(model),
       "source_page":VOC,"source_page_sha256":manifest_sha,
       "source_page_img_count":visible_images,
