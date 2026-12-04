@@ -6,13 +6,13 @@
 
 | Famiglia | Totale | E0 | E1 | E2 | E3 | E4/E5 | Prossimi esperimenti |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Vision (immagini/visione) | 17 | 4 | 0 | 0 | 13 | 0 | Correzione checkpoint E0 e benchmark etichettati per rilevamento, pose, maschere, SR |
+| Vision (immagini/visione) | 17 | 2 | 0 | 0 | 15 | 0 | Correzione checkpoint E0 e benchmark etichettati per rilevamento, pose, maschere, SR |
 | Audio e voce | 17 | 5 | 0 | **1** | 11 | 0 | **TAI-030 VAD HOLD**: voce/rumore/silenzio con frontend originale; gli altri E3 su corpus indipendenti |
 | Testo e NLP | 5 | 1 | 0 | 0 | 4 | 0 | Accuratezza lingue su frasi brevi e confronto semantico italiano |
 | OCR/documenti | 4 | 2 | 0 | 0 | 2 | 0 | Dataset documenti annotati, scoring riconoscitore e detector |
 | Generazione di testo | 3 | 1 | 0 | 0 | 2 | 0 | TAI-016 e TAI-017: prove E3 Linux INT8 limitate a tre prompt, prossimo test su dataset indipendenti |
 | Sensori/dati tabellari | 6 | 3 | 0 | 0 | 3 | 0 | Dataset per manutenzione/anomalie, training data leakage, target/app specifici |
-| **Totale** | **52** | **15** | **0** | **1** | **36** | **0** | |
+| **Totale** | **52** | **13** | **0** | **1** | **38** | **0** | |
 
 `registry/MODELS.json` resta l'unica source of truth degli stadi. Il nuovo [registro derivato delle corsie](../reports/FASTTRACK50_FUNCTIONAL_LANES.json) viene rigenerato da `scripts/fasttrack50_functional_lanes.py` e verifica l'assegnazione **esatta una volta** di tutti i 52 ID. Le corsie non sono rami Git permanenti: sono unità di lavoro, PR indipendenti per le modifiche reali e job CI separati (niente sei copie divergenti di un catalogo).
 
@@ -89,3 +89,7 @@ TAI-039 E0→E3 solo su due originali WAV e sei rumori aggiunti gaussiani; model
 ## FastTrack 6.3 — E3 DeepFilterNet3 originale (04/12/2026)
 
 TAI-040 E0→E3 solo su vero modello SHA verificato 8.716.140 byte, pipeline DeepFilterNet3 PyTorch+libDF originale su 2 WAV vocali e 6 rumori gaussiani aggiunti, 6/6 miglioramenti SI-SDR. [Run fonte PASS](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47342910382). Il pacchetto misurato contiene pesi+config, **non** il runtime nativo; nessuna prova qualità su rumori naturali, Android E4 o consumer E5. [Rapporto](FASTTRACK63_DEEPFILTERNET3_E3.md).
+
+## FastTrack 6.4 — 2 E3 YOLO interni INT8, licenze HOLD
+
+TAI-010 e TAI-014 E0→E3 tecnico Linux solo su checkpoint originali e quattro immagini originali COCO8 di validazione distinte dalle quattro immagini di calibrazione TRAIN. mAP@50 rispettivamente 0,568857 / 0,609268, checkpoint TFLite da 2,84 MB / 3,28 MB. [CI sorgente PASS](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47343617151). Non certifica COCO standard 5k o 50k immagini. **Licenza commerciale AGPL-3.0/Enterprise HOLD**: i due modelli non sono autorizzati al riuso nelle app proprietarie, Android E4/E5 assente. [Rapporto](FASTTRACK64_DUAL_YOLO_INT8_E3.md).

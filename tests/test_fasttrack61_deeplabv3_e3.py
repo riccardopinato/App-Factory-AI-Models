@@ -47,7 +47,7 @@ class OriginalDeeplabVOCProof(unittest.TestCase):
     def test_no_other_bulk_promotions(self):
         counts={grade:sum(x["evidence_level"]==grade for x in self.db["models"])
                 for grade in ("E0","E1","E2","E3","E4","E5")}
-        self.assertEqual(counts,{"E0":15,"E1":0,"E2":1,"E3":36,"E4":0,"E5":0})
+        self.assertEqual(counts,{"E0":13,"E1":0,"E2":1,"E3":38,"E4":0,"E5":0})
 
 if __name__=="__main__":
     unittest.main()
