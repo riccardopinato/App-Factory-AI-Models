@@ -25,6 +25,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends autoconf automake libtool pkg-config build-essential
           python3 -m pip install --user numpy==1.26.4 scipy==1.14.1
+      - name: Verify SI-SDR math and alignment with numpy/scipy actually installed
+        run: python3 -m unittest discover -s tests -p test_rnnoise_real_speech_quality.py -v
       - name: Exact unmodified publisher commit and model version
         run: |
           git clone https://github.com/xiph/rnnoise.git build/rnnoise
