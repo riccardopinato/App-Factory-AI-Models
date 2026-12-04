@@ -870,8 +870,7 @@
       "commercial_rights_approved": false,
       "consumer_integrated": false,
       "gaps": [
-        "diverse_original_independent_naturally_noisy_speech_corpus",
-        "complete_android_runtime_pack_size",
+        "diverse_real_audio_with_positive_negative_false_accept_reject",
         "real_ARM64_Android_device_benchmark",
         "exact_pack_commercial_rights_review",
         "consumer_app_integration_and_evidence"
