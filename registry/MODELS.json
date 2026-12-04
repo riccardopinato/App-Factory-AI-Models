@@ -131,18 +131,18 @@
       "id": "TAI-003",
       "name": "MobileNetV3 Small INT8",
       "category": "vision-classification",
-      "source_url": "https://ai.google.dev/edge/litert",
+      "source_url": "https://huggingface.co/Arm/mobilenet-v3-small-int8-litert/tree/0b9acaaed20112352ee720ad002653930fe98c8b",
       "license": "unknown",
       "license_status": "unreviewed",
-      "evidence_level": "E0",
-      "size_note": "quantized checkpoint not selected",
+      "evidence_level": "E3",
+      "size_note": "E3 narrow Linux CPU TFLite from Arm original INT8 internal PTQ MobileNetV3 Small with FLOAT32 NCHW image input and INT8 1000-class logits output. Verified model 2,952,376 B SHA256 6a6b1d..., two independent original real dog photos top5 ImageNet canine labels (PyTorch Samoyed and Google Labrador), white negative execution. Publisher separate ImageNet performance claims not independently reproduced; no full INT8 input, Android, rights or E4/E5.",
       "app_candidates": [
         "Android Omni Cleaner",
         "FrameLab"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 2952376,
+      "pack_sha256": "6a6b1d103220c1c2b45e297c58659b8dad5664850c0234791311ea8de6bfbb6e",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
       "catalog_status": "candidate",
@@ -153,7 +153,58 @@
       "intake_reviewed_at": "2026-12-03",
       "related_model_ids": [
         "TAI-036"
-      ]
+      ],
+      "source_repo": "Arm/mobilenet-v3-small-int8-litert",
+      "source_commit": "0b9acaaed20112352ee720ad002653930fe98c8b",
+      "source_type": "hf_revision_sha",
+      "source_assets": [
+        {
+          "path": "mobilenet_v3_small_android_litert_optimized.tflite",
+          "bytes": 2952376,
+          "sha256": "6a6b1d103220c1c2b45e297c58659b8dad5664850c0234791311ea8de6bfbb6e"
+        }
+      ],
+      "source_total_bytes": 2952376,
+      "source_bytes_verified": true,
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47328038797",
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47328038797",
+      "upstream_test_path": "scripts/mobilenetv3_small_int8_original_probe.py",
+      "model_asset_kind": "publisher_Arm_static_PTQ_INT8_internal_TFLite_torchvision_MobileNetV3_small",
+      "test_scope": "Immutable Arm model revision 0b9acaaed201...; Linux CPU original TFLite inference through tflite-runtime 2.14.0; 224x224 NCHW torchvision ImageNet normalization; input float32, original INT8 internal graph, INT8 class-logit output; exact SHA256 photo 1 f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a, dog top5 [258,259,270,257,248]; photo 2 d4cb12ea8a768582562e1f1c0c930ea6fc4757f5b66551b986b41498efd75ca1, dog top5 [208,207,176,173,151]; white control finite CPU output.",
+      "certification_scope": "E3 only: publisher Arm INT8-internal optimized MobileNetV3 Small classifier TFLite 2,952,376B, SHA256 pinned and immutable HF revision; original real Samoyed and Labrador photographs top5 correct ImageNet dog-class group, white image negative graph execution, Linux x86_64 CPU; FLOAT32 NCHW input, INT8 internal compute and INT8 logits output.",
+      "certification_limits": "Only two independently sourced and SHA256-checked dog photographs and a synthetic white negative; not full ImageNet 50k evaluation, top-1 performance certification, multiple species, image calibration, mobile/SME2/OEM hardware, general image classifier accuracy, on-device Android ARM64 benchmarks, GPU, license clearance, or product integration. Manufacturer's ImageNet 50k/Top1 65.28% figures are publisher claims, not reproduced. Source/model BSD-3-Clause card does not constitute a completed downstream license decision. Input FLOAT32, so not full INT8 I/O. No E4/E5.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47328038797",
+        "source_pr_head_sha": "347d7bdb0b484107a60afff6019c57d7958098be",
+        "method": "Download Arm exact HF revision original 2,952,376B optimized TFLite with SHA256; inspect INT8 tensor graph and INT8 class output; execute CPU inference with source-documented torchvision 232 resize 224 center crop and ImageNet mean/std, two independently sourced real dog photos plus synthetic white negative; image top5 ImageNet canine labels verified; CI exact-head successful.",
+        "source_model_repo": "Arm/mobilenet-v3-small-int8-litert",
+        "source_model_revision": "0b9acaaed20112352ee720ad002653930fe98c8b",
+        "exact_checkpoint_sha256": "6a6b1d103220c1c2b45e297c58659b8dad5664850c0234791311ea8de6bfbb6e",
+        "exact_checkpoint_bytes": 2952376,
+        "image_1_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+        "image_2_sha256": "d4cb12ea8a768582562e1f1c0c930ea6fc4757f5b66551b986b41498efd75ca1",
+        "image_1_top5": [
+          258,
+          259,
+          270,
+          257,
+          248
+        ],
+        "image_2_top5": [
+          208,
+          207,
+          176,
+          173,
+          151
+        ],
+        "real_photo_count": 2,
+        "blank_negative_executed": true,
+        "float32_input": true,
+        "int8_internal": true,
+        "int8_logits_output": true,
+        "android_tested": false,
+        "commercial_rights_approved": false
+      }
     },
     {
       "id": "TAI-004",
@@ -2243,18 +2294,18 @@
       "source_url": "https://github.com/xiph/rnnoise",
       "license": "unknown",
       "license_status": "unreviewed",
-      "evidence_level": "E0",
-      "size_note": "Wave 2: official Xiph source commit and model_version SHA256 pinned, but original compressed transport archive is >50MB (CI bounded read); not an eligible model-pack measurement. No unpacked compact weights, inference, E1 or commercial rights verified.",
+      "evidence_level": "E3",
+      "size_note": "E3 narrowly scoped Linux original Xiph RNNoise C engine: 8 real Google Speech Commands speakers x 2 noisy-mix conditions, 15/16 positive SI-SDR improvements; median +12.4445 dB. Original exact publisher SHA and source C build, 3,544,320B exported native weights. Complete conservative Linux proof-pack includes .so, executable and separately exported weights: 7,339,208B, SHA256 of verified manifest da37ae05... . Synthetic added noise; no natural noisy corpus, device, OEM, app or commercial license clearance.",
       "app_candidates": [
         "Notes-Ecosistema",
         "FrameLab"
       ],
-      "pack_verified_bytes": null,
-      "pack_sha256": null,
-      "inference_tested": false,
+      "pack_verified_bytes": 7339208,
+      "pack_sha256": "da37ae05b70cf8842b0449cea06d7595e1d77b1d21f52f50d17fb824b25579cc",
+      "inference_tested": true,
       "device_tested": false,
       "consumer_integrated": false,
-      "catalog_status": "hold",
+      "catalog_status": "candidate",
       "created_at": "2026-12-03",
       "origin": "User proposal 2026-12-03: eight sub-10MB AI categories; unverified model family",
       "kind": "unverified_user_proposal",
@@ -2263,8 +2314,42 @@
       "rnnoise_official_archive_url": "https://media.xiph.org/rnnoise/models/rnnoise_data-0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37.tar.gz",
       "rnnoise_official_archive_expected_sha256": "0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37",
       "source_rights_note": "Xiph source COPYING BSD-family notice; original model weights archive redistribution status not independently approved for monetized apps. HOLD.",
-      "upstream_test_path": "scripts/rnnoise_source_discovery.py",
-      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47117357168"
+      "upstream_test_path": "scripts/rnnoise_real_speech_quality.py",
+      "source_ci_run": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47327305192",
+      "source_type": "publisher_sha256",
+      "source_sha256": "0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37",
+      "source_artifact_url": "https://media.xiph.org/rnnoise/models/rnnoise_data-0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37.tar.gz",
+      "source_assets": [
+        {
+          "path": "weights_blob.bin (C-source-exported original RNNoise model)",
+          "bytes": 3544320,
+          "sha256": "1ad07b428be34c74d9678d05b3c387b73ccf0e6203a1a5f9ce58689b30b303c8"
+        }
+      ],
+      "test_evidence_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47327305192",
+      "model_asset_kind": "publisher_original_RNNoise_C_native_weight_blob_plus_compiled_linux_DSP_runtime",
+      "test_scope": "Original publisher SHA-locked source/weights C native Linux denoising; eight distinct original Google 16kHz real recorded speech speakers, SHA-pinned Google 2026 mini Speech Commands source, each mixed with seeded white and low frequency noise and resampled 48kHz PCM16; real native frame run output with DSP startup/waveform alignment; independent clean-reference SI-SDR 15 positive of 16, median +12.4445 dB; original model+Linux binary+.so measured 7,339,208 B.",
+      "certification_scope": "E3 only: original Xiph RNNoise native C denoiser and weight files, SHA-256 authenticated publisher archive, compiled Linux CPU; eight genuine independent recorded source speakers with two deterministic synthetically-added noise conditions each; SI-SDR enhancement positive on 15/16, median +12.4445dB, complete conservative Linux model and runtime manifest 7,339,208B strictly below 10,000,000.",
+      "certification_limits": "Controlled synthetically-added noise, eight English original talkers and 16 laboratory measurements only, not a naturally noisy real-world corpus or a guarantee of speech enhancement in all conditions. DSP latency up to 15ms aligned using clean reference for scoring. Linux x86_64 compiled runtime, not Android ARM64, other OS/ABI, all dynamic system dependencies, live mic/audio latency, subjective MOS, memory, or power consumption. Original archive is much larger than the compact runtime and is build-time source, not shipped. No commercial redistribution rights decision or consumer E4/E5.",
+      "certification_evidence": {
+        "run_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47327305192",
+        "source_pr_head_sha": "710a673e32dda143f9e08f148804a9ff90948328",
+        "test_artifact_url": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47327305192",
+        "method": "Cloned publisher Xiph rnnoise at Git commit 70f1d256acd4b34a572f999a05c87bf00b67730d; verified model_version and exact downloaded archive sha256; compiled original C and emitted loadable weights blob; ran native sample-frame denoiser on 8 different original Google speaker WAVs mixed with 2 seeded synthetic noise sources each, 16 independent paired SI-SDR scores; measured conservative runtime source pack.",
+        "original_model_source_commit": "70f1d256acd4b34a572f999a05c87bf00b67730d",
+        "original_model_archive_sha256": "0a8755f8e2d834eff6a54714ecc7d75f9932e845df35f8b59bc52a7cfe6e8b37",
+        "source_dataset_sha256": "49650f2341b26d886b46b3f4fb8fed59e30300b17550f1ee4a768b3106cf93a0",
+        "distinct_real_speakers": 8,
+        "paired_quality_tests": 16,
+        "positive_si_sdr_improvements": 15,
+        "median_si_sdr_gain_db": 12.4445,
+        "verified_linux_pack_bytes": 7339208,
+        "verified_pack_manifest_sha256": "da37ae05b70cf8842b0449cea06d7595e1d77b1d21f52f50d17fb824b25579cc",
+        "exported_original_weights_bytes": 3544320,
+        "exported_original_weights_sha256": "1ad07b428be34c74d9678d05b3c387b73ccf0e6203a1a5f9ce58689b30b303c8",
+        "android_tested": false,
+        "commercial_rights_approved": false
+      }
     },
     {
       "id": "TAI-039",
