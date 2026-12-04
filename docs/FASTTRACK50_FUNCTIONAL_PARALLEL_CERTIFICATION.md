@@ -7,12 +7,12 @@
 | Famiglia | Totale | E0 | E1 | E2 | E3 | E4/E5 | Prossimi esperimenti |
 |---|---:|---:|---:|---:|---:|---:|---|
 | Vision (immagini/visione) | 17 | 6 | 0 | 0 | 11 | 0 | Correzione checkpoint E0 e benchmark etichettati per rilevamento, pose, maschere, SR |
-| Audio e voce | 17 | 8 | 0 | **1** | 8 | 0 | **TAI-030 VAD HOLD**: voce/rumore/silenzio con frontend originale; gli altri E3 su corpus indipendenti |
+| Audio e voce | 17 | 7 | 0 | **1** | 9 | 0 | **TAI-030 VAD HOLD**: voce/rumore/silenzio con frontend originale; gli altri E3 su corpus indipendenti |
 | Testo e NLP | 5 | 1 | 0 | 0 | 4 | 0 | Accuratezza lingue su frasi brevi e confronto semantico italiano |
 | OCR/documenti | 4 | 2 | 0 | 0 | 2 | 0 | Dataset documenti annotati, scoring riconoscitore e detector |
 | Generazione di testo | 3 | 1 | 0 | 0 | 2 | 0 | TAI-016 e TAI-017: prove E3 Linux INT8 limitate a tre prompt, prossimo test su dataset indipendenti |
 | Sensori/dati tabellari | 6 | 3 | 0 | 0 | 3 | 0 | Dataset per manutenzione/anomalie, training data leakage, target/app specifici |
-| **Totale** | **52** | **20** | **0** | **1** | **31** | **0** | |
+| **Totale** | **52** | **19** | **0** | **1** | **32** | **0** | |
 
 `registry/MODELS.json` resta l'unica source of truth degli stadi. Il nuovo [registro derivato delle corsie](../reports/FASTTRACK50_FUNCTIONAL_LANES.json) viene rigenerato da `scripts/fasttrack50_functional_lanes.py` e verifica l'assegnazione **esatta una volta** di tutti i 52 ID. Le corsie non sono rami Git permanenti: sono unità di lavoro, PR indipendenti per le modifiche reali e job CI separati (niente sei copie divergenti di un catalogo).
 
@@ -69,3 +69,7 @@ Original source-labeled data: UCI 267 banknote (XGBoost TAI-012), UCI 186 wine r
 ## Batch 10 — FastTrack 5.8: TAI-019 LightGBM E3, original 21-model E0 cohort
 
 [Original publisher-source training / five holdouts CI](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47306134700): UCI 186 Wine Quality 6.497 rows; selected genuine LightGBM checkpoint 100.485 byte SHA256 `37bd5a20ca2602c23ed4751f8815bb2d102fc3bc4942a60283a8d14fc98ca135`; original archive SHA256 `3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4`. Five 1.625-row stratified holdouts, original LightGBM booster saved/reloaded and CPU inference matched; F1 0,995110–0,998369, ROC AUC 0,997487–0,999596. **Only wine red-vs-white task**, not Battery Guard, CashMate or generic framework. Remaining 20 E0 have explicit original-source/quality/rights blockers. No E4/E5.
+
+## FastTrack 6.0 — E3 RNNoise (nuovo risultato, 04/12/2026)
+
+TAI-038 è passato E0 → E3 *solo Linux C nativo, sorgente Xiph fissata, con 8 registrazioni vocali reali e 16 confronti con rumore aggiunto sintetico*. [Run originale PASS](https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47327305192). Il modello e la libreria/eseguibile misurati insieme a 7.339.208 B includono per conservatività anche i pesi esportati separatamente. Non sostituisce test Android, rumore reale non sintetico, MOS o chiarimento licenze commerciali. Vedi [certificazione E3 circoscritta](FASTTRACK60_RNNOISE_E3.md).
