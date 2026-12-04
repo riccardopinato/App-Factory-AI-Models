@@ -26,7 +26,9 @@ jobs:
       - name: Install original reproducible pinned Ultralytics YOLO INT8 LiteRT CPU toolchain
         run: |
           python3 -m pip install --user --upgrade pip
-          python3 -m pip install --user 'ultralytics==8.4.215' 'tensorflow-cpu==2.17.1' 'tflite-runtime==2.14.0'
+          python3 -m pip install --user 'numpy==1.26.4' 'ultralytics==8.3.100' 'tensorflow-cpu==2.15.1' 'tflite-runtime==2.14.0'
+      - name: Confirm stable pre-LiteRT native TFLite runtime versions
+        run: python3 -c "import numpy, tensorflow, ultralytics; print(numpy.__version__,tensorflow.__version__,ultralytics.__version__)"
       - name: Validate source and stage contract independently from model execution
         run: python3 -m unittest discover -s tests -p test_fasttrack62_original_yolo.py -v
       - name: Perform source original checkpoint to static INT8 export and independently labeled COCO8 validation
