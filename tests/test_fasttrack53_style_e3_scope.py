@@ -23,7 +23,7 @@ class StyleTransferDonorScopeTests(unittest.TestCase):
   m=json.loads((ROOT/"reports/FASTTRACK49_CERTIFICATION_MATRIX.json").read_text())
   f=json.loads((ROOT/"reports/FASTTRACK50_FUNCTIONAL_LANES.json").read_text())
   self.assertEqual(m["total"],52)
-  self.assertEqual(m["counts"],{"E0": 16,"E1":0,"E2":1,"E3": 35,"E4":0,"E5":0})
+  self.assertEqual(m["counts"],{"E0": 15,"E1":0,"E2":1,"E3": 36,"E4":0,"E5":0})
   self.assertEqual(f["counts"],m["counts"])
   self.assertEqual(next(x for x in m["models"] if x["id"]=="TAI-052")["lane"],"quality")
 
