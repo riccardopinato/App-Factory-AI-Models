@@ -104,6 +104,56 @@ def main():
     asset=app/"android/app/src/main/assets/micro_speech_quantized.tflite"
     asset.parent.mkdir(parents=True,exist_ok=True)
     asset.write_bytes(data)
+    # Only the ML variant invokes the bridge. The baseline above stays unchanged.
+    # This app logs an unambiguous machine-readable result after a real Android launch.
+    # Synthetic all-zero tensor input is a graph smoke, never a keyword-accuracy test.
+    dart=app/"lib/main.dart"
+    dart.write_text("""import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+void main() => runApp(const TinyAiProbe());
+
+class TinyAiProbe extends StatefulWidget {
+  const TinyAiProbe({super.key});
+  @override
+  State<TinyAiProbe> createState() => _TinyAiProbeState();
+}
+
+class _TinyAiProbeState extends State<TinyAiProbe> {
+  String status = 'STARTING';
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      const bridge = MethodChannel('tinyai_cpu_probe');
+      try {
+        final sw = Stopwatch()..start();
+        final result = await bridge.invokeMapMethod<String, dynamic>('infer')
+            .timeout(const Duration(seconds: 15));
+        sw.stop();
+        final input = result?['inputBytes'];
+        final output = result?['outputBytes'];
+        final model = result?['modelBytes'];
+        if (input is! int || input <= 0 ||
+            output is! int || output <= 0 || model != 18800) {
+          throw StateError('invalid native response: $result');
+        }
+        final marker = 'TINYAI_ANDROID_INFER_OK input=$input output=$output model=$model latencyMs=${sw.elapsedMilliseconds}';
+        debugPrint(marker);
+        if (mounted) setState(() => status = marker);
+      } catch (e) {
+        final marker = 'TINYAI_ANDROID_INFER_FAIL $e';
+        debugPrint(marker);
+        if (mounted) setState(() => status = marker);
+      }
+    });
+  }
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    home: Scaffold(body: Center(child: Text(status, textDirection: TextDirection.ltr))),
+  );
+}
+""",encoding="utf-8")
     execute(command,app)
     variant=details(apk)
     delta=variant["bytes"]-baseline["bytes"]
