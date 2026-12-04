@@ -5,10 +5,10 @@
   "factory_baseline": "44bdca48b0c27ee4692780ff666102dac2221b2b",
   "catalog_total": 52,
   "counts": {
-    "E0": 18,
+    "E0": 17,
     "E1": 0,
     "E2": 1,
-    "E3": 33,
+    "E3": 34,
     "E4": 0,
     "E5": 0
   },
@@ -30,10 +30,10 @@
       "lane": "vision",
       "model_count": 17,
       "counts": {
-        "E0": 5,
+        "E0": 4,
         "E1": 0,
         "E2": 0,
-        "E3": 12,
+        "E3": 13,
         "E4": 0,
         "E5": 0
       },
@@ -219,17 +219,15 @@
         {
           "id": "TAI-044",
           "category": "vision-segmentation",
-          "stage": "E0",
+          "stage": "E3",
           "status": "candidate",
-          "source_pinned": false,
-          "pack_under_limit_verified": false,
+          "source_pinned": true,
+          "pack_under_limit_verified": true,
           "android_device_tested": false,
           "commercial_rights_approved": false,
-          "next_gate": "SOURCE_LOCK_CHECKPOINT_PACK_RIGHTS_BEFORE_INFERENCE",
+          "next_gate": "RUN_DIVERSE_HELD_OUT_QUALITY_AND_ARM64_READINESS_NOT_E4",
           "blockers": [
-            "pin_exact_checkpoint_and_source_hash",
-            "verify_complete_pack_under_10000000_bytes",
-            "execute_original_source_functional_inference",
+            "independent_representative_positive_negative_quality_benchmark",
             "real_ARM64_Android_device_benchmark",
             "exact_pack_commercial_rights_review",
             "consumer_app_integration_and_evidence"

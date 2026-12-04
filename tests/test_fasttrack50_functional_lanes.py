@@ -23,7 +23,7 @@ class FunctionalLanesTests(unittest.TestCase):
         self.assertEqual(len(set(ids)), 52)
         self.assertEqual(set(report["functional_lanes"]), set(LANES))
         self.assertEqual(report["counts"],
-                         {"E0": 18, "E1": 0, "E2": 1, "E3": 33, "E4": 0, "E5": 0})
+                         {"E0": 17, "E1": 0, "E2": 1, "E3": 34, "E4": 0, "E5": 0})
         for lane in LANES:
             self.assertGreater(audit_lane(report, lane), 0)
 

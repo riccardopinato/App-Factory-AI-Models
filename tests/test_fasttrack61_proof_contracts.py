@@ -15,9 +15,15 @@ class OriginalInt8ProofContract(unittest.TestCase):
         registry=json.loads((ROOT/"registry/MODELS.json").read_text())
         for ident in SOURCES:
             x=next(m for m in registry["models"] if m["id"]==ident)
-            self.assertEqual(x["evidence_level"],"E0")
-            self.assertFalse(x["inference_tested"])
-            self.assertIsNone(x["pack_verified_bytes"])
+            if ident == "TAI-044":
+                self.assertEqual(x["evidence_level"],"E3")
+                self.assertTrue(x["inference_tested"])
+                self.assertEqual(x["pack_verified_bytes"],1006324)
+                self.assertEqual(x["certification_evidence"]["source_pr_head_sha"],"d4c2ffae87530bc9226dc2f6668378b0947ebc05")
+            else:
+                self.assertEqual(x["evidence_level"],"E0")
+                self.assertFalse(x["inference_tested"])
+                self.assertIsNone(x["pack_verified_bytes"])
 
     def test_both_original_scripts_have_real_integrity_and_quality_gate(self):
         for ident,path in SOURCES.items():
