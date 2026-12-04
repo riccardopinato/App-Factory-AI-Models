@@ -26,8 +26,7 @@ jobs:
       - name: Install original reproducible pinned Ultralytics YOLO INT8 LiteRT CPU toolchain
         run: |
           python3 -m pip install --user --upgrade pip
-          python3 -m pip install --user --index-url https://pypi.org/simple 'numpy==1.26.4' 'ultralytics==8.3.100' 'tensorflow-cpu==2.18.0' 'tflite-runtime==2.14.0'
-          python3 -m pip install --user --index-url https://pypi.org/simple 'onnx==1.17.0' 'onnxruntime==1.19.2' 'onnx2tf==1.26.3' 'onnxscript==0.7.2' 'onnxslim==0.1.31' 'sng4onnx==1.0.4' 'onnx_graphsurgeon==0.5.8' 'tf-keras==2.18.0' 'ai-edge-litert==1.2.0'
+          python3 -m pip install --user --index-url https://pypi.org/simple 'numpy==1.26.4' 'ml-dtypes==0.4.1' 'ultralytics==8.3.100' 'tensorflow==2.18.1' 'tf-keras==2.18.0' 'tflite-runtime==2.14.0' 'onnx==1.17.0' 'onnxruntime==1.19.2' 'onnx2tf==1.26.3' 'onnxscript==0.7.2' 'onnxslim==0.1.31' 'sng4onnx==1.0.4' 'onnx_graphsurgeon==0.5.8' 'ai-edge-litert==1.2.0'
           python3 -m pip check
       - name: Confirm stable pre-LiteRT native TFLite runtime versions
         run: python3 -c "import numpy, tensorflow, ultralytics, onnx2tf, onnxscript; print(numpy.__version__,tensorflow.__version__,ultralytics.__version__,onnx2tf.__version__,onnxscript.__version__)"
