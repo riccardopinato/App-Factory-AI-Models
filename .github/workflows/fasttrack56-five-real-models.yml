@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Validate incremental routing independently of expensive training
-        run: python3 -m unittest -v tests.test_fasttrack57_incremental_selector
+        run: python3 -m unittest discover -s tests -p test_fasttrack57_incremental_selector.py -v
       - name: Resolve actual PR diff or explicit manual selection
         id: choose
         shell: bash
