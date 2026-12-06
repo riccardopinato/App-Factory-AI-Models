@@ -1,0 +1,82 @@
+name: TinyAI FastTrack 6.8 TAI-020 denoising and TAI-007 YAMNet diagnostics
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/fasttrack68_tai020_denoising.py'
+      - 'scripts/fasttrack68_tai007_reference_comparison.py'
+      - 'tests/test_fasttrack68_020_007_contracts.py'
+      - '.github/workflows/fasttrack68-tai020-tai007.yml'
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: python3 -m unittest discover -s tests -p test_fasttrack68_020_007_contracts.py -v
+
+  tai020-denoising:
+    name: TAI-020 denoising INT8 ${{ matrix.variant }} on original subject holdout
+    needs: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        variant: [denoise, sparse]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install original UCI HAR / CPU full INT8 test stack
+        run: python3 -m pip install --user --index-url https://pypi.org/simple 'numpy==1.26.4' 'scikit-learn==1.5.2' 'tensorflow-cpu==2.15.1' 'scipy==1.14.1'
+      - name: Train new denoising autoencoder and evaluate untouched official subjects
+        run: python3 -m scripts.fasttrack68_tai020_denoising --variant ${{ matrix.variant }}
+        env:
+          TF_NUM_INTEROP_THREADS: "2"
+          TF_NUM_INTRAOP_THREADS: "2"
+          OMP_NUM_THREADS: "2"
+          OPENBLAS_NUM_THREADS: "2"
+      - name: Save exact INT8 asset and subject-disjoint evidence (not consumer model)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tai020-fasttrack68-${{ matrix.variant }}-int8
+          path: |
+            build/fasttrack68/tai020/${{ matrix.variant }}/report.json
+            build/fasttrack68/tai020/${{ matrix.variant }}/preprocess.json
+            build/fasttrack68/tai020/${{ matrix.variant }}/model_int8.tflite
+          retention-days: 30
+          if-no-files-found: warn
+
+  tai007-reference:
+    name: TAI-007 INT8 mel vs official TAI-034 float waveform same audio
+    needs: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install Google DSP community INT8 TFLite and MediaPipe Tasks runtimes
+        run: |
+          python3 -m pip install --user --index-url https://pypi.org/simple 'numpy==1.26.4' 'tensorflow-cpu==2.15.1' 'tflite-runtime==2.14.0' 'scipy==1.14.1' 'huggingface_hub==0.36.0' 'mediapipe==0.10.21'
+      - name: Execute both original source-locked models on identical Google/TFLM audio
+        run: python3 -m scripts.fasttrack68_tai007_reference_comparison
+        env:
+          TF_NUM_INTRAOP_THREADS: "2"
+          TF_NUM_INTEROP_THREADS: "2"
+          OMP_NUM_THREADS: "2"
+      - name: Save source-comparative evidence only not downloaded model
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tai007-fasttrack68-official-float-vs-community-int8
+          path: build/fasttrack68/tai007/float_vs_int8.json
+          retention-days: 30
+          if-no-files-found: warn
