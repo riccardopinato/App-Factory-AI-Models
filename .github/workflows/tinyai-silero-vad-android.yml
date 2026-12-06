@@ -1,0 +1,66 @@
+name: TinyAI Silero original E3 Flutter Android ONNX VAD adapter
+on:
+  pull_request:
+    paths:
+      - "adapters/flutter/tinyai_silero_vad/**"
+      - "tests/test_tinyai_silero_vad_plugin.py"
+      - ".github/workflows/tinyai-silero-vad-android.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: python3 -m unittest discover -s tests -p test_tinyai_silero_vad_plugin.py -v
+
+  original-weights:
+    needs: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Acquire exact existing original E3 Silero ONNX and verify git blob SHA1 and SHA256
+        run: |
+          set -euo pipefail
+          python3 -m scripts.fetch_source_pack --model-id TAI-002 --output-dir build/silero-e3
+          python3 scripts/pack_store.py verify --manifest build/silero-e3/pack.json --source-dir build/silero-e3
+
+  native-arm64-build:
+    needs: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate integration host and link only optional Silero adapter
+        run: |
+          set -euo pipefail
+          flutter create --project-name silero_compile_host --platforms android build/silero_compile_host
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('build/silero_compile_host/pubspec.yaml')
+          text=p.read_text()
+          text=text.replace('dependencies:\n', 'dependencies:\n  tinyai_silero_vad:\n    path: ../../adapters/flutter/tinyai_silero_vad\n',1)
+          p.write_text(text)
+          PY
+      - name: Analyze Flutter public API
+        run: |
+          cd build/silero_compile_host
+          flutter pub get
+          flutter analyze --no-pub
+      - name: Compile real Android ARM64 Kotlin/ONNX plugin
+        run: |
+          cd build/silero_compile_host
+          flutter build apk --debug --target-platform android-arm64 --no-pub
+          test -s build/app/outputs/flutter-apk/app-debug.apk
+          echo ORIGINAL_SILERO_ONNX_ANDROID_PLUGIN_BUILD_PASS
