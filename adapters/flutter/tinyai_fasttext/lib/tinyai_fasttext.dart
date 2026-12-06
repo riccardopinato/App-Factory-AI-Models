@@ -21,12 +21,12 @@ class TinyAiFastText {
 
   /// Loads EXACTLY one of the source-SHA-pinned E3 fastText compressed
   /// models. The app supplies assets from the pinned artifact or publisher.
-  /// TAI-025 is English film-review sentiment; TAI-026 is English SMS spam.
+  /// TAI-026 is English SMS spam. TAI-025 remains blocked pending runtime validation.
   Future<void> openE3({
     required String modelId,
     required Uint8List modelBytes,
   }) async {
-    const sizes = {'TAI-001': 938013, 'TAI-025': 718004, 'TAI-026': 705637};
+    const sizes = {'TAI-001': 938013, 'TAI-026': 705637};
     if (sizes[modelId] != modelBytes.lengthInBytes) {
       throw ArgumentError('Unexpected fastText E3 model or byte count');
     }
