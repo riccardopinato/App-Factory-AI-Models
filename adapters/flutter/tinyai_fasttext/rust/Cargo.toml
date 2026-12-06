@@ -1,0 +1,20 @@
+[package]
+name = "tinyai-fasttext-android"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "tinyai_fasttext"
+crate-type = ["cdylib"]
+
+[dependencies]
+jni = "0.21.1"
+fasttext-pure-rs = { git = "https://github.com/silvermine/fasttext-pure-rs", rev = "0c51999f44f6dacec8a0ea9793967efb728201fc" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
