@@ -12,6 +12,8 @@ class TinyAiBridge {
 
   final MethodChannel _channel;
   static const supportedIds = <String>{
+    'TAI-003', // Arm MobileNetV3 internally INT8 ImageNet classification
+    'TAI-044', // DeepLabV3 VOC 21-class segmentation
     'TAI-008', // MobileNetV2 INT8 image classification
     'TAI-047', // MoveNet Lightning INT8 pose 17 keypoints
     'TAI-015', // hands
