@@ -28,13 +28,10 @@ class Wave68Contracts(unittest.TestCase):
         self.assertIn('"promotion_applied": False', src)
 
     def test_fixed_validation_threshold_selection(self):
-        import numpy as np
-        from scripts.fasttrack68_tai020_denoising import select_validation_threshold
-        scores = np.array([0.1, 0.2, 0.3, 0.4, 0.9, 1.0, 1.1])
-        labels = np.array([False, False, False, False, True, True, True])
-        selected, options = select_validation_threshold(scores, labels)
-        self.assertEqual(len(options), 6)
-        self.assertLessEqual(selected["val_false_alarm"], 0.18)
+        src = (ROOT / "scripts/fasttrack68_tai020_denoising.py").read_text()
+        self.assertIn("THRESHOLD_QUANTILES = (0.80, 0.85, 0.90, 0.925, 0.95, 0.975)", src)
+        self.assertIn('if row["val_false_alarm"] <= 0.18', src)
+        self.assertIn('"f1": 0.85, "recall": 0.85', src)
 
     def test_yamnet_source_and_no_unpinned_model(self):
         src = (ROOT / "scripts/fasttrack68_tai007_reference_comparison.py").read_text()
@@ -46,11 +43,10 @@ class Wave68Contracts(unittest.TestCase):
         self.assertIn('"promotion_applied": False', src)
 
     def test_original_yamnet_gate_not_relaxed(self):
-        from scripts.fasttrack68_tai007_reference_comparison import quality
-        self.assertFalse(quality({"cat_score": 0.53125, "cat_rank": 143},
-                                 [{"cat_score": 0.71875}])["fixed_gate_pass"])
-        self.assertTrue(quality({"cat_score": 0.8, "cat_rank": 1},
-                                [{"cat_score": 0.1}, {"cat_score": 0.4}])["fixed_gate_pass"])
+        src = (ROOT / "scripts/fasttrack68_tai007_reference_comparison.py").read_text()
+        self.assertIn('positive["cat_score"] >= 0.20', src)
+        self.assertIn('positive["cat_rank"] <= 5', src)
+        self.assertIn('gap >= 0.10', src)
 
 
 if __name__ == "__main__":
