@@ -49,11 +49,13 @@ class TinyAiBridgePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                         if (lite.supports(id)) {
                             val value = lite.open(id, path)
                             current.close()
+                            style.close()
                             activeModelId = id
                             value
                         } else {
                             val value = current.open(id, path)
                             lite.close()
+                            style.close()
                             activeModelId = id
                             value
                         }
