@@ -21,8 +21,8 @@ pub extern "system" fn Java_com_appfactory_tinyai_fasttext_FastTextNative_open(
             return 0;
         }
     };
-    if bytes.len() != 938_013 {
-        java_error(&mut env, "Original fastText E3 model byte size mismatch");
+    if !matches!(bytes.len(), 938_013 | 705_637) {
+        java_error(&mut env, "Only source-pinned TAI-001 and TAI-026 model sizes are supported");
         return 0;
     }
     let model = match FastText::load_from_reader(Cursor::new(bytes)) {

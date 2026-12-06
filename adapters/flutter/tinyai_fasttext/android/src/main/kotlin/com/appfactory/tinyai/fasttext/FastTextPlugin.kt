@@ -22,6 +22,11 @@ class FastTextPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     private var channel: MethodChannel? = null
     private var native: FastTextNative? = null
     private var modelHandle: Long = 0
+    private var activeModelId: String? = null
+    private val checkpoints = mapOf(
+        "TAI-001" to Pair(938013, "8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83"),
+        "TAI-026" to Pair(705637, "5acaea12ccdf8bd045e6a41bb4e669ed3fe5e3039197ebafca0445ff3abaf2b6"),
+    )
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         channel = MethodChannel(binding.binaryMessenger, "appfactory.tinyai/fasttext").also {
@@ -40,10 +45,13 @@ class FastTextPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                     "open" -> {
                         val bytes = call.argument<ByteArray>("bytes")
                             ?: throw IllegalArgumentException("Expected original lid.176.ftz bytes")
-                        require(bytes.size == 938013) { "Incorrect fastText original size" }
+                        val modelId = call.argument<String>("modelId") ?: "TAI-001"
+                        val registered = checkpoints[modelId]
+                            ?: throw IllegalArgumentException("Unregistered fastText E3 model ID")
+                        require(bytes.size == registered.first) { "Incorrect source model size" }
                         val hash = MessageDigest.getInstance("SHA-256")
                             .digest(bytes).joinToString("") { "%02x".format(it) }
-                        require(hash == "8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83") {
+                        require(hash == registered.second) {
                             "Original fastText TAI-001 checkpoint SHA256 mismatch"
                         }
                         val runtime = native ?: FastTextNative().also { native = it }
@@ -51,8 +59,8 @@ class FastTextPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                         require(candidate != 0L) { "Native fastText load failed" }
                         if (modelHandle != 0L) runtime.close(modelHandle)
                         modelHandle = candidate
-                        mapOf("modelId" to "TAI-001", "languages" to 176,
-                              "sourceSha256" to hash)
+                        activeModelId = modelId
+                        mapOf("modelId" to modelId, "sourceSha256" to hash)
                     }
                     "identify" -> {
                         val text = call.argument<String>("text")
@@ -71,15 +79,23 @@ class FastTextPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                         require(probability.isFinite() && probability in 0.0..1.0) {
                             "Invalid fastText confidence"
                         }
-                        mapOf("modelId" to "TAI-001",
-                              "language" to pieces[0].removePrefix("__label__"),
-                              "confidence" to probability)
+                        val id = activeModelId ?: throw IllegalStateException("Missing E3 model ID")
+                        mapOf("modelId" to id,
+                              "label" to pieces[0].removePrefix("__label__"),
+                              "language" to if (id == "TAI-001") pieces[0].removePrefix("__label__") else "",
+                              "confidence" to probability,
+                              "task" to when (id) {
+                                  "TAI-001" -> "language_id_176"
+                                  "TAI-026" -> "english_sms_spam"
+                                  else -> "unsupported"
+                              })
                     }
                     "close" -> {
                         if (modelHandle != 0L) {
                             native?.close(modelHandle)
                             modelHandle = 0
                         }
+                        activeModelId = null
                         null
                     }
                     else -> throw IllegalStateException("Unknown fastText method")

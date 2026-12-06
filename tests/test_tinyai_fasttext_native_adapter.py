@@ -22,6 +22,23 @@ class FastTextPluginContracts(unittest.TestCase):
         cargo=(P/"rust/Cargo.toml").read_text()
         self.assertIn("0c51999f44f6dacec8a0ea9793967efb728201fc",cargo)
         self.assertIn('crate-type = ["cdylib"]',cargo)
+    def test_original_sms_checkpoint_sha_and_sentiment_hold(self):
+        registry=json.loads((ROOT/"registry/MODELS.json").read_text())["models"]
+        kotlin=(P/"android/src/main/kotlin/com/appfactory/tinyai/fasttext/FastTextPlugin.kt").read_text()
+        dart=(P/"lib/tinyai_fasttext.dart").read_text()
+        rust=(P/"rust/src/lib.rs").read_text()
+        source=(ROOT/"scripts/prepare_e3_fasttext_task_packs.py").read_text()
+        sms=next(m for m in registry if m["id"]=="TAI-026")
+        self.assertEqual(sms["evidence_level"],"E3")
+        self.assertIn(sms["certification_evidence"]["checkpoint_sha256"],kotlin)
+        self.assertIn(str(sms["certification_evidence"]["checkpoint_bytes"]),kotlin)
+        self.assertIn("705_637",rust)
+        self.assertIn("'TAI-026': 705637",dart)
+        self.assertNotIn('"TAI-025" to Pair(',kotlin)
+        self.assertNotIn("'TAI-025': 718004",dart)
+        self.assertIn("15778202488",source)
+        self.assertIn("hashlib.sha256(checkpoint).hexdigest() == sha",source)
+
     def test_thin_flutter_interface_and_no_model_redistribution(self):
         d=(P/"lib/tinyai_fasttext.dart").read_text()
         self.assertIn("Future<Map<String, dynamic>> identify",d)

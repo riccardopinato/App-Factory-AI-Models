@@ -1,3 +1,31 @@
+## FastText E3 — SMS spam TAI-026
+
+Lo stesso plugin Rust/JNI già integrato per TAI-001 può ora caricare anche il checkpoint E3 `TAI-026` per distinguere **SMS inglesi spam/ham**. Il file originale pesa 705.637 byte e viene controllato con SHA-256 prima dell'inferenza. Non dichiarare qualità su email, italiano o messaggi moderni.
+
+`TAI-025` (sentiment di recensioni inglesi) resta **HOLD**: il test di inferenza reale sul motore Rust ha restituito una probabilità fuori dall'intervallo valido. Il suo checkpoint E3 è conservato, ma NON è abilitato nell'adapter Android.
+
+L'asset originale TAI-026 è custodito in un artifact GitHub Actions con retention finita. Per recuperarlo con `gh` (autenticazione GitHub Actions):
+
+```bash
+gh run download 47215485333 --repo riccardopinato/App-Factory-AI-Models --name fasttrack51-e0-spam-pinned-source-experiment --dir build/original-ftz-artifact
+python3 -m scripts.prepare_e3_fasttext_task_packs --model-id TAI-026 --output-dir build/e3-ftz --artifact-dir build/original-ftz-artifact
+```
+
+Dopo aver verificato la licenza prima di includere il modello nell'APK:
+
+```dart
+final ai = TinyAiFastText();
+await ai.openE3(modelId: 'TAI-026', modelBytes: smsSpamModelBytes);
+final report = await ai.identify('Congratulations you won a free prize');
+// report['label'] è "spam" o "ham"; report['confidence'] è lo score
+await ai.close();
+```
+
+La compatibilità del motore nativo e il test Rust Linux non equivalgono a E4 Android o ad autorizzazione di ridistribuzione.
+
+
+---
+
 # TinyAI fastText E3 — riconoscimento 176 lingue offline
 
 Plugin Flutter/Android **indipendente** per TAI-001. Il motore è [fasttext-pure-rs](https://github.com/silvermine/fasttext-pure-rs) MIT, versione sorgente fissata a commit `0c51999f44f6dacec8a0ea9793967efb728201fc`; accetta l'esatto file compresso originale Facebook `lid.176.ftz`.
