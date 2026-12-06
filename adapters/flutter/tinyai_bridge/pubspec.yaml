@@ -1,0 +1,16 @@
+name: tinyai_bridge
+description: Flutter Android bridge for existing SHA-pinned App Factory TinyAI E3 models.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: '>=3.19.0'
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.appfactory.tinyai
+        pluginClass: TinyAiBridgePlugin
