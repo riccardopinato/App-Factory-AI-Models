@@ -1,0 +1,86 @@
+name: TinyAI FastTrack 7.0 genuine source intake and five CPU image model probes
+on:
+  pull_request:
+    paths:
+      - "research/fasttrack70_coral_candidates.json"
+      - "scripts/fasttrack70_source_discovery.py"
+      - "scripts/fasttrack70_coral_cpu.py"
+      - "tests/test_fasttrack70_coral_intake.py"
+      - ".github/workflows/fasttrack70-coral-five-wave.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: python3 -m unittest discover -s tests -p test_fasttrack70_coral_intake.py -v
+
+  discovery:
+    needs: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Verify all 20 exact upstream source listings in ONE API call
+        run: python3 -m scripts.fasttrack70_source_discovery
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fasttrack70-upstream-twenty-listing-evidence
+          path: build/fasttrack70/discovery_20.json
+          retention-days: 30
+
+  cpu-probe:
+    needs: discovery
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        model:
+          - mobilenet_v1_0.25_128_quant.tflite
+          - mobilenet_v1_0.5_160_quant.tflite
+          - mobilenet_v2_1.0_224_quant.tflite
+          - inception_v1_224_quant.tflite
+          - tf2_mobilenet_v1_1.0_224_ptq.tflite
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install original CPU Lite inference and image reader only
+        run: python3 -m pip install --user --index-url https://pypi.org/simple 'numpy==1.26.4' 'tflite-runtime==2.14.0' 'Pillow==10.4.0'
+      - name: Verify exact binary Git hash, run model on source cat/bird/hotdog images
+        run: python3 -m scripts.fasttrack70_coral_cpu --model ${{ matrix.model }}
+      - name: Preserve binary SHA256 and real logits, no original model redistribution
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fasttrack70-source-cpu-${{ matrix.model }}
+          path: build/fasttrack70/cpu/${{ matrix.model }}.json
+          retention-days: 30
+          if-no-files-found: warn
+
+  no-e3-promotion:
+    needs: [contracts, discovery, cpu-probe]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Fail closed if intake runs failed or attempted to grant E3
+        env:
+          CONTRACTS: ${{ needs.contracts.result }}
+          DISCOVERY: ${{ needs.discovery.result }}
+          CPU: ${{ needs.cpu-probe.result }}
+        run: |
+          set -euo pipefail
+          test "$CONTRACTS" = success
+          test "$DISCOVERY" = success
+          test "$CPU" = success
+          python3 -m scripts.fasttrack70_source_discovery --offline
+          python3 -m unittest discover -s tests -p test_fasttrack70_coral_intake.py -v
+          echo FASTTRACK70_SCREENING_AND_CPU_REPORTS_COMPLETE_E3_PROMOTION_ZERO

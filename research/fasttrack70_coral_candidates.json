@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "source": "https://github.com/google-coral/test_data",
+  "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+  "record_count": 20,
+  "scope": "20 upstream concrete publisher-hosted source files, all from vision; NOT five-category coverage",
+  "no_registry_promotion": true,
+  "records": [
+    {
+      "discovery_id": "CORAL-FT70-01",
+      "name": "mobilenet_v1_0.25_128_quant.tflite",
+      "category": "image-classification",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "mobilenet_v1_0.25_128_quant.tflite",
+      "source_git_blob_sha1": "22b67d6a63753ad9907a4c8505632479ac439b94",
+      "source_bytes": 525598,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "imagenet_labels.txt"
+      ],
+      "selected_for_cpu_probe": true,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-02",
+      "name": "mobilenet_v1_0.5_160_quant.tflite",
+      "category": "image-classification",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "mobilenet_v1_0.5_160_quant.tflite",
+      "source_git_blob_sha1": "9e1cfe5f512774a651ce19aab416789463b69665",
+      "source_bytes": 1392846,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "imagenet_labels.txt"
+      ],
+      "selected_for_cpu_probe": true,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-03",
+      "name": "mobilenet_v1_0.75_192_quant.tflite",
+      "category": "image-classification",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "mobilenet_v1_0.75_192_quant.tflite",
+      "source_git_blob_sha1": "cd76cbdc9cfa8ccc7fd1617b62f4fb250e4c9bee",
+      "source_bytes": 2652542,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "imagenet_labels.txt"
+      ],
+      "selected_for_cpu_probe": false,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-04",
+      "name": "mobilenet_v1_1.0_224_quant.tflite",
+      "category": "image-classification",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "mobilenet_v1_1.0_224_quant.tflite",
+      "source_git_blob_sha1": "ed3753826e390f0ddec8c36a8125d0dc97fd43ef",
+      "source_bytes": 4304686,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "imagenet_labels.txt"
+      ],
+      "selected_for_cpu_probe": false,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-05",
+      "name": "mobilenet_v2_1.0_224_quant.tflite",
+      "category": "image-classification",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "mobilenet_v2_1.0_224_quant.tflite",
+      "source_git_blob_sha1": "03533c32dacc1456ff3fe951ebdd5b967ce9e6a0",
+      "source_bytes": 3610798,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "imagenet_labels.txt"
+      ],
+      "selected_for_cpu_probe": true,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-06",
+      "name": "inception_v1_224_quant.tflite",
+      "category": "image-classification",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "inception_v1_224_quant.tflite",
+      "source_git_blob_sha1": "088ffa53d18e2b435e3e8fd1361d2ab46d974b05",
+      "source_bytes": 6724190,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "imagenet_labels.txt"
+      ],
+      "selected_for_cpu_probe": true,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-07",
+      "name": "tf2_mobilenet_v1_1.0_224_ptq.tflite",
+      "category": "image-classification",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "tf2_mobilenet_v1_1.0_224_ptq.tflite",
+      "source_git_blob_sha1": "333f1af94dd03e383d4cccd4b1341d5d4000b664",
+      "source_bytes": 4603838,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "imagenet_labels.txt"
+      ],
+      "selected_for_cpu_probe": true,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-08",
+      "name": "tf2_mobilenet_v2_1.0_224_ptq.tflite",
+      "category": "image-classification",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "tf2_mobilenet_v2_1.0_224_ptq.tflite",
+      "source_git_blob_sha1": "adc0326f06ade4b8d2a571a72d2486a260f987d4",
+      "source_bytes": 4070174,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "imagenet_labels.txt"
+      ],
+      "selected_for_cpu_probe": false,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-09",
+      "name": "tf2_mobilenet_v3_edgetpu_1.0_224_ptq.tflite",
+      "category": "image-classification",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "tf2_mobilenet_v3_edgetpu_1.0_224_ptq.tflite",
+      "source_git_blob_sha1": "b3c5a2e5077018e6dc7e28dd696cda32ab0d62f2",
+      "source_bytes": 4731502,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "imagenet_labels.txt"
+      ],
+      "selected_for_cpu_probe": false,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-10",
+      "name": "efficientnet-edgetpu-S_quant.tflite",
+      "category": "image-classification",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "efficientnet-edgetpu-S_quant.tflite",
+      "source_git_blob_sha1": "46b62bf9b5b589ac8d2854c8459316d42c986340",
+      "source_bytes": 6141752,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "imagenet_labels.txt"
+      ],
+      "selected_for_cpu_probe": false,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-11",
+      "name": "efficientnet-edgetpu-M_quant.tflite",
+      "category": "image-classification",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "efficientnet-edgetpu-M_quant.tflite",
+      "source_git_blob_sha1": "dae2c73bbcb2468d3b2f5bd8061887b860389f47",
+      "source_bytes": 7824672,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "imagenet_labels.txt"
+      ],
+      "selected_for_cpu_probe": false,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-12",
+      "name": "efficientdet_lite0_320_ptq.tflite",
+      "category": "object-detection",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "efficientdet_lite0_320_ptq.tflite",
+      "source_git_blob_sha1": "8f419c65be6fb981a1aec8bffc670a236a892ba2",
+      "source_bytes": 4561184,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "coco_labels.txt"
+      ],
+      "selected_for_cpu_probe": false,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-13",
+      "name": "efficientdet_lite1_384_ptq.tflite",
+      "category": "object-detection",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "efficientdet_lite1_384_ptq.tflite",
+      "source_git_blob_sha1": "0b7cd7fd6e75d148193a406da09eae693f120745",
+      "source_bytes": 6075200,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "coco_labels.txt"
+      ],
+      "selected_for_cpu_probe": false,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-14",
+      "name": "efficientdet_lite2_448_ptq.tflite",
+      "category": "object-detection",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "efficientdet_lite2_448_ptq.tflite",
+      "source_git_blob_sha1": "ad155dbb048b4f8572aefcba6104409a798b74cf",
+      "source_bytes": 7555552,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "coco_labels.txt"
+      ],
+      "selected_for_cpu_probe": false,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-15",
+      "name": "ssd_mobilenet_v1_coco_quant_postprocess.tflite",
+      "category": "object-detection",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "ssd_mobilenet_v1_coco_quant_postprocess.tflite",
+      "source_git_blob_sha1": "1a2270d37dd7d0f84acc49e069391312e697cf12",
+      "source_bytes": 6938269,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "coco_labels.txt"
+      ],
+      "selected_for_cpu_probe": false,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-16",
+      "name": "ssd_mobilenet_v2_coco_quant_postprocess.tflite",
+      "category": "object-detection",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "ssd_mobilenet_v2_coco_quant_postprocess.tflite",
+      "source_git_blob_sha1": "28b6bdee3548170bb999ffcc7248b40d76f6b6b8",
+      "source_bytes": 6220797,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "coco_labels.txt"
+      ],
+      "selected_for_cpu_probe": false,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-17",
+      "name": "ssdlite_mobiledet_coco_qat_postprocess.tflite",
+      "category": "object-detection",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "ssdlite_mobiledet_coco_qat_postprocess.tflite",
+      "source_git_blob_sha1": "f2857fa8b4a89cc285194ab5a636ddbe2def7fde",
+      "source_bytes": 4330856,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "coco_labels.txt"
+      ],
+      "selected_for_cpu_probe": false,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-18",
+      "name": "deeplabv3_mnv2_dm05_pascal_quant.tflite",
+      "category": "image-segmentation",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "deeplabv3_mnv2_dm05_pascal_quant.tflite",
+      "source_git_blob_sha1": "c5fdea1551c6b0b799e92d72ce8a3fe46cdd5e13",
+      "source_bytes": 760904,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "pascal_voc_segmentation_labels.txt"
+      ],
+      "selected_for_cpu_probe": false,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-19",
+      "name": "deeplabv3_mnv2_pascal_quant.tflite",
+      "category": "image-segmentation",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "deeplabv3_mnv2_pascal_quant.tflite",
+      "source_git_blob_sha1": "cfb544901b574fc95309f4d3cd33b81934642f1c",
+      "source_bytes": 2193224,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [
+        "pascal_voc_segmentation_labels.txt"
+      ],
+      "selected_for_cpu_probe": false,
+      "e3_admission": false
+    },
+    {
+      "discovery_id": "CORAL-FT70-20",
+      "name": "movenet_single_pose_lightning_ptq.tflite",
+      "category": "pose-estimation",
+      "source_repo": "google-coral/test_data",
+      "source_commit": "104342d2d3480b3e66203073dac24f4e2dbb4c41",
+      "source_path": "movenet_single_pose_lightning_ptq.tflite",
+      "source_git_blob_sha1": "67a2124a1935f304b3b282a475b9205822dc6274",
+      "source_bytes": 2894840,
+      "discovery_status": "GITHUB_API_METADATA_VERIFIED_BINARY_NOT_YET_SHA256_VERIFIED",
+      "required_assets": [],
+      "selected_for_cpu_probe": false,
+      "e3_admission": false
+    }
+  ]
+}
