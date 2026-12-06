@@ -49,6 +49,34 @@ class NativeE3BridgeContracts(unittest.TestCase):
         self.assertIn("throw UnsupportedError", s)
         self.assertIn("openBundled", s)
 
+    def test_two_more_real_litert_adapters(self):
+        kotlin = (BASE / "android/src/main/kotlin/com/appfactory/tinyai/TinyAiLiteEngine.kt").read_text()
+        dart = DART.read_text()
+        bridge = PLUGIN.read_text()
+        registry = {m["id"]: m for m in
+                    json.loads((ROOT / "registry/MODELS.json").read_text())["models"]}
+        for mid in ("TAI-008", "TAI-047"):
+            model = registry[mid]
+            self.assertEqual(model["evidence_level"], "E3")
+            self.assertIn(model["source_assets"][0]["sha256"], kotlin)
+            self.assertIn("'" + mid + "'", dart)
+            self.assertIn(mid, kotlin)
+        for keyword in ("Interpreter(direct", "active.run(input, output)",
+                        "ByteBuffer.allocateDirect", "resizeWithPad",
+                        "cropAndResize", "MessageDigest.getInstance"):
+            self.assertIn(keyword, kotlin)
+        self.assertIn("lite.openBytes(id, data)", bridge)
+        self.assertIn("lite.inferImage(image)", bridge)
+        self.assertIn("org.tensorflow:tensorflow-lite:2.16.1",
+                      (BASE / "android/build.gradle").read_text())
+
+    def test_litert_pack_integrity_is_not_implicit_e4(self):
+        script = (ROOT / "scripts/prepare_e3_litert_pack.py").read_text()
+        self.assertIn("checked_bytes", script)
+        self.assertIn("build_from_catalog", script)
+        self.assertIn("POSE_SHA", script)
+        self.assertNotIn("evidence_level'] = 'E4'", script)
+
     def test_no_model_weights_committed(self):
         self.assertFalse(any(BASE.rglob("*.tflite")))
         self.assertFalse(any(BASE.rglob("*.task")))
