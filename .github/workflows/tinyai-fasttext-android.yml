@@ -48,9 +48,11 @@ jobs:
           - model: TAI-025
             run: 47215470830
             artifact: fasttrack51-e0-sentiment-authentic-checkpoint
+            sample: This was a delightful film with great acting
           - model: TAI-026
             run: 47215485333
             artifact: fasttrack51-e0-spam-pinned-source-experiment
+            sample: Congratulations you won a free prize
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Fetch genuine source training artifact .ftz and verify canonical checkpoint hash
@@ -69,6 +71,10 @@ jobs:
           assert hashlib.sha256(binary).hexdigest()==meta["sha256"]
           print("REAL_ORIGINAL_E3_FASTTEXT_TASK_SHA256_PASS",sys.argv[1])
           PY
+      - name: Run real host CPU Rust inference on exact original archived E3 checkpoint
+        run: |
+          cargo run --release --manifest-path adapters/flutter/tinyai_fasttext/rust/Cargo.toml --example check_original -- build/e3-ftz/${{ matrix.model }}/model.ftz "${{ matrix.sample }}"
+
 
   android-arm64:
     needs: contracts
