@@ -1,3 +1,34 @@
+## TAI-052 — stile fotografico IA offline, due modelli originali
+
+L'adapter esegue davvero i due checkpoint E3 **Magenta Arbitrary Style Transfer**: prima calcola l'embedding della fotografia di riferimento a 256×256, poi applica lo stile alla fotografia originale a 384×384. Produce un PNG 384×384. Non è un generatore text-to-image.
+
+Acquisire i due asset originali SHA256 (non committati nel repo):
+
+```bash
+python3 -m scripts.prepare_e3_style_pack --output-dir build/e3-app-packs
+```
+
+Dopo aver verificato i diritti di distribuzione, copiarli nella cartella assets dell'app Flutter e caricarli con rootBundle.
+
+```dart
+final ai = TinyAiBridge();
+final predict = await rootBundle.load('assets/tinyai/magenta_arbitrary-image-stylization-v1-256_int8_prediction_1.tflite');
+final transfer = await rootBundle.load('assets/tinyai/magenta_arbitrary-image-stylization-v1-256_int8_transfer_1.tflite');
+await ai.openStyleTransfer(
+  predictionModel: predict.buffer.asUint8List(predict.offsetInBytes, predict.lengthInBytes),
+  transferModel: transfer.buffer.asUint8List(transfer.offsetInBytes, transfer.lengthInBytes),
+);
+final png = await ai.stylize(
+  contentImage: await contentFile.readAsBytes(),
+  styleImage: await styleFile.readAsBytes(),
+);
+await ai.close();
+```
+
+Il modello e l'elaborazione sono locali, CPU, senza rete. Nessuna garanzia di qualità estetica universale né E4 (test Android fisico non effettuato). La compilazione Android e la legalità di ridistribuzione dei pesi sono gate separati.
+
+---
+
 # Flutter/Android TinyAI E3 bridge — codice nativo, CPU, zero API cloud
 
 ## Batch 03 — altri due E3 tramite lo stesso motore LiteRT
