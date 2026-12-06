@@ -25,7 +25,6 @@ class FastTextPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     private var activeModelId: String? = null
     private val checkpoints = mapOf(
         "TAI-001" to Pair(938013, "8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83"),
-        "TAI-025" to Pair(718004, "e59c07ea8162ce7565c5fbd49159c33010d7cd0afd9d591f6ffe212838fbe472"),
         "TAI-026" to Pair(705637, "5acaea12ccdf8bd045e6a41bb4e669ed3fe5e3039197ebafca0445ff3abaf2b6"),
     )
 
@@ -87,7 +86,6 @@ class FastTextPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                               "confidence" to probability,
                               "task" to when (id) {
                                   "TAI-001" -> "language_id_176"
-                                  "TAI-025" -> "english_movie_review_sentiment"
                                   "TAI-026" -> "english_sms_spam"
                                   else -> "unsupported"
                               })
