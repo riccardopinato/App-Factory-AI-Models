@@ -22,7 +22,7 @@ class TinyAiBridgePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     }
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
-        if (call.method !in setOf("open", "inferImage", "classifyAudio", "close")) {
+        if (call.method !in setOf("open", "openBytes", "inferImage", "classifyAudio", "close")) {
             result.notImplemented()
             return
         }
@@ -40,6 +40,13 @@ class TinyAiBridgePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                         val path = call.argument<String>("modelPath")
                             ?: throw IllegalArgumentException("modelPath required")
                         current.open(id, path)
+                    }
+                    "openBytes" -> {
+                        val id = call.argument<String>("modelId")
+                            ?: throw IllegalArgumentException("modelId required")
+                        val data = call.argument<ByteArray>("bytes")
+                            ?: throw IllegalArgumentException("Uint8List source model required")
+                        current.openVerifiedBytes(id, data)
                     }
                     "inferImage" -> {
                         val image = call.argument<ByteArray>("image")
