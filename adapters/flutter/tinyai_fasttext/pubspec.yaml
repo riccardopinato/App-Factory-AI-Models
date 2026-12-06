@@ -1,0 +1,16 @@
+name: tinyai_fasttext
+description: Native on-device fastText compressed language ID E3 176 languages.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: '>=3.19.0'
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.appfactory.tinyai.fasttext
+        pluginClass: FastTextPlugin
