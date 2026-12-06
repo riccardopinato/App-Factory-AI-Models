@@ -11,11 +11,14 @@ import java.util.concurrent.Executors
 class TinyAiBridgePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     private var channel: MethodChannel? = null
     private var engine: TinyAiEngine? = null
+    private var liteEngine: TinyAiLiteEngine? = null
+    @Volatile private var activeModelId: String? = null
     private val worker = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         engine = TinyAiEngine(binding.applicationContext)
+        liteEngine = TinyAiLiteEngine(binding.applicationContext)
         channel = MethodChannel(binding.binaryMessenger, "appfactory.tinyai/e3").also {
             it.setMethodCallHandler(this)
         }
@@ -27,7 +30,8 @@ class TinyAiBridgePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
             return
         }
         val current = engine
-        if (current == null) {
+        val lite = liteEngine
+        if (current == null || lite == null) {
             result.error("DETACHED", "TinyAI plugin is not attached to an engine", null)
             return
         }
@@ -39,29 +43,53 @@ class TinyAiBridgePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                             ?: throw IllegalArgumentException("modelId required")
                         val path = call.argument<String>("modelPath")
                             ?: throw IllegalArgumentException("modelPath required")
-                        current.open(id, path)
+                        if (lite.supports(id)) {
+                            val value = lite.open(id, path)
+                            current.close()
+                            activeModelId = id
+                            value
+                        } else {
+                            val value = current.open(id, path)
+                            lite.close()
+                            activeModelId = id
+                            value
+                        }
                     }
                     "openBytes" -> {
                         val id = call.argument<String>("modelId")
                             ?: throw IllegalArgumentException("modelId required")
                         val data = call.argument<ByteArray>("bytes")
                             ?: throw IllegalArgumentException("Uint8List source model required")
-                        current.openVerifiedBytes(id, data)
+                        if (lite.supports(id)) {
+                            val value = lite.openBytes(id, data)
+                            current.close()
+                            activeModelId = id
+                            value
+                        } else {
+                            val value = current.openVerifiedBytes(id, data)
+                            lite.close()
+                            activeModelId = id
+                            value
+                        }
                     }
                     "inferImage" -> {
                         val image = call.argument<ByteArray>("image")
                             ?: throw IllegalArgumentException("Uint8List image required")
-                        current.inferImage(image)
+                        if (lite.supports(activeModelId ?: "")) lite.inferImage(image)
+                        else current.inferImage(image)
                     }
                     "classifyAudio" -> {
                         val samples = call.argument<FloatArray>("samples")
                             ?: throw IllegalArgumentException("Float32List samples required")
                         val rate = call.argument<Int>("sampleRate")
                             ?: throw IllegalArgumentException("sampleRate required")
+                        require(activeModelId == "TAI-034") { "Open TAI-034 first" }
                         current.classifyAudio(samples, rate)
                     }
                     "close" -> {
                         current.close()
+                        lite.close()
+                        activeModelId = null
                         null
                     }
                     else -> throw IllegalStateException("unknown method")
@@ -85,6 +113,12 @@ class TinyAiBridgePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
         // Drain queued inference work before tearing down resources.
         val current = engine
         engine = null
-        worker.execute { current?.close() }
+        val oldLite = liteEngine
+        liteEngine = null
+        activeModelId = null
+        worker.execute {
+            current?.close()
+            oldLite?.close()
+        }
     }
 }
