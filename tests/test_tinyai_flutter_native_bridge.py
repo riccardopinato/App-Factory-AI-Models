@@ -56,7 +56,7 @@ class NativeE3BridgeContracts(unittest.TestCase):
         bridge = PLUGIN.read_text()
         registry = {m["id"]: m for m in
                     json.loads((ROOT / "registry/MODELS.json").read_text())["models"]}
-        for mid in ("TAI-008", "TAI-047"):
+        for mid in ("TAI-003", "TAI-008", "TAI-044", "TAI-047"):
             model = registry[mid]
             self.assertEqual(model["evidence_level"], "E3")
             self.assertIn(model["source_assets"][0]["sha256"], kotlin)

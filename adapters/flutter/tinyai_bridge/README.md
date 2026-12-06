@@ -1,5 +1,17 @@
 # Flutter/Android TinyAI E3 bridge — codice nativo, CPU, zero API cloud
 
+## Batch 03 — altri due E3 tramite lo stesso motore LiteRT
+
+- `TAI-003` Arm MobileNetV3-Small INT8 interno: input torchvision ImageNet RGB center-crop 224, NCHW Float32 normalizzato, output INT8 di classificazione, `data.top5`. Non confondere INT8 interno con interfaccia INT8.
+- `TAI-044` DeepLabV3 MobileNetV2 INT8: immagine 513×513 con normalizzazione e quantizzazione secondo metadata, output `data.categoryMask` 513×513, classi 0–20 PASCAL VOC. Non è automaticamente una maschera alpha o un ritaglio scontornato.
+
+```bash
+python3 -m scripts.prepare_e3_litert_pack --model-id TAI-003 --output-dir build/e3-app-packs
+python3 -m scripts.prepare_e3_litert_pack --model-id TAI-044 --output-dir build/e3-app-packs
+```
+
+Entrambi richiedono validazione su dispositivo Android e diritti di distribuzione prima dell'uso commerciale. Per ogni nuova app, scegliere solo l'adapter funzionalmente adatto e NON includere tutti i modelli/runtime nel package.
+
 ## Batch 02 — adapter aggiunti per altri due E3 originali
 
 - `TAI-008` MobileNetV2 INT8: `inferImage` restituisce `data.top5` (indice classe e score uint8); la class map `imagenet_labels.txt` è fornita separatamente. La preparazione è RGB 224×224 con center-crop, come nel test originale. Non dichiarare generalizzazione dell'accuratezza.

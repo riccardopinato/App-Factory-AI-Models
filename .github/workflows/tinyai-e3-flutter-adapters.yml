@@ -23,9 +23,9 @@ jobs:
     timeout-minutes: 12
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 4
       matrix:
-        model: [TAI-008, TAI-047]
+        model: [TAI-003, TAI-008, TAI-044, TAI-047]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Acquire actual pre-existing certified E3 weights and verify publisher SHA256
