@@ -12,6 +12,8 @@ class TinyAiBridge {
 
   final MethodChannel _channel;
   static const supportedIds = <String>{
+    'TAI-008', // MobileNetV2 INT8 image classification
+    'TAI-047', // MoveNet Lightning INT8 pose 17 keypoints
     'TAI-015', // hands
     'TAI-034', // audio
     'TAI-035', // short-range face detection
