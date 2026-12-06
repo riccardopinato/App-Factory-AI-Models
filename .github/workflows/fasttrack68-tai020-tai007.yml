@@ -1,25 +1,66 @@
 name: TinyAI FastTrack 6.8 TAI-020 denoising and TAI-007 YAMNet diagnostics
 on:
   workflow_dispatch:
+    inputs:
+      models:
+        description: Run both experiment lanes or only one
+        required: true
+        default: all
+        type: choice
+        options: [all, TAI-007, TAI-020]
   pull_request:
     paths:
       - 'scripts/fasttrack68_tai020_denoising.py'
       - 'scripts/fasttrack68_tai007_reference_comparison.py'
+      - 'scripts/fasttrack69_select_lanes.py'
+      - 'scripts/fasttrack56_har_int8.py'
+      - 'scripts/fasttrack67_yamnet_exact_google_frontend.py'
+      - 'scripts/fasttrack61_yamnet_int8_original.py'
+      - 'scripts/yamnet_real_audio_probe.py'
+      - 'scripts/fasttrack49_wake_original_frontend.py'
+      - 'tests/test_fasttrack69_select_lanes.py'
       - 'tests/test_fasttrack68_020_007_contracts.py'
       - '.github/workflows/fasttrack68-tai020-tai007.yml'
 permissions:
   contents: read
 jobs:
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tai007: ${{ steps.pick.outputs.tai007 }}
+      tai020: ${{ steps.pick.outputs.tai020 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - name: Determine actual source changes vs PR base, or explicit manual selection
+        id: pick
+        env:
+          GH_EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          MANUAL_MODELS: ${{ inputs.models }}
+        run: |
+          set -euo pipefail
+          if [ "$GH_EVENT" = "pull_request" ]; then
+            git diff --name-only "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/changed.txt"
+            python3 -m scripts.fasttrack69_select_lanes --event pull_request --changed-files-file "$RUNNER_TEMP/changed.txt" --github-output "$GITHUB_OUTPUT"
+          else
+            python3 -m scripts.fasttrack69_select_lanes --event workflow_dispatch --manual "$MANUAL_MODELS" --github-output "$GITHUB_OUTPUT"
+          fi
   contracts:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: python3 -m unittest discover -s tests -p test_fasttrack68_020_007_contracts.py -v
+      - run: python3 -m unittest discover -s tests -p test_fasttrack69_select_lanes.py -v
 
   tai020-denoising:
     name: TAI-020 denoising INT8 ${{ matrix.variant }} on original subject holdout
-    needs: contracts
+    needs: [contracts, select]
+    if: needs.select.outputs.tai020 == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:
@@ -55,7 +96,8 @@ jobs:
 
   tai007-reference:
     name: TAI-007 INT8 mel vs official TAI-034 float waveform same audio
-    needs: contracts
+    needs: [contracts, select]
+    if: needs.select.outputs.tai007 == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 28
     steps:
