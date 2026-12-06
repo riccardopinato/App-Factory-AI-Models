@@ -61,8 +61,14 @@ pub extern "system" fn Java_com_appfactory_tinyai_fasttext_FastTextNative_predic
     // close only after queued predictions. The model pointer is never exposed.
     let model = unsafe { &*(ptr as *const FastText) };
     let prediction = match model.predict(&text, 1, 0.0) {
-        Ok(items) if !items.is_empty() => &items[0],
-        _ => {
+        Ok(items) => match items.into_iter().next() {
+            Some(item) => item,
+            None => {
+                java_error(&mut env, "fastText cannot classify this text");
+                return std::ptr::null_mut();
+            }
+        },
+        Err(_) => {
             java_error(&mut env, "fastText cannot classify this text");
             return std::ptr::null_mut();
         }
