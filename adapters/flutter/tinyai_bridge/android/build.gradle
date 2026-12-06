@@ -3,12 +3,14 @@ version '0.1.0'
 
 buildscript {
     repositories { google(); mavenCentral() }
-    dependencies { classpath 'com.android.tools.build:gradle:8.6.1' }
+    dependencies { classpath 'com.android.tools.build:gradle:8.6.1'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.21' }
 }
 allprojects {
     repositories { google(); mavenCentral() }
 }
 apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
 
 android {
     namespace 'com.appfactory.tinyai'
