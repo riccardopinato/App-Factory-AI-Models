@@ -78,6 +78,26 @@ class NativeE3BridgeContracts(unittest.TestCase):
         self.assertIn("POSE_SHA", script)
         self.assertNotIn("evidence_level'] = 'E4'", script)
 
+    def test_original_two_stage_style_transfer_adapter(self):
+        registry = json.loads((ROOT / "registry/MODELS.json").read_text())
+        model = next(m for m in registry["models"] if m["id"] == "TAI-052")
+        self.assertEqual(model["evidence_level"], "E3")
+        code = (BASE / "android/src/main/kotlin/com/appfactory/tinyai/TinyAiStyleEngine.kt").read_text()
+        dart = DART.read_text()
+        bridge = PLUGIN.read_text()
+        for asset in model["source_assets"]:
+            self.assertIn(asset["sha256"], code)
+            self.assertIn(str(asset["bytes"]), code)
+        for signature in ("pred.run(styleInput, bottle)", "trans.runForMultipleInputsOutputs",
+                          "ByteBuffer.allocateDirect", "Bitmap.CompressFormat.PNG"):
+            self.assertIn(signature, code)
+        for method in ("openStyleTransfer", "Future<Uint8List> stylize"):
+            self.assertIn(method, dart)
+        self.assertIn('style.stylize(content, styleImage)', bridge)
+        self.assertIn('style.open(prediction, transfer)', bridge)
+        source = (ROOT / "scripts/prepare_e3_style_pack.py").read_text()
+        self.assertIn('source bytes changed', source)
+
     def test_no_model_weights_committed(self):
         self.assertFalse(any(BASE.rglob("*.tflite")))
         self.assertFalse(any(BASE.rglob("*.task")))
