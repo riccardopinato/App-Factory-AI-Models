@@ -1,0 +1,82 @@
+name: TinyAI original fastText-176 Flutter Rust JNI Android adapter
+on:
+  pull_request:
+    paths:
+      - "adapters/flutter/tinyai_fasttext/**"
+      - "tests/test_tinyai_fasttext_native_adapter.py"
+      - ".github/workflows/tinyai-fasttext-android.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: python3 -m unittest discover -s tests -p test_tinyai_fasttext_native_adapter.py -v
+
+  original-source:
+    needs: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Fetch and verify exact original Facebook ftz bytes
+        run: |
+          set -euo pipefail
+          python3 -m scripts.prepare_e3_app_pack --model-id TAI-001 --output-dir build/e3-app-packs
+          python3 - <<'PY'
+          import hashlib,pathlib
+          p=pathlib.Path('build/e3-app-packs/TAI-001/lid.176.ftz')
+          assert p.stat().st_size==938013
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83'
+          print('ORIGINAL_FASTTEXT_176_SOURCE_SHA256_PASS')
+          PY
+
+  android-arm64:
+    needs: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install Rust Android target and JNI build integration
+        run: |
+          set -euo pipefail
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup target add aarch64-linux-android
+          cargo install cargo-ndk --locked
+          NDK="$(find "$ANDROID_HOME/ndk" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -1)"
+          test -d "$NDK"
+          echo "ANDROID_NDK_HOME=$NDK" >> "$GITHUB_ENV"
+      - name: Generate Flutter host using only fastText plugin
+        run: |
+          set -euo pipefail
+          flutter create --project-name fasttext_compile_host --platforms android build/fasttext_compile_host
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('build/fasttext_compile_host/pubspec.yaml')
+          text=p.read_text()
+          p.write_text(text.replace('dependencies:\n','dependencies:\n  tinyai_fasttext:\n    path: ../../adapters/flutter/tinyai_fasttext\n',1))
+          PY
+      - name: Analyze Flutter Dart surface
+        run: |
+          cd build/fasttext_compile_host
+          flutter pub get
+          flutter analyze --no-pub
+      - name: Compile real pinned Rust JNI and Kotlin Android ARM64 plugin
+        run: |
+          cd build/fasttext_compile_host
+          flutter build apk --debug --target-platform android-arm64 --no-pub
+          test -s build/app/outputs/flutter-apk/app-debug.apk
+          test -s ../../adapters/flutter/tinyai_fasttext/android/src/main/jniLibs/arm64-v8a/libtinyai_fasttext.so
+          echo ORIGINAL_FASTTEXT_RUST_KOTLIN_ANDROID_ARM64_COMPILE_PASS
