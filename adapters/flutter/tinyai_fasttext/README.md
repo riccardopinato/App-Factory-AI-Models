@@ -1,3 +1,32 @@
+## Riuso motore fastText: TAI-025 e TAI-026
+
+Lo stesso plugin Rust/JNI supporta anche due modelli **già E3**, senza nuove librerie:
+
+- `TAI-025`: classificazione sentiment **di recensioni cinematografiche inglesi** (positivo/negativo). Non dichiarare qualità su note in italiano.
+- `TAI-026`: classificazione spam/ham **SMS in inglese**. Non dichiarare affidabilità su email o messaggi moderni.
+
+I pesi autentici sono gli artifact originali del training nella CI GitHub, non disponibili tramite un publisher stabile. Il recupero richiede `GITHUB_TOKEN` con `actions:read` sul repository e fallisce se l'artifact scade; non viene sostituito automaticamente con un modello nuovo. Il file viene selezionato e accettato soltanto quando lo SHA-256 coincide con l'E3 registrato.
+
+```bash
+export GITHUB_TOKEN=...  # Token GitHub autorizzato; non committarlo nei repo
+python3 -m scripts.prepare_e3_fasttext_task_packs --model-id TAI-025 --output-dir build/e3-ftz
+python3 -m scripts.prepare_e3_fasttext_task_packs --model-id TAI-026 --output-dir build/e3-ftz
+```
+
+Uso Flutter, con asset già legittimamente distribuito nella tua app:
+
+```dart
+final ai = TinyAiFastText();
+await ai.openE3(modelId: 'TAI-025', modelBytes: sentimentModelBytes);
+final report = await ai.identify('This movie was delightful');
+// report['label'] è l'etichetta fastText del corpus; report['confidence'] è la probabilità
+await ai.close();
+```
+
+La compatibilità del motore nativo non costituisce di per sé un benchmark Android E4 o un'autorizzazione alla redistribuzione commerciale.
+
+---
+
 # TinyAI fastText E3 — riconoscimento 176 lingue offline
 
 Plugin Flutter/Android **indipendente** per TAI-001. Il motore è [fasttext-pure-rs](https://github.com/silvermine/fasttext-pure-rs) MIT, versione sorgente fissata a commit `0c51999f44f6dacec8a0ea9793967efb728201fc`; accetta l'esatto file compresso originale Facebook `lid.176.ftz`.

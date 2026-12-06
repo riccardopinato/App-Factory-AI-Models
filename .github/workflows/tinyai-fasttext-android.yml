@@ -4,10 +4,12 @@ on:
     paths:
       - "adapters/flutter/tinyai_fasttext/**"
       - "tests/test_tinyai_fasttext_native_adapter.py"
+      - "scripts/prepare_e3_fasttext_task_packs.py"
       - ".github/workflows/tinyai-fasttext-android.yml"
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   contracts:
     runs-on: ubuntu-latest
@@ -32,6 +34,40 @@ jobs:
           assert p.stat().st_size==938013
           assert hashlib.sha256(p.read_bytes()).hexdigest()=='8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83'
           print('ORIGINAL_FASTTEXT_176_SOURCE_SHA256_PASS')
+          PY
+
+  original-trained-checkpoints:
+    needs: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - model: TAI-025
+            run: 47215470830
+            artifact: fasttrack51-e0-sentiment-authentic-checkpoint
+          - model: TAI-026
+            run: 47215485333
+            artifact: fasttrack51-e0-spam-pinned-source-experiment
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Fetch genuine source training artifact .ftz and verify canonical checkpoint hash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download ${{ matrix.run }} --repo riccardopinato/App-Factory-AI-Models --name ${{ matrix.artifact }} --dir build/original-ftz-artifact
+          python3 -m scripts.prepare_e3_fasttext_task_packs --model-id ${{ matrix.model }} --output-dir build/e3-ftz --artifact-dir build/original-ftz-artifact
+          python3 - "${{ matrix.model }}" <<'PY'
+          import hashlib,json,pathlib,sys
+          p=pathlib.Path("build/e3-ftz")/sys.argv[1]
+          meta=json.loads((p/"app-pack.json").read_text())
+          binary=(p/"model.ftz").read_bytes()
+          assert len(binary)==meta["bytes"]
+          assert hashlib.sha256(binary).hexdigest()==meta["sha256"]
+          print("REAL_ORIGINAL_E3_FASTTEXT_TASK_SHA256_PASS",sys.argv[1])
           PY
 
   android-arm64:

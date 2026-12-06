@@ -15,10 +15,27 @@ class TinyAiFastText {
       throw ArgumentError('Expected exact original lid.176.ftz size');
     }
     await _channel.invokeMapMethod<String, dynamic>(
-      'open', {'bytes': originalFtzModel},
+      'open', {'modelId': 'TAI-001', 'bytes': originalFtzModel},
     );
   }
 
+  /// Loads EXACTLY one of the source-SHA-pinned E3 fastText compressed
+  /// models. The app supplies assets from the pinned artifact or publisher.
+  /// TAI-025 is English film-review sentiment; TAI-026 is English SMS spam.
+  Future<void> openE3({
+    required String modelId,
+    required Uint8List modelBytes,
+  }) async {
+    const sizes = {'TAI-001': 938013, 'TAI-025': 718004, 'TAI-026': 705637};
+    if (sizes[modelId] != modelBytes.lengthInBytes) {
+      throw ArgumentError('Unexpected fastText E3 model or byte count');
+    }
+    await _channel.invokeMapMethod<String, dynamic>(
+      'open', {'modelId': modelId, 'bytes': modelBytes},
+    );
+  }
+
+  /// Returns a source task label and its model confidence.
   /// Returns a language code such as "it" or "en" and its model confidence.
   Future<Map<String, dynamic>> identify(String text) async {
     if (text.trim().isEmpty || text.length > 8192) {
