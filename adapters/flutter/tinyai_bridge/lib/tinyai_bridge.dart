@@ -42,6 +42,25 @@ class TinyAiBridge {
     });
   }
 
+  /// Takes the exact E3 model bytes from a locally bundled Flutter asset,
+  /// verifies its publisher SHA-256 on Android, and caches it in app-private storage.
+  /// The app is responsible for legally bundling the model.
+  Future<void> openBundled({
+    required String modelId,
+    required Uint8List modelBytes,
+  }) async {
+    if (blockedIds.containsKey(modelId)) {
+      throw UnsupportedError(blockedIds[modelId]);
+    }
+    if (!supportedIds.contains(modelId)) {
+      throw ArgumentError.value(modelId, 'modelId', 'Unsupported TinyAI E3 model');
+    }
+    await _channel.invokeMethod<void>('openBytes', {
+      'modelId': modelId,
+      'bytes': modelBytes,
+    });
+  }
+
   /// JPEG/PNG/WebP bytes supported by Android BitmapFactory.
   /// Response is typed by `modelId`: detections, landmarks, embeddings or mask.
   Future<Map<String, dynamic>> inferImage(Uint8List encodedImage) async {
