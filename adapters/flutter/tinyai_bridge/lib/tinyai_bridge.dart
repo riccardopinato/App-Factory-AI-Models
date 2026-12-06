@@ -65,6 +65,36 @@ class TinyAiBridge {
     });
   }
 
+  /// Loads BOTH exact original TAI-052 Magenta models. The source-pinned
+  /// files must be legally bundled by the application; no network calls.
+  Future<void> openStyleTransfer({
+    required Uint8List predictionModel,
+    required Uint8List transferModel,
+  }) async {
+    await _channel.invokeMethod<void>('openStyle', {
+      'prediction': predictionModel,
+      'transfer': transferModel,
+    });
+  }
+
+  /// Real two-stage CPU arbitrary style transfer. PNG 384x384 returned.
+  /// Supply encoded source photo and a distinct encoded reference style photo.
+  Future<Uint8List> stylize({
+    required Uint8List contentImage,
+    required Uint8List styleImage,
+  }) async {
+    if (contentImage.isEmpty || styleImage.isEmpty) {
+      throw ArgumentError('Two non-empty photographs are required');
+    }
+    final result = await _channel.invokeMapMethod<String, dynamic>(
+      'stylize',
+      {'content': contentImage, 'style': styleImage},
+    );
+    final png = result?['png'];
+    if (png is! Uint8List) throw StateError('TAI-052 produced no PNG');
+    return png;
+  }
+
   /// JPEG/PNG/WebP bytes supported by Android BitmapFactory.
   /// Response is typed by `modelId`: detections, landmarks, embeddings or mask.
   Future<Map<String, dynamic>> inferImage(Uint8List encodedImage) async {
