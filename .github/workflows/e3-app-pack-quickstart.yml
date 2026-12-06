@@ -1,0 +1,66 @@
+name: TinyAI eight existing E3 integration source packs
+on:
+  pull_request:
+    paths:
+      - "integration/E3_QUICKSTART_PACKS.json"
+      - "scripts/prepare_e3_app_pack.py"
+      - "tests/test_e3_app_pack_quickstart.py"
+      - ".github/workflows/e3-app-pack-quickstart.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: python3 -m unittest discover -s tests -p test_e3_app_pack_quickstart.py -v
+
+  publisher-download:
+    needs: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        model: [TAI-001, TAI-005, TAI-015, TAI-034, TAI-035, TAI-036, TAI-043, TAI-048]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Fetch actual original E3 checkpoint and verify exact size and SHA-256
+        run: |
+          set -euo pipefail
+          python3 -m scripts.prepare_e3_app_pack --model-id ${{ matrix.model }} --output-dir build/e3-app-packs
+          python3 - "${{ matrix.model }}" <<'PY'
+          import hashlib,json,pathlib,sys
+          p=pathlib.Path("build/e3-app-packs")/sys.argv[1]
+          m=json.loads((p/"app-pack.json").read_text())
+          binary=(p/m["model_file"]).read_bytes()
+          assert len(binary)==m["model_bytes"]
+          assert hashlib.sha256(binary).hexdigest()==m["model_sha256"]
+          assert m["verification"]=="SOURCE_BYTES_SHA256_PASS"
+          assert not m["consumer_integrated"] and not m["redistribution_authorized"]
+          print("REAL_ORIGINAL_E3_MODEL_SOURCE_READY",sys.argv[1],len(binary),m["model_sha256"])
+          PY
+      - name: Save reproducible original asset verification manifest WITHOUT redistributing weights
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e3-integration-${{ matrix.model }}-verified-manifest
+          path: build/e3-app-packs/${{ matrix.model }}/app-pack.json
+          retention-days: 30
+          if-no-files-found: warn
+  gate:
+    if: always()
+    needs: [contracts, publisher-download]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require 8 actual download SHA checks, never self-certify app functionality
+        env:
+          CONTRACTS: ${{ needs.contracts.result }}
+          SOURCES: ${{ needs.publisher-download.result }}
+        run: |
+          test "$CONTRACTS" = success
+          test "$SOURCES" = success
+          echo EIGHT_E3_SOURCE_PACKS_VERIFIED_NOT_ANDROID_E4

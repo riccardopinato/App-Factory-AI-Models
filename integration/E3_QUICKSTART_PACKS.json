@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "source_registry": "registry/MODELS.json",
+  "baseline_main": "2438e7c924906949587bf50864d6cd75231ef3fd",
+  "model_count": 8,
+  "purpose": "Obtain exact existing E3 source assets for build/test integration without distributing third-party weights",
+  "redistribution_authorized": false,
+  "records": [
+    {
+      "id": "TAI-001",
+      "name": "fastText LID-176 compressed",
+      "task": "language_id_176",
+      "runtime": "fasttext_native",
+      "evidence_level": "E3",
+      "linux_evidence": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47097660366",
+      "asset": {
+        "source_url": "https://dl.fbaipublicfiles.com/fasttext/supervised-models/lid.176.ftz",
+        "filename": "lid.176.ftz",
+        "bytes": 938013,
+        "sha256": "8f3472cfe8738a7b6099e8e999c3cbfae0dcd15696aac7d7738a8039db603e83"
+      },
+      "license_status": "review_required",
+      "android_device_tested": false,
+      "consumer_integrated": false,
+      "readiness": "VERIFIED_SOURCE_PACK_ONLY_NOT_ANDROID_INTEGRATED",
+      "app_candidates": [
+        "Notes-Ecosistema",
+        "World Days",
+        "Cooking Anime"
+      ]
+    },
+    {
+      "id": "TAI-005",
+      "name": "MediaPipe BlazeFace sparse full-range float16 Face Detection",
+      "task": "face_detection_full_range",
+      "runtime": "mediapipe_face_detection_solutions_full_range",
+      "evidence_level": "E3",
+      "linux_evidence": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47347072761",
+      "asset": {
+        "source_url": "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_full_range/float16/latest/blaze_face_full_range_sparse.tflite",
+        "filename": "face_detection_full_range_sparse.tflite",
+        "bytes": 676746,
+        "sha256": "2c3728e6da56f21e21a320433396fb06d40d9088f2247c05e5635a688d45dfe1"
+      },
+      "license_status": "unreviewed",
+      "android_device_tested": false,
+      "consumer_integrated": false,
+      "readiness": "VERIFIED_SOURCE_PACK_ONLY_NOT_ANDROID_INTEGRATED",
+      "app_candidates": [
+        "Android Omni Cleaner",
+        "FrameLab"
+      ]
+    },
+    {
+      "id": "TAI-015",
+      "name": "MediaPipe Hand Landmarker",
+      "task": "hand_landmarks",
+      "runtime": "mediapipe_tasks_vision_hand_landmarker",
+      "evidence_level": "E3",
+      "linux_evidence": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47091100428",
+      "asset": {
+        "source_url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+        "filename": "hand_landmarker.task",
+        "bytes": 7819105,
+        "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+      },
+      "license_status": "pretrained_weights_rights_review_required",
+      "android_device_tested": false,
+      "consumer_integrated": false,
+      "readiness": "VERIFIED_SOURCE_PACK_ONLY_NOT_ANDROID_INTEGRATED",
+      "app_candidates": [
+        "FrameLab",
+        "gesture utilities"
+      ]
+    },
+    {
+      "id": "TAI-034",
+      "name": "MediaPipe YAMNet 521 sound classes (float32 I/O)",
+      "task": "audio_event_classification",
+      "runtime": "mediapipe_tasks_audio_classifier",
+      "evidence_level": "E3",
+      "linux_evidence": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47108286585",
+      "asset": {
+        "source_url": "https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/latest/yamnet.tflite",
+        "filename": "model.tflite",
+        "bytes": 4126810,
+        "sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf"
+      },
+      "license_status": "review_required",
+      "android_device_tested": false,
+      "consumer_integrated": false,
+      "readiness": "VERIFIED_SOURCE_PACK_ONLY_NOT_ANDROID_INTEGRATED",
+      "app_candidates": [
+        "Notes-Ecosistema",
+        "Android Omni Cleaner"
+      ]
+    },
+    {
+      "id": "TAI-035",
+      "name": "MediaPipe BlazeFace short-range float16 face detector",
+      "task": "face_detection_short_range",
+      "runtime": "mediapipe_tasks_vision_face_detector",
+      "evidence_level": "E3",
+      "linux_evidence": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47108286585",
+      "asset": {
+        "source_url": "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite",
+        "filename": "model.tflite",
+        "bytes": 229746,
+        "sha256": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f"
+      },
+      "license_status": "review_required",
+      "android_device_tested": false,
+      "consumer_integrated": false,
+      "readiness": "VERIFIED_SOURCE_PACK_ONLY_NOT_ANDROID_INTEGRATED",
+      "app_candidates": [
+        "FrameLab",
+        "Android Omni Cleaner"
+      ]
+    },
+    {
+      "id": "TAI-036",
+      "name": "MediaPipe MobileNetV3-Small float32 image embedder",
+      "task": "image_embedding",
+      "runtime": "mediapipe_tasks_vision_image_embedder",
+      "evidence_level": "E3",
+      "linux_evidence": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47112387734",
+      "asset": {
+        "source_url": "https://storage.googleapis.com/mediapipe-models/image_embedder/mobilenet_v3_small/float32/1/mobilenet_v3_small.tflite",
+        "filename": "model.tflite",
+        "bytes": 4117670,
+        "sha256": "bbbb4c51a55a53905af1daec995ca1aae355046f8839bb8c9f5ce9271394bc40"
+      },
+      "license_status": "review_required",
+      "android_device_tested": false,
+      "consumer_integrated": false,
+      "readiness": "VERIFIED_SOURCE_PACK_ONLY_NOT_ANDROID_INTEGRATED",
+      "app_candidates": [
+        "Art Drift",
+        "FrameLab"
+      ]
+    },
+    {
+      "id": "TAI-043",
+      "name": "MediaPipe Selfie Segmentation",
+      "task": "person_segmentation",
+      "runtime": "mediapipe_tasks_vision_image_segmenter",
+      "evidence_level": "E3",
+      "linux_evidence": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47116643573",
+      "asset": {
+        "source_url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
+        "filename": "selfie_segmenter.tflite",
+        "bytes": 249537,
+        "sha256": "191ac9529ae506ee0beefa6b2c945a172dab9d07d1e802a290a4e4038226658b"
+      },
+      "license_status": "review_required",
+      "android_device_tested": false,
+      "consumer_integrated": false,
+      "readiness": "VERIFIED_SOURCE_PACK_ONLY_NOT_ANDROID_INTEGRATED",
+      "app_candidates": [
+        "FrameLab",
+        "Android Omni Cleaner"
+      ]
+    },
+    {
+      "id": "TAI-048",
+      "name": "MediaPipe Pose Landmarker Lite",
+      "task": "pose_landmarks",
+      "runtime": "mediapipe_tasks_vision_pose_landmarker",
+      "evidence_level": "E3",
+      "linux_evidence": "https://github.com/riccardopinato/App-Factory-AI-Models/actions/runs/47141045521",
+      "asset": {
+        "source_url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task",
+        "filename": "pose_landmarker_lite.task",
+        "bytes": 5777746,
+        "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a"
+      },
+      "license_status": "pretrained_weights_rights_review_required",
+      "android_device_tested": false,
+      "consumer_integrated": false,
+      "readiness": "VERIFIED_SOURCE_PACK_ONLY_NOT_ANDROID_INTEGRATED",
+      "app_candidates": [
+        "FrameLab",
+        "Trailpath"
+      ]
+    }
+  ]
+}
