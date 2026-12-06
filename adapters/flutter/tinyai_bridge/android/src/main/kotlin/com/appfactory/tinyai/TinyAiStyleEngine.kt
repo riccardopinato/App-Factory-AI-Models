@@ -142,7 +142,7 @@ internal class TinyAiStyleEngine : AutoCloseable {
         bottle.rewind()
         val content = rgb(contentImage, 384)
         val output = ByteBuffer.allocateDirect(384*384*3*4).order(ByteOrder.nativeOrder())
-        trans.runForMultipleInputsOutputs(arrayOf(content, bottle), mutableMapOf(0 to output))
+        trans.runForMultipleInputsOutputs(arrayOf(content, bottle), mutableMapOf<Int, Any>(0 to output))
         output.rewind()
         val pixels = IntArray(384*384)
         var min = 1f
