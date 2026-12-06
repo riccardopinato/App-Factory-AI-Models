@@ -40,6 +40,27 @@ internal class TinyAiEngine(private val context: Context) : AutoCloseable {
         "TAI-043" to 249537, "TAI-048" to 5777746,
     )
 
+    /** From Flutter bundled assets; no network, only verified bytes in app-private storage. */
+    @Synchronized
+    fun openVerifiedBytes(modelId: String, data: ByteArray): Map<String, Any> {
+        require(sourceSha256.containsKey(modelId)) { "No verified native adapter for $modelId" }
+        require(data.size == sourceSize[modelId]) { "Source asset byte count mismatch" }
+        val digest = MessageDigest.getInstance("SHA-256")
+            .digest(data).joinToString("") { "%02x".format(it) }
+        require(digest == sourceSha256[modelId]) { "Model source SHA-256 mismatch" }
+        val modelDirectory = File(context.filesDir, "tinyai-e3")
+        require(modelDirectory.isDirectory || modelDirectory.mkdirs()) { "Cannot create model directory" }
+        val target = File(modelDirectory, "$modelId.source")
+        if (!target.exists() || !target.readBytes().contentEquals(data)) {
+            val stage = File.createTempFile("verified-", ".tmp", modelDirectory)
+            try {
+                stage.writeBytes(data)
+                require(stage.renameTo(target)) { "Cannot stage the verified model" }
+            } finally { stage.delete() }
+        }
+        return open(modelId, target.absolutePath)
+    }
+
     @Synchronized
     fun open(modelId: String, modelPath: String): Map<String, Any> {
         require(sourceSha256.containsKey(modelId)) {
