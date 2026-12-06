@@ -4,6 +4,7 @@ on:
     paths:
       - "adapters/flutter/tinyai_bridge/**"
       - "tests/test_tinyai_flutter_native_bridge.py"
+      - "scripts/prepare_e3_litert_pack.py"
       - ".github/workflows/tinyai-e3-flutter-adapters.yml"
   workflow_dispatch:
 permissions:
@@ -15,6 +16,31 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: python3 -m unittest discover -s tests -p test_tinyai_flutter_native_bridge.py -v
+
+  original-litert-source-packs:
+    needs: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        model: [TAI-008, TAI-047]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Acquire actual pre-existing certified E3 weights and verify publisher SHA256
+        run: |
+          set -euo pipefail
+          python3 -m scripts.prepare_e3_litert_pack --model-id ${{ matrix.model }} --output-dir build/e3-app-packs
+          python3 - "${{ matrix.model }}" <<'PY'
+          import hashlib,json,pathlib,sys
+          p=pathlib.Path("build/e3-app-packs")/sys.argv[1]
+          m=json.loads((p/"app-pack.json").read_text())
+          binary=(p/m["model_file"]).read_bytes()
+          assert len(binary)==m["model_bytes"]
+          assert hashlib.sha256(binary).hexdigest()==m["model_sha256"]
+          print("REAL_E3_LITERT_SOURCE_CHECK",sys.argv[1],m["model_bytes"],m["model_sha256"])
+          PY
 
   build-android-arm64:
     needs: contracts
