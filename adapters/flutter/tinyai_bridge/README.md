@@ -1,5 +1,20 @@
 # Flutter/Android TinyAI E3 bridge — codice nativo, CPU, zero API cloud
 
+## Batch 02 — adapter aggiunti per altri due E3 originali
+
+- `TAI-008` MobileNetV2 INT8: `inferImage` restituisce `data.top5` (indice classe e score uint8); la class map `imagenet_labels.txt` è fornita separatamente. La preparazione è RGB 224×224 con center-crop, come nel test originale. Non dichiarare generalizzazione dell'accuratezza.
+- `TAI-047` MoveNet Lightning INT8: `inferImage` restituisce `data.keypoints` con 17 punti (x,y,confidence) in coordinate `letterboxed_192x192`, non coordinate originali del sensore. Il preprocessing riprende resize-with-pad a 192×192, input UINT8, output FLOAT32.
+
+Si possono recuperare i due checkpoint *già certificati E3* senza cercare nuovi modelli:
+
+```bash
+python3 -m scripts.prepare_e3_litert_pack --model-id TAI-008 --output-dir build/e3-app-packs
+python3 -m scripts.prepare_e3_litert_pack --model-id TAI-047 --output-dir build/e3-app-packs
+```
+
+Entrambi usano la stessa API Dart `TinyAiBridge.openBundled` o `open`, dopo aver copiato il `model.tflite` nell'app secondo i diritti verificati. La verifica SHA-256 avviene anche su Android. TensorFlow Lite CPU 2.16.1 viene aggiunto al plugin: serve ancora misurare il delta APK *release*.
+
+
 Plugin `tinyai_bridge` da collegare via dipendenza Flutter locale: copiare **solo** `adapters/flutter/tinyai_bridge/` nella app oppure usare il repository come package Flutter Git con path al plugin.
 
 ## Sei adapter implementati
