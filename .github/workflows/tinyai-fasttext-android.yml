@@ -1,4 +1,4 @@
-name: TinyAI original fastText-176 Flutter Rust JNI Android adapter
+name: TinyAI original fastText-176 and SMS spam E3 Android adapters
 on:
   pull_request:
     paths:
@@ -45,10 +45,6 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - model: TAI-025
-            run: 47215470830
-            artifact: fasttrack51-e0-sentiment-authentic-checkpoint
-            sample: This was a delightful film with great acting
           - model: TAI-026
             run: 47215485333
             artifact: fasttrack51-e0-spam-pinned-source-experiment
